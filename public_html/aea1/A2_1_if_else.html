@@ -252,14 +252,11 @@ FinAlgoritmo</div><div class="exemple">
 
     <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
 
-        <span class="kw">final</span> <span class="kw">double</span> COMPRA_MINIMA = <span class="num">100.0</span>;
-        <span class="kw">final</span> <span class="kw">double</span> DESCOMPTE = <span class="num">0.10</span>;
-
         <span class="kw">double</span> preu = <span class="num">120.0</span>;
 
         <span class="cmt">// Només les compres de 100 € o més tenen descompte</span>
-        <span class="kw">if</span> (preu &gt;= COMPRA_MINIMA) {
-            preu = preu - preu * DESCOMPTE;
+        <span class="kw">if</span> (preu &gt;= <span class="num">100</span>) {
+            preu = preu - preu * <span class="num">0.10</span>;
             <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"S'ha aplicat un descompte del 10 %"</span>);
         }
 
@@ -270,7 +267,7 @@ FinAlgoritmo</div><div class="exemple">
 }</div>
   <div class="console"><div class="console-header">🖥️ Sortida per consola</div><pre data-out="r2">S'ha aplicat un descompte del 10 %
 Preu final: 108.0 €</pre></div>
-  <div class="com-funciona"><span class="cf-label">Com funciona</span><p>Amb <code>preu = 120</code> la condició és certa i s'apliquen les dues instruccions del bloc. Canvia el preu a <code>80</code>: el bloc se salta i només es mostra el preu final, sense canvis.</p><p>Les constants <code>COMPRA_MINIMA</code> i <code>DESCOMPTE</code> eviten "números màgics" dins de la condició.</p></div>
+  <div class="com-funciona"><span class="cf-label">Com funciona</span><p>Amb <code>preu = 120</code> la condició és certa i s'apliquen les dues instruccions del bloc. Canvia el preu a <code>80</code>: el bloc se salta i només es mostra el preu final, sense canvis.</p></div>
 </div><div class="box box-errors"><span class="box-label">⚠️ Errors típics</span><ul><li><strong>Punt i coma després de la condició.</strong> <code>if (preu &gt;= 100);</code> tanca l'<code>if</code> en aquell punt i el bloc s'executa <em>sempre</em>.</li><li><strong>Claus oblidades.</strong> Sense <code>{ }</code>, només la primera instrucció queda dins de l'<code>if</code>. Posa sempre claus, encara que només hi hagi una línia.</li></ul></div></section><section class="section" id="ifelse">
   <div class="sec-head"><span class="sec-num">3</span><div><h2 class="sec-title">Alternativa doble: if / else</h2><p class="sec-sub">O una cosa o l'altra</p></div></div>
   <p class="lead">Amb <code>else</code> indiquem què cal fer quan la condició és <code>false</code>. Sempre s'executa <strong>un i només un</strong> dels dos blocs.</p><div class="pseudo">Algoritmo ParellSenar
@@ -318,15 +315,14 @@ FinAlgoritmo</div><div class="exemple">
         FinSi
     FinSi
 FinAlgoritmo</div><div class="exemple">
-  <div class="exemple-header"><span>Signe d'un valor i qualificació d'una nota</span></div>
-  <div class="code-block" data-run="r5"><span class="kw">public</span> <span class="kw">class</span> <span class="cls">Qualificacio</span> {
+  <div class="exemple-header"><span>Signe d'un valor</span></div>
+  <div class="code-block" data-run="r5"><span class="kw">public</span> <span class="kw">class</span> <span class="cls">Signe</span> {
 
     <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
 
         <span class="kw">int</span> valor = -<span class="num">5</span>;
-        <span class="kw">double</span> nota = <span class="num">7.4</span>;
 
-        <span class="cmt">// Tres casos: el Si niat de PSeInt aplanat amb else if</span>
+        <span class="cmt">// El Si niat de PSeInt, aplanat amb else if</span>
         <span class="kw">if</span> (valor &gt; <span class="num">0</span>) {
             <span class="cls">System</span>.out.<span class="fn">println</span>(valor + <span class="str">" és positiu"</span>);
         } <span class="kw">else</span> <span class="kw">if</span> (valor &lt; <span class="num">0</span>) {
@@ -335,30 +331,11 @@ FinAlgoritmo</div><div class="exemple">
             <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"El valor és zero"</span>);
         }
 
-        <span class="cmt">// Molts casos: de la condició més restrictiva a la menys</span>
-        <span class="cls">String</span> qualificacio;
-        <span class="kw">if</span> (nota &lt; <span class="num">0</span> || nota &gt; <span class="num">10</span>) {
-            qualificacio = <span class="str">"Nota incorrecta"</span>;
-        } <span class="kw">else</span> <span class="kw">if</span> (nota &gt;= <span class="num">9</span>) {
-            qualificacio = <span class="str">"Excel·lent"</span>;
-        } <span class="kw">else</span> <span class="kw">if</span> (nota &gt;= <span class="num">7</span>) {
-            qualificacio = <span class="str">"Notable"</span>;
-        } <span class="kw">else</span> <span class="kw">if</span> (nota &gt;= <span class="num">6</span>) {
-            qualificacio = <span class="str">"Bé"</span>;
-        } <span class="kw">else</span> <span class="kw">if</span> (nota &gt;= <span class="num">5</span>) {
-            qualificacio = <span class="str">"Suficient"</span>;
-        } <span class="kw">else</span> {
-            qualificacio = <span class="str">"Insuficient"</span>;
-        }
-
-        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Nota "</span> + nota + <span class="str">": "</span> + qualificacio);
-
     }
 
 }</div>
-  <div class="console"><div class="console-header">🖥️ Sortida per consola</div><pre data-out="r5">-5 és negatiu
-Nota 7.4: Notable</pre></div>
-  <div class="com-funciona"><span class="cf-label">Com funciona</span><p>El primer bloc és la traducció del pseudocodi: el <code>Si</code> que hi havia dins del <code>SiNo</code> s'ha convertit en un <code>else if</code>. Amb −5, la primera condició és falsa, la segona és certa i ja no es comprova res més.</p><p>El segon bloc encadena més casos. Primer descarta les notes fora de rang amb <code>||</code>. Si el programa arriba a <code>else if (nota &gt;= 7)</code> és perquè <code>nota &gt;= 9</code> ha estat fals: ja sabem que <code>nota &lt; 9</code>. Per això no cal escriure <code>nota &gt;= 7 &amp;&amp; nota &lt; 9</code>.</p><p>Totes les branques donen valor a <code>qualificacio</code>, per això es pot mostrar en una sola línia després de la cadena.</p></div>
+  <div class="console"><div class="console-header">🖥️ Sortida per consola</div><pre data-out="r5">-5 és negatiu</pre></div>
+  <div class="com-funciona"><span class="cf-label">Com funciona</span><p>És la traducció del pseudocodi: el <code>Si</code> que hi havia dins del <code>SiNo</code> s'ha convertit en un <code>else if</code>. Amb −5, la primera condició és falsa, la segona és certa i ja no es comprova res més.</p></div>
 </div><div class="box box-fixat"><span class="box-label">👀 Fixa't-hi</span><p><strong>L'ordre de les condicions és important.</strong> Si posessis primer <code>nota &gt;= 5</code>, un 9.5 donaria "Suficient", perquè és la primera condició certa. Ordena-les de la més restrictiva a la menys restrictiva.</p></div><div class="box box-pseint"><span class="box-label">🔁 De PSeInt a Java</span><div class="table-wrap"><table class="ps-table"><thead><tr><th>PSeInt</th><th>Java</th></tr></thead><tbody><tr><td><code>SiNo</code> + <code>Si cond Entonces</code> (niat)</td><td><code>} else if (cond) {</code></td></tr><tr><td>un <code>FinSi</code> per cada <code>Si</code></td><td>una sola <code>}</code> al final de la cadena</td></tr></tbody></table></div></div></section><section class="section" id="exercicis">
   <div class="sec-head"><span class="sec-num">✍</span><div><h2 class="sec-title">Exercicis</h2><p class="sec-sub">Posa-ho tot en pràctica</p></div></div>
   <p class="lead">Aquests dos exercicis fan servir tot el que has vist: les condicions booleanes, l'alternativa simple (<code>if</code>), la doble (<code>if / else</code>) i la múltiple (<code>else if</code>). Escriu-los al projecte <code>AEA1_A2</code> i compara la sortida amb l'exemple d'execució.</p><div class="exercici-card practica" id="ex1">

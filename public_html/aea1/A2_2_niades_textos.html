@@ -262,9 +262,6 @@ FinAlgoritmo</div><div class="exemple">
 
     <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
 
-        <span class="kw">final</span> <span class="kw">double</span> TARIFA_SENSE_MAR = <span class="num">150.50</span>;
-        <span class="kw">final</span> <span class="kw">double</span> TARIFA_AMB_MAR = <span class="num">190.50</span>;
-
         <span class="kw">int</span> nits = <span class="num">5</span>;
         <span class="kw">boolean</span> vistesAlMar = <span class="kw">true</span>;
 
@@ -275,9 +272,9 @@ FinAlgoritmo</div><div class="exemple">
 
             <span class="kw">double</span> preuNit;
             <span class="kw">if</span> (vistesAlMar) {
-                preuNit = TARIFA_AMB_MAR;
+                preuNit = <span class="num">190.50</span>;
             } <span class="kw">else</span> {
-                preuNit = TARIFA_SENSE_MAR;
+                preuNit = <span class="num">150.50</span>;
             }
 
             <span class="kw">double</span> total = nits * preuNit;
