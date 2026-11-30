@@ -315,47 +315,7 @@ Total: 37.5</pre></div>
   <div class="com-funciona"><span class="cf-label">Com funciona</span><p>Si sumem els dos textos tal com estan, el <code>+</code> els enganxa i surt <code>312.5</code>, que sembla un número però no ho és. <code>Integer.parseInt</code> i <code>Double.parseDouble</code> llegeixen el text i en treuen el número, i amb aquests ja es pot multiplicar.</p><p><code>String.valueOf</code> fa el camí contrari: converteix el resultat a text.</p></div>
 </div><div class="box box-fixat"><span class="box-label">👀 Fixa't-hi</span><p>Si el text no representa un número (per exemple <code>Integer.parseInt("hola")</code>), el programa s'atura amb una <code>NumberFormatException</code>. A l'<strong>A3</strong> aprendrem a controlar aquests errors amb <code>try-catch</code>.</p></div><details class="mes"><summary>📚 Per saber-ne més · classes envoltants (wrapper)</summary><div class="mes-body"><p>Cada tipus primitiu té una classe associada amb utilitats. Les fem servir per consultar límits (com a <a href="A1_2_dades.html">A1.2</a>) i per convertir text a número.</p><div class="table-wrap"><table><thead><tr><th>Primitiu</th><th>Classe envoltant</th><th>Utilitat</th></tr></thead><tbody><tr><td><code>int</code></td><td><code>Integer</code></td><td><code>Integer.parseInt("42")</code>, <code>Integer.MAX_VALUE</code></td></tr><tr><td><code>double</code></td><td><code>Double</code></td><td><code>Double.parseDouble("3.14")</code></td></tr><tr><td><code>boolean</code></td><td><code>Boolean</code></td><td><code>Boolean.parseBoolean("true")</code></td></tr><tr><td><code>char</code></td><td><code>Character</code></td><td><code>Character.isDigit('7')</code></td></tr></tbody></table></div><p>Com que són classes, el nom comença en majúscula. També hi ha <code>Long</code>, <code>Byte</code>, <code>Short</code> i <code>Float</code>.</p></div></details>
 </section><section class="section">
-  <div class="sec-head"><span class="sec-num">3</span><div><h2 class="sec-title">Composició seqüencial d'instruccions</h2><p class="sec-sub">Dades → procés → sortida</p></div></div>
-  <p class="lead">La <strong>composició seqüencial</strong> és l'estructura més simple: les instruccions s'executen <strong>una rere l'altra</strong>, de dalt a baix, cadascuna una sola vegada. Tots els programes que hem fet fins ara són seqüencials. Tenen sempre tres parts: <strong>dades d'entrada → procés → sortida</strong>.</p><div class="pseudo">ALGORISME PreuAmbIva
-  DADES:    preu = 25, IVA = 0.21        ← entrada
-  CÀLCUL:   total ← preu × (1 + IVA)     ← procés
-  ESCRIURE  "Total: ", total            ← sortida
-FI ALGORISME</div><h3 class="sub-title">L'ordre de les instruccions importa</h3><p class="text">En un algorisme seqüencial, cada instrucció fa servir els valors que han deixat les anteriors. Si canviem l'ordre, el resultat canvia. L'exemple clàssic és <strong>intercanviar</strong> el valor de dues variables: cal una variable auxiliar.</p><div class="exemple">
-  <div class="exemple-header"><span>PreuAmbIva amb un intercanvi de preus</span></div>
-  <div class="code-block" data-run="r5"><span class="kw">public</span> <span class="kw">class</span> <span class="cls">PreuAmbIva</span> {
-
-    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
-
-        <span class="cmt">// Dades d'entrada: les etiquetes s'han intercanviat!</span>
-        <span class="kw">final</span> <span class="kw">double</span> IVA = <span class="num">0.21</span>;
-        <span class="kw">double</span> samarreta = <span class="num">9</span>;   <span class="cmt">// hauria de valer 25</span>
-        <span class="kw">double</span> gorra = <span class="num">25</span>;      <span class="cmt">// hauria de valer 9</span>
-        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Abans:   samarreta = "</span> + samarreta
-                + <span class="str">", gorra = "</span> + gorra);
-
-        <span class="cmt">// Procés 1: intercanviem els preus amb una variable auxiliar</span>
-        <span class="kw">double</span> aux = samarreta;   <span class="cmt">// guardem el preu de la samarreta</span>
-        samarreta = gorra;        <span class="cmt">// la samarreta rep el de la gorra</span>
-        gorra = aux;              <span class="cmt">// la gorra rep l'original</span>
-
-        <span class="cmt">// Procés 2: ara sí, calculem amb el preu correcte</span>
-        <span class="kw">double</span> total = samarreta * (<span class="num">1</span> + IVA);
-
-        <span class="cmt">// Sortida</span>
-        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Després: samarreta = "</span> + samarreta
-                + <span class="str">", gorra = "</span> + gorra);
-        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Samarreta amb IVA: "</span> + total);
-
-    }
-
-}</div>
-  <div class="console"><div class="console-header">🖥️ Sortida per consola</div><pre data-out="r5">Abans:   samarreta = 9.0, gorra = 25.0
-Després: samarreta = 25.0, gorra = 9.0
-Samarreta amb IVA: 30.25</pre></div>
-  <div class="com-funciona"><span class="cf-label">Com funciona</span><p>El programa segueix les tres parts del pseudocodi en el mateix ordre: <strong>dades d'entrada</strong> (l'IVA i els preus), <strong>procés</strong> (corregir els preus i calcular el total) i <strong>sortida</strong>. No pren cap decisió ni repeteix res: s'executa de dalt a baix una sola vegada.</p><p>Per intercanviar els preus cal una variable auxiliar. Si fem directament <code>samarreta = gorra;</code>, el 9 que hi havia es perd per sempre, i <code>gorra = samarreta;</code> hi tornaria a posar un 25. Per això primer el guardem a <code>aux</code>: és com intercanviar el contingut de dos gots, cal un tercer got.</p><p>L'ordre també importa entre els dos processos: si calculéssim <code>total</code> abans de l'intercanvi, faríem servir el preu equivocat (9) i el resultat seria incorrecte.</p></div>
-</div><div class="box box-costum"><span class="box-label">✅ Bones pràctiques</span><p>Abans de programar, escriu en paper les tres parts (dades, procés i sortida) i <strong>en quin ordre</strong> s'han de calcular els valors: un valor només es pot fer servir després d'haver-lo calculat.</p></div><div class="box box-pseint"><span class="box-label">🔁 De PSeInt a Java</span><div class="table-wrap"><table class="ps-table"><thead><tr><th>PSeInt</th><th>Java</th></tr></thead><tbody><tr><td><code>Algoritmo</code> amb instruccions una rere l'altra</td><td><code>main</code> amb instruccions una rere l'altra: la mateixa estructura</td></tr><tr><td><code>aux &lt;- a</code> · <code>a &lt;- b</code> · <code>b &lt;- aux</code></td><td><code>int aux = a;</code> · <code>a = b;</code> · <code>b = aux;</code></td></tr></tbody></table></div></div>
-</section><section class="section">
-  <div class="sec-head"><span class="sec-num">4</span><div><h2 class="sec-title">Sortida per pantalla i seqüències d'escapament</h2><p class="sec-sub">Caràcters especials dins dels textos</p></div></div>
+  <div class="sec-head"><span class="sec-num">3</span><div><h2 class="sec-title">Sortida per pantalla i seqüències d'escapament</h2><p class="sec-sub">Caràcters especials dins dels textos</p></div></div>
   <p class="lead"><code>print</code> i <code>println</code> accepten qualsevol expressió i la converteixen automàticament a text. Cada instrucció escriu just on s'ha quedat l'anterior. Dins d'un text, la contrabarra <code>\</code> introdueix una <strong>seqüència d'escapament</strong>: un caràcter especial que no es pot escriure directament.</p><div class="exemple">
   <div class="exemple-header"><span class="badge badge-basic">Bàsic</span><span>print, println i seqüències d'escapament</span></div>
   <div class="code-block" data-run="r7"><span class="kw">public</span> <span class="kw">class</span> <span class="cls">SortidaPantalla</span> {
