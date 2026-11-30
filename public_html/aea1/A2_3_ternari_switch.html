@@ -248,15 +248,10 @@ FinSi</div><div class="exemple">
         <span class="kw">int</span> major = (a &gt; b) ? a : b;
         <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"El major és "</span> + major);
 
-        <span class="kw">double</span> nota = <span class="num">4.5</span>;
-        <span class="cls">String</span> resultat = (nota &gt;= <span class="num">5</span>) ? <span class="str">"Aprovat"</span> : <span class="str">"Suspès"</span>;
-        <span class="cls">System</span>.out.<span class="fn">println</span>(resultat);
-
     }
 
 }</div>
-  <div class="console"><div class="console-header">🖥️ Sortida per consola</div><pre data-out="r10">El major és 30
-Suspès</pre></div>
+  <div class="console"><div class="console-header">🖥️ Sortida per consola</div><pre data-out="r10">El major és 30</pre></div>
   <div class="com-funciona"><span class="cf-label">Com funciona</span><p><code>(a &gt; b) ? a : b</code> es llegeix "si <code>a &gt; b</code>, llavors <code>a</code>; si no, <code>b</code>". El resultat es guarda a <code>major</code>. Els dos valors han de ser del mateix tipus que la variable.</p></div>
 </div><div class="box box-costum"><span class="box-label">✅ Bones pràctiques</span><p>Fes servir el ternari <strong>només per a casos senzills</strong>. Si has de fer diverses instruccions o encadenar condicions, un <code>if / else</code> és molt més llegible.</p></div><div class="box box-pseint"><span class="box-label">🔁 De PSeInt a Java</span><div class="table-wrap"><table class="ps-table"><thead><tr><th>PSeInt</th><th>Java</th></tr></thead><tbody><tr><td><code>Si c Entonces x &lt;- v1 SiNo x &lt;- v2 FinSi</code></td><td><code>x = c ? v1 : v2;</code></td></tr></tbody></table></div></div></section><section class="section" id="switch">
   <div class="sec-head"><span class="sec-num">2</span><div><h2 class="sec-title">La sentència switch</h2><p class="sec-sub">Una variable, molts valors</p></div></div>
@@ -270,11 +265,10 @@ Suspès</pre></div>
     De Otro Modo:
         Escribir "Dia no vàlid"
 FinSegun</div><div class="exemple">
-  <div class="exemple-header"><span>Dia de la setmana i torn de treball</span></div>
+  <div class="exemple-header"><span>Dia de la setmana</span></div>
   <div class="code-block"><span class="kw">public</span> <span class="kw">class</span> <span class="cls">DiaSetmana</span> {
     <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
-        <span class="kw">int</span> dia = <span class="num">3</span>;
-        <span class="kw">char</span> torn = <span class="str">'T'</span>;   <span class="cmt">// 'M' = matí, 'T' = tarda</span>
+        <span class="kw">int</span> dia = <span class="num">6</span>;
         <span class="cmt">// switch clàssic: cada case acaba amb break</span>
         <span class="kw">switch</span> (dia) {
             <span class="kw">case</span> <span class="num">1</span>:
@@ -283,15 +277,6 @@ FinSegun</div><div class="exemple">
             <span class="kw">case</span> <span class="num">2</span>:
                 <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Dimarts"</span>);
                 <span class="kw">break</span>;
-            <span class="kw">case</span> <span class="num">3</span>:
-                <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Dimecres"</span>);
-                <span class="kw">break</span>;
-            <span class="kw">case</span> <span class="num">4</span>:
-                <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Dijous"</span>);
-                <span class="kw">break</span>;
-            <span class="kw">case</span> <span class="num">5</span>:
-                <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Divendres"</span>);
-                <span class="kw">break</span>;
             <span class="kw">case</span> <span class="num">6</span>:
             <span class="kw">case</span> <span class="num">7</span>:
                 <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Cap de setmana"</span>);
@@ -299,6 +284,16 @@ FinSegun</div><div class="exemple">
             <span class="kw">default</span>:
                 <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Dia no vàlid"</span>);
         }
+    }
+}</div>
+  <div class="console"><div class="console-header">🖥️ Sortida per consola</div><pre>Cap de setmana</pre></div>
+  <div class="com-funciona"><span class="cf-label">Com funciona</span><p>És la traducció del <code>Segun</code>: compara <code>dia</code> amb cada <code>case</code> i, quan en troba un que coincideix, n'executa el codi fins al <code>break</code>, que surt del <code>switch</code>. Els casos 6 i 7 estan apilats sense <code>break</code> entre ells, com el <code>6, 7:</code> de PSeInt, de manera que tots dos executen el mateix codi: amb 6 es mostra "Cap de setmana".</p></div>
+</div><div class="box box-errors"><span class="box-label">⚠️ Errors típics</span><p><strong>No oblidis el <code>break</code>.</strong> Sense <code>break</code>, Java continua executant els <code>case</code> següents sense comprovar-los (<em>fall-through</em>). Només l'ometem a propòsit per agrupar casos, com el 6 i el 7 de l'exemple.</p></div><h3 class="sub-title" id="switchnou">Clàssic o amb fletxa? (Java 14+)</h3><p class="text">Des de Java 14 hi ha una sintaxi més curta amb <code>-&gt;</code>. Té dos avantatges: <strong>no cal <code>break</code></strong> (no hi ha fall-through) i el <code>switch</code> pot <strong>retornar un valor</strong> que guardem en una variable. S'assembla més al <code>Segun</code> de PSeInt, que també permet <code>1, 2, 3:</code>.</p><div class="table-wrap"><table><thead><tr><th></th><th>switch clàssic (<code>:</code>)</th><th>switch amb fletxa (<code>-&gt;</code>)</th><th>PSeInt</th></tr></thead><tbody><tr><td>Inici</td><td><code>switch (v) {</code></td><td><code>switch (v) {</code></td><td><code>Segun v Hacer</code></td></tr><tr><td>Un valor</td><td><code>case 1:</code> … <code>break;</code></td><td><code>case 1 -&gt; …;</code></td><td><code>1:</code></td></tr><tr><td>Diversos valors per cas</td><td>Apilant <code>case 6:</code> <code>case 7:</code></td><td><code>case 6, 7 -&gt;</code></td><td><code>6, 7:</code></td></tr><tr><td>La resta de valors</td><td><code>default:</code></td><td><code>default -&gt;</code></td><td><code>De Otro Modo:</code></td></tr><tr><td>Final</td><td><code>}</code></td><td><code>}</code> (o <code>};</code> si retorna un valor)</td><td><code>FinSegun</code></td></tr><tr><td>Cal <code>break</code></td><td>Sí</td><td>No</td><td>No</td></tr><tr><td>Pot retornar un valor</td><td>No</td><td>Sí (amb <code>yield</code> si és un bloc)</td><td>No. Un <code>Segun</code> que només fa <code>x &lt;- …</code> a cada cas és, a Java, <code>x = switch (v) { … };</code></td></tr><tr><td>Versió de Java</td><td>Totes</td><td>14 o superior</td><td>—</td></tr></tbody></table></div><div class="exemple">
+  <div class="exemple-header"><span>Torn de treball amb el switch amb fletxa</span></div>
+  <div class="code-block"><span class="kw">public</span> <span class="kw">class</span> <span class="cls">Torn</span> {
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
+        <span class="kw">int</span> dia = <span class="num">3</span>;
+        <span class="kw">char</span> torn = <span class="str">'T'</span>;   <span class="cmt">// 'M' = matí, 'T' = tarda</span>
         <span class="cmt">// switch amb fletxa sobre un char: retorna un valor i no cal break</span>
         <span class="cls">String</span> horari = <span class="kw">switch</span> (torn) {
             <span class="kw">case</span> <span class="str">'M'</span>, <span class="str">'m'</span> -&gt; <span class="str">"Torn de matí: de 9 a 14 h"</span>;
@@ -314,10 +309,9 @@ FinSegun</div><div class="exemple">
         <span class="cls">System</span>.out.<span class="fn">println</span>(horari);
     }
 }</div>
-  <div class="console"><div class="console-header">🖥️ Sortida per consola</div><pre>Dimecres
-Torn de tarda: de 16 a 20 h</pre></div>
-  <div class="com-funciona"><span class="cf-label">Com funciona</span><p>El primer <code>switch</code> és el clàssic: compara <code>dia</code> amb cada <code>case</code>; amb 3 mostra "Dimecres" i el <code>break</code> en surt. Els casos 6 i 7 estan apilats sense <code>break</code> entre ells, de manera que tots dos executen el mateix codi.</p><p>El segon fa servir la fletxa <code>-&gt;</code> i <strong>retorna un valor</strong>, que es guarda a <code>horari</code>: no cal <code>break</code>, i diversos valors al mateix cas se separen amb comes (<code>'T', 't'</code>). Treballa amb un <code>char</code>, que s'escriu entre cometes simples; amb un <code>String</code> funciona igual (<code>case "cafè", "tallat" -&gt;</code>). Si <code>torn</code> no coincideix amb cap cas, s'aplica el <code>default</code>.</p><p>Quan un cas necessita més d'una instrucció, s'escriu un bloc <code>{ }</code> i el valor es retorna amb <code>yield</code>. Dins del bloc hi pot haver qualsevol instrucció, també un <code>if</code>: aquí la tarda del divendres té un missatge propi. Fixa't en el <code>;</code> final, després de la clau: tota la instrucció és una assignació.</p></div>
-</div><div class="box box-errors"><span class="box-label">⚠️ Errors típics</span><p><strong>No oblidis el <code>break</code>.</strong> Sense <code>break</code>, Java continua executant els <code>case</code> següents sense comprovar-los (<em>fall-through</em>). Només l'ometem a propòsit per agrupar casos, com el 6 i el 7 de l'exemple.</p></div><h3 class="sub-title" id="switchnou">Clàssic o amb fletxa? (Java 14+)</h3><p class="text">Des de Java 14 hi ha una sintaxi més curta amb <code>-&gt;</code>. Té dos avantatges: <strong>no cal <code>break</code></strong> (no hi ha fall-through) i el <code>switch</code> pot <strong>retornar un valor</strong> que guardem en una variable. S'assembla més al <code>Segun</code> de PSeInt, que també permet <code>1, 2, 3:</code>.</p><div class="table-wrap"><table><thead><tr><th></th><th>switch clàssic (<code>:</code>)</th><th>switch amb fletxa (<code>-&gt;</code>)</th><th>PSeInt</th></tr></thead><tbody><tr><td>Inici</td><td><code>switch (v) {</code></td><td><code>switch (v) {</code></td><td><code>Segun v Hacer</code></td></tr><tr><td>Un valor</td><td><code>case 1:</code> … <code>break;</code></td><td><code>case 1 -&gt; …;</code></td><td><code>1:</code></td></tr><tr><td>Diversos valors per cas</td><td>Apilant <code>case 6:</code> <code>case 7:</code></td><td><code>case 6, 7 -&gt;</code></td><td><code>6, 7:</code></td></tr><tr><td>La resta de valors</td><td><code>default:</code></td><td><code>default -&gt;</code></td><td><code>De Otro Modo:</code></td></tr><tr><td>Final</td><td><code>}</code></td><td><code>}</code> (o <code>};</code> si retorna un valor)</td><td><code>FinSegun</code></td></tr><tr><td>Cal <code>break</code></td><td>Sí</td><td>No</td><td>No</td></tr><tr><td>Pot retornar un valor</td><td>No</td><td>Sí (amb <code>yield</code> si és un bloc)</td><td>No. Un <code>Segun</code> que només fa <code>x &lt;- …</code> a cada cas és, a Java, <code>x = switch (v) { … };</code></td></tr><tr><td>Versió de Java</td><td>Totes</td><td>14 o superior</td><td>—</td></tr></tbody></table></div>
+  <div class="console"><div class="console-header">🖥️ Sortida per consola</div><pre>Torn de tarda: de 16 a 20 h</pre></div>
+  <div class="com-funciona"><span class="cf-label">Com funciona</span><p>Aquest <code>switch</code> fa servir la fletxa <code>-&gt;</code> i <strong>retorna un valor</strong>, que es guarda a <code>horari</code>: no cal <code>break</code>, i diversos valors al mateix cas se separen amb comes (<code>'T', 't'</code>). Treballa amb un <code>char</code>, que s'escriu entre cometes simples; amb un <code>String</code> funciona igual (<code>case "cafè", "tallat" -&gt;</code>). Si <code>torn</code> no coincideix amb cap cas, s'aplica el <code>default</code>.</p><p>Quan un cas necessita més d'una instrucció, s'escriu un bloc <code>{ }</code> i el valor es retorna amb <code>yield</code>. Dins del bloc hi pot haver qualsevol instrucció, també un <code>if</code>: aquí la tarda del divendres té un missatge propi. Fixa't en el <code>;</code> final, després de la clau: tota la instrucció és una assignació.</p></div>
+</div>
 </section><section class="section" id="exercicis">
   <div class="sec-head"><span class="sec-num">✍</span><div><h2 class="sec-title">Exercicis</h2><p class="sec-sub">Posa-ho tot en pràctica</p></div></div>
   <p class="lead">Aquests dos exercicis fan servir tot el que has vist: el <code>switch</code> clàssic amb <code>case</code> i <code>break</code>, el <code>switch</code> amb fletxa que retorna un valor i l'operador ternari. Escriu-los i compara la sortida amb l'exemple d'execució.</p><div class="exercici-card practica" id="ex1">
