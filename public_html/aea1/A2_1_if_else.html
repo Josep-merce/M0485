@@ -150,6 +150,8 @@
     details.pista { background:#fffbeb; border-color:#fde68a; }
     details.pista > summary { color:#92400e; }
     .repte { margin:.75rem 0 0; }
+    .toggle-bar { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:.75rem; }
+    .pseudo[hidden], .exercici-tasques[hidden] { display:none; }
     /* Solució desplegable */
     .ex-claus { display:none; border:2px solid #bbf7d0; border-radius:var(--radius); margin:-.5rem 0 1.25rem; }
     .ex-claus.visible { display:block; }
@@ -281,13 +283,12 @@ Preu final: 108.0 €</pre></div>
         Escribir numero, " és senar"
     FinSi
 FinAlgoritmo</div><div class="exemple">
-  <div class="exemple-header"><span>Parell o senar i control d'accés</span></div>
+  <div class="exemple-header"><span>Parell o senar</span></div>
   <div class="code-block" data-run="r3"><span class="kw">public</span> <span class="kw">class</span> <span class="cls">ParellSenar</span> {
 
     <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
 
         <span class="kw">int</span> numero = <span class="num">17</span>;
-        <span class="kw">int</span> edat = <span class="num">16</span>;
 
         <span class="cmt">// Un número és parell si el residu de dividir-lo entre 2 és 0</span>
         <span class="kw">if</span> (numero % <span class="num">2</span> == <span class="num">0</span>) {
@@ -296,19 +297,11 @@ FinAlgoritmo</div><div class="exemple">
             <span class="cls">System</span>.out.<span class="fn">println</span>(numero + <span class="str">" és senar"</span>);
         }
 
-        <span class="cmt">// Accés: o és major d'edat o no ho és</span>
-        <span class="kw">if</span> (edat &gt;= <span class="num">18</span>) {
-            <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Accés permès."</span>);
-        } <span class="kw">else</span> {
-            <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Accés denegat: cal ser major d'edat."</span>);
-        }
-
     }
 
 }</div>
-  <div class="console"><div class="console-header">🖥️ Sortida per consola</div><pre data-out="r3">17 és senar
-Accés denegat: cal ser major d'edat.</pre></div>
-  <div class="com-funciona"><span class="cf-label">Com funciona</span><p>El residu <code>numero % 2</code> només pot ser 0 o 1. Si és 0 el número és parell; en qualsevol altre cas entra a l'<code>else</code>. No cal escriure cap condició a l'<code>else</code>: és "tota la resta".</p><p>La segona decisió segueix el mateix patró amb una comparació: si <code>edat &gt;= 18</code> és cert es mostra "Accés permès."; si és fals, com passa amb 16 anys, s'executa el bloc de l'<code>else</code>. En cada <code>if / else</code> s'executa sempre un i només un dels dos missatges.</p></div>
+  <div class="console"><div class="console-header">🖥️ Sortida per consola</div><pre data-out="r3">17 és senar</pre></div>
+  <div class="com-funciona"><span class="cf-label">Com funciona</span><p>El residu <code>numero % 2</code> només pot ser 0 o 1. Si és 0 el número és parell; en qualsevol altre cas entra a l'<code>else</code>. No cal escriure cap condició a l'<code>else</code>: és "tota la resta".</p></div>
 </div><div class="box box-pseint"><span class="box-label">🔁 De PSeInt a Java</span><div class="table-wrap"><table class="ps-table"><thead><tr><th>PSeInt</th><th>Java</th></tr></thead><tbody><tr><td><code>numero MOD 2</code></td><td><code>numero % 2</code></td></tr><tr><td><code>Si … SiNo … FinSi</code></td><td><code>if (…) { … } else { … }</code></td></tr></tbody></table></div></div></section><section class="section" id="multiple">
   <div class="sec-head"><span class="sec-num">4</span><div><h2 class="sec-title">Alternativa múltiple: else if</h2><p class="sec-sub">Diversos casos, un sol camí</p></div></div>
   <p class="lead">Quan hi ha més de dues opcions encadenem condicions amb <code>else if</code>. Java les comprova <strong>de dalt a baix</strong> i executa el bloc de la <strong>primera</strong> que sigui certa; la resta ja no es comproven. L'<code>else</code> final recull tots els altres casos.</p><p class="text">PSeInt no té <code>else if</code>: s'escriu posant un <code>Si</code> dins del <code>SiNo</code>. A Java es pot fer igual, però és més clar "aplanar-ho" amb <code>else if</code>:</p><div class="pseudo">Algoritmo Signe
@@ -458,7 +451,7 @@ Preu de l'entrada: 3.5 €</pre></div><div class="ex-grid"><div class="solucio-w
   <div class="exercici-header"><span class="exercici-num">✍️ Ara tu · Exercici 2</span><span class="exercici-title">L'aparcament</span><span class="badge badge-mitja" style="margin-left:auto">Mitjà</span></div>
   <div class="exercici-body">
     <div class="passos-ex"><span class="pas-ex">1 · Llegeix l'algorisme</span><span class="flux-fl">→</span><span class="pas-ex">2 · Escriu-lo en Java</span><span class="flux-fl">→</span><span class="pas-ex">3 · Executa i compara</span></div>
-    <p>Un aparcament cobra segons els minuts d'estada: la <strong>primera mitja hora és gratuïta</strong>, fins a <strong>2 hores</strong> es paga una tarifa fixa de <strong>3 €</strong> i, a partir de les 2 hores, cada minut extra costa <strong>0.1 €</strong>. Si el temps és negatiu, és un error. Aquest algorisme <strong>demana per teclat</strong> els minuts d'estada i fa servir <code>Si</code> niats dins de <code>SiNo</code>: tradueix-lo a Java a la classe <code>Aparcament</code> amb una cadena <code>else if</code>.</p><div class="pseudo">Algoritmo Aparcament
+    <p>Un aparcament cobra segons els minuts d'estada: la <strong>primera mitja hora és gratuïta</strong>, fins a <strong>2 hores</strong> es paga una tarifa fixa de <strong>3 €</strong> i, a partir de les 2 hores, cada minut extra costa <strong>0.1 €</strong>. Si el temps és negatiu, és un error. Aquest algorisme <strong>demana per teclat</strong> els minuts d'estada i fa servir <code>Si</code> niats dins de <code>SiNo</code>: tradueix-lo a Java a la classe <code>Aparcament</code> amb una cadena <code>else if</code>.</p><div class="toggle-bar"><button type="button" class="btn-solucio btn-toggle" onclick="toggleBloc(this)" aria-controls="ex2-pseudo" aria-expanded="false" data-closed="Veure pseudocodi" data-open="Amagar pseudocodi"><span class="icon">▶</span><span class="label">Veure pseudocodi</span></button><button type="button" class="btn-solucio btn-toggle" onclick="toggleBloc(this)" aria-controls="ex2-ajuda" aria-expanded="false" data-closed="Veure ajuda" data-open="Amagar ajuda"><span class="icon">▶</span><span class="label">Veure ajuda</span></button></div><div class="pseudo" id="ex2-pseudo" hidden>Algoritmo Aparcament
     Definir minuts Como Entero
     Definir preu Como Real
 
@@ -487,7 +480,7 @@ Preu de l'entrada: 3.5 €</pre></div><div class="ex-grid"><div class="solucio-w
     FinSi
 
     Escribir "Import: ", preu, " €"
-FinAlgoritmo</div><ul class="exercici-tasques"><li>Cada <code>SiNo</code> amb un <code>Si</code> a dins → <code>} else if (…) {</code>. Al final només cal una <code>}</code>, no tres <code>FinSi</code>.</li><li>Guarda la tarifa fixa (3 €) i el preu del minut extra (0.1 €) en constants <code>final</code>.</li><li>Llegeix els minuts amb <code>sc.nextInt()</code>.</li><li>Abans de mostrar l'import, arrodoneix-lo a cèntims amb <code>Math.round(preu * 100) / 100.0</code>, com a l'<a href="A1_4_conversions_sequencial.html">A1.4</a>: sense arrodonir, 143 minuts donen <code>5.300000000000001 €</code>.</li><li>Prova-ho també introduint <code>20</code>, <code>90</code> i <code>-5</code> i comprova que cada valor entra a la branca que toca.</li></ul><div class="console"><div class="console-header">🖥️ Exemple d'execució</div><pre>Minuts d'estada? 135
+FinAlgoritmo</div><ul class="exercici-tasques" id="ex2-ajuda" hidden><li>Cada <code>SiNo</code> amb un <code>Si</code> a dins → <code>} else if (…) {</code>. Al final només cal una <code>}</code>, no tres <code>FinSi</code>.</li><li>Guarda la tarifa fixa (3 €) i el preu del minut extra (0.1 €) en constants <code>final</code>.</li><li>Llegeix els minuts amb <code>sc.nextInt()</code>.</li><li>Abans de mostrar l'import, arrodoneix-lo a cèntims amb <code>Math.round(preu * 100) / 100.0</code>, com a l'<a href="A1_4_conversions_sequencial.html">A1.4</a>: sense arrodonir, 143 minuts donen <code>5.300000000000001 €</code>.</li><li>Prova-ho també introduint <code>20</code>, <code>90</code> i <code>-5</code> i comprova que cada valor entra a la branca que toca.</li></ul><div class="console"><div class="console-header">🖥️ Exemple d'execució</div><pre>Minuts d'estada? 135
 
 Temps d'estada: 135 min
 Tarifa llarga: 0.1 € per minut extra
@@ -548,6 +541,15 @@ Import: 4.5 €</pre></div><div class="ex-grid"><div class="solucio-wrap">
   Institut La Mercè · Formació Professional &nbsp;·&nbsp; Cicle DAW · Mòdul M0485 Programació
 </footer>
 <script>
+  // Mostra/amaga un bloc (pseudocodi, ajuda) indicat per aria-controls
+  function toggleBloc(btn) {
+    const bloc = document.getElementById(btn.getAttribute('aria-controls'));
+    const obert = bloc.hidden;
+    bloc.hidden = !obert;
+    btn.classList.toggle('obert', obert);
+    btn.setAttribute('aria-expanded', String(obert));
+    btn.querySelector('.label').textContent = obert ? btn.dataset.open : btn.dataset.closed;
+  }
   function toggleSolucio(btn) {
     const body = btn.closest('.solucio-wrap').querySelector('.solucio-body');
     const obert = !body.classList.contains('visible');

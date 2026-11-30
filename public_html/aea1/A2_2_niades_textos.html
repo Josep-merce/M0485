@@ -150,6 +150,8 @@
     details.pista { background:#fffbeb; border-color:#fde68a; }
     details.pista > summary { color:#92400e; }
     .repte { margin:.75rem 0 0; }
+    .toggle-bar { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:.75rem; }
+    .pseudo[hidden], .exercici-tasques[hidden] { display:none; }
     /* Solució desplegable */
     .ex-claus { display:none; border:2px solid #bbf7d0; border-radius:var(--radius); margin:-.5rem 0 1.25rem; }
     .ex-claus.visible { display:block; }
@@ -319,16 +321,7 @@ Regal: esmorzar a la terrassa!</pre></div>
 }</div>
   <div class="console"><div class="console-header">🖥️ Sortida per consola</div><pre data-out="r9">Has acceptat les condicions.</pre></div>
   <div class="com-funciona"><span class="cf-label">Com funciona</span><p>Amb <code>equalsIgnoreCase</code>, "SI", "si" i "Si" són la mateixa resposta. Si la resposta no és cap de les dues, l'<code>else</code> final la marca com a no vàlida.</p></div>
-</div><div class="box box-errors"><span class="box-label">⚠️ Errors típics</span><p><strong>Per què no <code>==</code>?</strong> Amb textos, <code>==</code> comprova si les dues variables apunten al <em>mateix objecte</em> a la memòria, no si el contingut és igual. De vegades sembla que funciona i d'altres no. Entendràs el motiu quan estudiem els objectes a l'AEA2; de moment, recorda: <strong>textos → <code>equals</code></strong>.</p></div></section><section class="section" id="demos">
-  <div class="sec-head"><span class="sec-num">✎</span><div><h2 class="sec-title">Comprova-ho</h2><p class="sec-sub">Dos exercicis ràpids per repassar tota la subpàgina</p></div></div>
-  <p class="lead">Comprova que saps decidir quan cal niar i que comprens com es comparen els textos. Tots dos són interactius: tria una opció i veuràs la resposta.</p><div class="exercici-card demo">
-  <div class="exercici-header"><span class="exercici-num">Demo 1</span><span class="exercici-title">Niar o combinar?</span><span class="badge badge-mitja" style="margin-left:auto">Mitjà</span></div>
-  <div class="exercici-body"><p>Per a cada situació, tria si cal <code>if</code> niats o n'hi ha prou amb una condició amb <code>&amp;&amp;</code>.</p><div class="qi"><div class="qi-text"><span class="qi-n">1.</span> Si és major d'edat i té carnet, mostrar "Pot conduir". Si no, no cal dir res.</div><div class="qi-opts" role="group"><button type="button" class="qi-btn" data-ok="0">if niats</button><button type="button" class="qi-btn" data-ok="1">Condició amb &amp;&amp;</button></div><div class="qi-fb" aria-live="polite" hidden></div><div class="qi-exp" hidden>Només hi ha un missatge: n'hi ha prou amb <code>if (edat &gt;= 18 &amp;&amp; teCarnet)</code>.</div></div><div class="qi"><div class="qi-text"><span class="qi-n">2.</span> Missatges diferents si és menor d'edat i si és major però no té carnet.</div><div class="qi-opts" role="group"><button type="button" class="qi-btn" data-ok="1">if niats</button><button type="button" class="qi-btn" data-ok="0">Condició amb &amp;&amp;</button></div><div class="qi-fb" aria-live="polite" hidden></div><div class="qi-exp" hidden>Cada motiu té el seu missatge: cal saber quina condició ha fallat.</div></div><div class="qi"><div class="qi-text"><span class="qi-n">3.</span> Validar que les dades són correctes i, només llavors, fer el càlcul; si no, mostrar un error.</div><div class="qi-opts" role="group"><button type="button" class="qi-btn" data-ok="1">if niats</button><button type="button" class="qi-btn" data-ok="0">Condició amb &amp;&amp;</button></div><div class="qi-fb" aria-live="polite" hidden></div><div class="qi-exp" hidden>El càlcul va dins de la branca de dades correctes, que pot tenir les seves pròpies decisions.</div></div><button type="button" class="btn-reset" onclick="reiniciaDemo(this)">↺ Torna-ho a provar</button></div>
-</div><div class="exercici-card demo">
-  <div class="exercici-header"><span class="exercici-num">Demo 2</span><span class="exercici-title">true o false?</span><span class="badge badge-basic" style="margin-left:auto">Bàsic</span></div>
-  <div class="exercici-body"><p>Tenim <code>String a = "Hola";</code>. Tria què val cada expressió.</p><div class="qi"><div class="qi-text"><span class="qi-n">1.</span> <code>a.equals("hola")</code></div><div class="qi-opts" role="group"><button type="button" class="qi-btn" data-ok="0">true</button><button type="button" class="qi-btn" data-ok="1">false</button></div><div class="qi-fb" aria-live="polite" hidden></div><div class="qi-exp" hidden><code>equals</code> distingeix majúscules: "Hola" i "hola" no són iguals.</div></div><div class="qi"><div class="qi-text"><span class="qi-n">2.</span> <code>a.equalsIgnoreCase("HOLA")</code></div><div class="qi-opts" role="group"><button type="button" class="qi-btn" data-ok="1">true</button><button type="button" class="qi-btn" data-ok="0">false</button></div><div class="qi-fb" aria-live="polite" hidden></div><div class="qi-exp" hidden>No mira majúscules ni minúscules.</div></div><div class="qi"><div class="qi-text"><span class="qi-n">3.</span> <code>!a.equals("Adeu")</code></div><div class="qi-opts" role="group"><button type="button" class="qi-btn" data-ok="1">true</button><button type="button" class="qi-btn" data-ok="0">false</button></div><div class="qi-fb" aria-live="polite" hidden></div><div class="qi-exp" hidden><code>a.equals("Adeu")</code> és false i <code>!</code> l'inverteix.</div></div><button type="button" class="btn-reset" onclick="reiniciaDemo(this)">↺ Torna-ho a provar</button></div>
-</div>
-</section><section class="section" id="exercicis">
+</div><div class="box box-errors"><span class="box-label">⚠️ Errors típics</span><p><strong>Per què no <code>==</code>?</strong> Amb textos, <code>==</code> comprova si les dues variables apunten al <em>mateix objecte</em> a la memòria, no si el contingut és igual. De vegades sembla que funciona i d'altres no. Entendràs el motiu quan estudiem els objectes a l'AEA2; de moment, recorda: <strong>textos → <code>equals</code></strong>.</p></div></section><section class="section" id="exercicis">
   <div class="sec-head"><span class="sec-num">✍</span><div><h2 class="sec-title">Exercicis</h2><p class="sec-sub">Posa-ho tot en pràctica</p></div></div>
   <p class="lead">Aquests dos exercicis fan servir tot el que has vist: alternatives niades, condicions combinades i comparació de textos amb <code>equals</code>, <code>equalsIgnoreCase</code> i <code>isEmpty</code>. Escriu-los i compara la sortida amb l'exemple d'execució.</p><div class="exercici-card practica" id="ex1">
   <div class="exercici-header"><span class="exercici-num">✍️ Ara tu · Exercici 1</span><span class="exercici-title">El codi de descompte</span><span class="badge badge-basic" style="margin-left:auto">Bàsic</span></div>
@@ -388,7 +381,7 @@ Codi Estiu: 10 % de descompte.</pre></div><div class="ex-grid"><div class="soluc
   <div class="exercici-header"><span class="exercici-num">✍️ Ara tu · Exercici 2</span><span class="exercici-title">L'entrada del museu</span><span class="badge badge-mitja" style="margin-left:auto">Mitjà</span></div>
   <div class="exercici-body">
     <div class="passos-ex"><span class="pas-ex">1 · Llegeix l'algorisme</span><span class="flux-fl">→</span><span class="pas-ex">2 · Escriu-lo en Java</span><span class="flux-fl">→</span><span class="pas-ex">3 · Executa i compara</span></div>
-    <p>Un museu tanca els dilluns. Els altres dies, l'entrada és gratuïta per als menors de 12 anys, costa 5 € a partir de 65 anys i 9 € a la resta. Primer es mira el dia i, només si el museu és obert, es calcula el preu: per això l'algorisme fa servir <code>Si</code> niats. L'algorisme <strong>demana per teclat</strong> l'edat del visitant i el dia de la setmana. Classe <code>Museu</code>.</p><div class="pseudo">Algoritmo Museu
+    <p>Un museu tanca els dilluns. Els altres dies, l'entrada és gratuïta per als menors de 12 anys, costa 5 € a partir de 65 anys i 9 € a la resta. Primer es mira el dia i, només si el museu és obert, es calcula el preu: per això l'algorisme fa servir <code>Si</code> niats. L'algorisme <strong>demana per teclat</strong> l'edat del visitant i el dia de la setmana. Classe <code>Museu</code>.</p><div class="toggle-bar"><button type="button" class="btn-solucio btn-toggle" onclick="toggleBloc(this)" aria-controls="ex2-pseudo" aria-expanded="false" data-closed="Veure pseudocodi" data-open="Amagar pseudocodi"><span class="icon">▶</span><span class="label">Veure pseudocodi</span></button><button type="button" class="btn-solucio btn-toggle" onclick="toggleBloc(this)" aria-controls="ex2-ajuda" aria-expanded="false" data-closed="Veure ajuda" data-open="Amagar ajuda"><span class="icon">▶</span><span class="label">Veure ajuda</span></button></div><div class="pseudo" id="ex2-pseudo" hidden>Algoritmo Museu
     Definir edat, preu Como Entero
     Definir dia Como Cadena
     Escribir Sin Saltar "Edat? "
@@ -411,7 +404,7 @@ Codi Estiu: 10 % de descompte.</pre></div><div class="ex-grid"><div class="soluc
         Escribir "Dia: ", dia
         Escribir "Entrada: ", preu, " €"
     FinSi
-FinAlgoritmo</div><ul class="exercici-tasques"><li>El dia es compara amb <code>equalsIgnoreCase</code>: <code>"Dilluns"</code> i <code>"dilluns"</code> han de donar el mateix.</li><li>Mantén l'<code>if</code> exterior del dia i, a dins, escriu la tria del preu amb <code>else if</code>. Els preus de 5 i 9 € poden ser constants.</li><li>Llegeix l'edat amb <code>sc.nextInt()</code> i el dia (una sola paraula) amb <code>sc.next()</code>.</li><li>Prova amb el dia <code>DILLUNS</code> i amb les edats 11 i 12, 64 i 65.</li></ul><div class="console"><div class="console-header">🖥️ Exemple d'execució</div><pre>Edat? 70
+FinAlgoritmo</div><ul class="exercici-tasques" id="ex2-ajuda" hidden><li>El dia es compara amb <code>equalsIgnoreCase</code>: <code>"Dilluns"</code> i <code>"dilluns"</code> han de donar el mateix.</li><li>Mantén l'<code>if</code> exterior del dia i, a dins, escriu la tria del preu amb <code>else if</code>. Els preus de 5 i 9 € poden ser constants.</li><li>Llegeix l'edat amb <code>sc.nextInt()</code> i el dia (una sola paraula) amb <code>sc.next()</code>.</li><li>Prova amb el dia <code>DILLUNS</code> i amb les edats 11 i 12, 64 i 65.</li></ul><div class="console"><div class="console-header">🖥️ Exemple d'execució</div><pre>Edat? 70
 Dia de la setmana? Dimecres
 
 Dia: Dimecres
@@ -460,6 +453,15 @@ Entrada: 5 €</pre></div><div class="ex-grid"><div class="solucio-wrap">
   Institut La Mercè · Formació Professional &nbsp;·&nbsp; Cicle DAW · Mòdul M0485 Programació
 </footer>
 <script>
+  // Mostra/amaga un bloc (pseudocodi, ajuda) indicat per aria-controls
+  function toggleBloc(btn) {
+    const bloc = document.getElementById(btn.getAttribute('aria-controls'));
+    const obert = bloc.hidden;
+    bloc.hidden = !obert;
+    btn.classList.toggle('obert', obert);
+    btn.setAttribute('aria-expanded', String(obert));
+    btn.querySelector('.label').textContent = obert ? btn.dataset.open : btn.dataset.closed;
+  }
   function toggleSolucio(btn) {
     const body = btn.closest('.solucio-wrap').querySelector('.solucio-body');
     const obert = !body.classList.contains('visible');
