@@ -388,9 +388,8 @@ Dies per retornar-lo: 18 de 30</pre></div>
   <div class="exercici-header"><span class="exercici-num">✍️ Ara tu · Exercici 1</span><span class="exercici-title">La fitxa de la pel·lícula</span><span class="badge badge-basic" style="margin-left:auto">Bàsic</span></div>
   <div class="exercici-body">
     <div class="passos-ex"><span class="pas-ex">1 · Llegeix l'algorisme</span><span class="flux-fl">→</span><span class="pas-ex">2 · Escriu-lo en Java</span><span class="flux-fl">→</span><span class="pas-ex">3 · Executa i compara</span></div>
-    <p>Una videoteca guarda unes quantes dades de cada pel·lícula: el títol, l'any, la valoració, la versió (<strong>O</strong> original o <strong>D</strong> doblada) i si té subtítols. Aquest algorisme <strong>demana per teclat</strong> les dades d'una pel·lícula i en mostra la fitxa. Tradueix-lo a Java a la classe <code>Pelicula</code> triant el tipus adequat per a cada dada.</p><div class="pseudo">Algoritmo Pelicula
+    <p>Una videoteca guarda unes quantes dades de cada pel·lícula: el títol, la valoració, la versió (<strong>O</strong> original o <strong>D</strong> doblada) i si té subtítols. Aquest algorisme <strong>demana per teclat</strong> les dades d'una pel·lícula i en mostra la fitxa. Tradueix-lo a Java a la classe <code>Pelicula</code> triant el tipus adequat per a cada dada.</p><div class="pseudo">Algoritmo Pelicula
     Definir titol, versio Como Caracter
-    Definir any Como Entero
     Definir valoracio Como Real
     Definir subtitulada Como Logico
 
@@ -398,23 +397,20 @@ Dies per retornar-lo: 18 de 30</pre></div>
     Leer titol
     Escribir Sin Saltar "Versió (O/D)? "
     Leer versio
-    Escribir Sin Saltar "Any? "
-    Leer any
     Escribir Sin Saltar "Valoració? "
     Leer valoracio
     Escribir Sin Saltar "Subtitulada (true/false)? "
     Leer subtitulada
     Escribir ""
 
-    Escribir titol, " (", any, ") · ", valoracio
+    Escribir titol, " · ", valoracio
     Escribir "Versió: ", versio, " · Subtitulada: ", subtitulada
-FinAlgoritmo</div><ul class="exercici-tasques"><li><code>Entero</code> → <code>int</code>, <code>Real</code> → <code>double</code>, <code>Logico</code> → <code>boolean</code>. <code>Caracter</code> pot ser un text (<code>String</code>) o una sola lletra (<code>char</code>): pensa quina dada guarda cada variable.</li><li><code>Leer</code> → el mètode de l'<code>Scanner</code> de cada tipus: <code>nextLine()</code> per al títol (té espais), <code>nextInt()</code>, <code>nextDouble()</code>, <code>nextBoolean()</code> i, per a un <code>char</code>, <code>next().charAt(0)</code> (vegeu la <a href="#llegir-teclat">taula de lectura</a>). Llegeix el títol primer.</li></ul><div class="console"><div class="console-header">🖥️ Exemple d'execució</div><pre>Títol? La vida és bella
+FinAlgoritmo</div><ul class="exercici-tasques"><li><code>Real</code> → <code>double</code>, <code>Logico</code> → <code>boolean</code>. <code>Caracter</code> pot ser un text (<code>String</code>) o una sola lletra (<code>char</code>): pensa quina dada guarda cada variable.</li><li><code>Leer</code> → el mètode de l'<code>Scanner</code> de cada tipus: <code>nextLine()</code> per al títol (té espais), <code>nextDouble()</code>, <code>nextBoolean()</code> i, per a un <code>char</code>, <code>next().charAt(0)</code> (vegeu la <a href="#llegir-teclat">taula de lectura</a>). Llegeix el títol primer.</li></ul><div class="console"><div class="console-header">🖥️ Exemple d'execució</div><pre>Títol? La vida és bella
 Versió (O/D)? O
-Any? 1997
 Valoració? 8,6
 Subtitulada (true/false)? true
 
-La vida és bella (1997) · 8.6
+La vida és bella · 8.6
 Versió: O · Subtitulada: true</pre></div><div class="ex-grid"><div class="solucio-wrap">
     <button type="button" class="btn-solucio" onclick="toggleSolucio(this)" aria-expanded="false" data-closed="Veure solució" data-open="Amagar solució">
       <span class="icon">▶</span><span class="label">Veure solució</span>
@@ -432,15 +428,13 @@ Versió: O · Subtitulada: true</pre></div><div class="ex-grid"><div class="solu
         <span class="cls">String</span> titol = sc.<span class="fn">nextLine</span>();           <span class="cmt">// text amb espais: tota la línia</span>
         <span class="cls">System</span>.out.<span class="fn">print</span>(<span class="str">"Versió (O/D)? "</span>);
         <span class="kw">char</span> versio = sc.<span class="fn">next</span>().<span class="fn">charAt</span>(<span class="num">0</span>);      <span class="cmt">// una sola lletra (O = original, D = doblada)</span>
-        <span class="cls">System</span>.out.<span class="fn">print</span>(<span class="str">"Any? "</span>);
-        <span class="kw">int</span> any = sc.<span class="fn">nextInt</span>();                 <span class="cmt">// enter</span>
         <span class="cls">System</span>.out.<span class="fn">print</span>(<span class="str">"Valoració? "</span>);
         <span class="kw">double</span> valoracio = sc.<span class="fn">nextDouble</span>();     <span class="cmt">// decimal: al teclat, amb coma</span>
         <span class="cls">System</span>.out.<span class="fn">print</span>(<span class="str">"Subtitulada (true/false)? "</span>);
         <span class="kw">boolean</span> subtitulada = sc.<span class="fn">nextBoolean</span>(); <span class="cmt">// true o false, en minúscula</span>
         <span class="cls">System</span>.out.<span class="fn">println</span>();
 
-        <span class="cls">System</span>.out.<span class="fn">println</span>(titol + <span class="str">" ("</span> + any + <span class="str">") · "</span> + valoracio);
+        <span class="cls">System</span>.out.<span class="fn">println</span>(titol + <span class="str">" · "</span> + valoracio);
         <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Versió: "</span> + versio + <span class="str">" · Subtitulada: "</span> + subtitulada);
 
         sc.<span class="fn">close</span>();
@@ -448,7 +442,7 @@ Versió: O · Subtitulada: true</pre></div><div class="ex-grid"><div class="solu
     }
 
 }</div></div>
-  </div></div><div class="claus ex-claus"><strong>✔ Què es valora</strong><ul><li><code>titol</code> és <code>String</code> i <code>versio</code> és <code>char</code>.</li><li><code>any</code> és <code>int</code>, <code>valoracio</code> és <code>double</code> i <code>subtitulada</code> és <code>boolean</code>.</li><li>Les cinc dades es llegeixen del teclat amb el mètode de l'<code>Scanner</code> del seu tipus i cada lectura té el seu missatge.</li><li>La sortida coincideix amb l'exemple, espais i parèntesis inclosos.</li></ul></div></div>
+  </div></div><div class="claus ex-claus"><strong>✔ Què es valora</strong><ul><li><code>titol</code> és <code>String</code> i <code>versio</code> és <code>char</code>.</li><li><code>valoracio</code> és <code>double</code> i <code>subtitulada</code> és <code>boolean</code>.</li><li>Les quatre dades es llegeixen del teclat amb el mètode de l'<code>Scanner</code> del seu tipus i cada lectura té el seu missatge.</li><li>La sortida coincideix amb l'exemple, espais inclosos.</li></ul></div></div>
   <div class="exercici-footer"><span class="badge badge-basic">Bàsic</span><span class="ex-ca">CA: 1.4</span></div>
 </div>
 <div class="exercici-card practica" id="ex2">
