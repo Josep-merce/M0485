@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A1.4 — Conversions i composició seqüencial · A1 · AEA1 · M0485</title>
+  <title>A1.4 — Conversions i seqüències d'escapament · A1 · AEA1 · M0485</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -219,8 +219,8 @@
 <body>
 <header class="hero">
   <p class="hero-eyebrow">AEA1 · A1 · Estructura del programa informàtic</p>
-  <h1>A1.4 — Conversions i composició seqüencial</h1>
-  <p>Conversions implícites i explícites, conversió entre text i números, la composició seqüencial d'instruccions i les seqüències d'escapament.</p>
+  <h1>A1.4 — Conversions i seqüències d'escapament</h1>
+  <p>Conversions implícites i explícites, conversió entre text i números i les seqüències d'escapament.</p>
   <div class="hero-pills"><span class="pill">RA1</span><span class="pill">CA 1.8</span></div>
 </header>
 <nav class="breadcrumb" aria-label="Ruta de navegació">
@@ -231,7 +231,7 @@
 </nav>
 <main>
 <a class="backlink" href="A1_estructura_programa.html">← A1 · Estructura del programa informàtic</a>
-<div class="obj-box"><div class="obj-icon">🎯</div><div><div class="obj-label">Objectiu · criteris 1.8</div><div class="obj-text">Convertir valors entre tipus de manera segura: saber quan ho fa Java sol, quan cal un <em>casting</em> i què es pot perdre (decimals o desbordament). Construir programes seqüencials complets (dades → procés → sortida) amb les instruccions en l'ordre correcte.</div><div class="obj-text" style="margin-top:.5rem">✍️ Al final de la pàgina hi ha dos exercicis <strong>Ara tu</strong>: un algorisme en PSeInt que has de passar a Java.</div></div></div>
+<div class="obj-box"><div class="obj-icon">🎯</div><div><div class="obj-label">Objectiu · criteris 1.8</div><div class="obj-text">Convertir valors entre tipus de manera segura: saber quan ho fa Java sol, quan cal un <em>casting</em> i què es pot perdre (decimals o desbordament).</div><div class="obj-text" style="margin-top:.5rem">✍️ Al final de la pàgina hi ha dos exercicis <strong>Ara tu</strong>: un algorisme en PSeInt que has de passar a Java.</div></div></div>
 <section class="section">
   <div class="sec-head"><span class="sec-num">1</span><div><h2 class="sec-title">Conversió implícita i explícita (casting)</h2><p class="sec-sub">Quan Java canvia el tipus tot sol i quan l'hem de forçar</p></div></div>
   <p class="lead">Sovint cal passar un valor d'un tipus a un altre. Hi ha tres situacions: la conversió <strong>implícita</strong> (automàtica), la <strong>explícita</strong> (<em>casting</em>) i la conversió entre <strong>text i números</strong>.</p><div class="table-wrap"><table><thead><tr><th>Tipus</th><th>Cal escriure res?</th><th>Pot perdre informació?</th><th>PSeInt</th></tr></thead><tbody><tr><td><strong>Implícita</strong> (de petit a gran)</td><td>No, Java la fa sola</td><td>No</td><td><code>Entero</code> → <code>Real</code>: automàtic</td></tr><tr><td><strong>Explícita / casting</strong> (de gran a petit)</td><td>Sí: <code>(tipus) valor</code></td><td>Sí: decimals o desbordament</td><td><code>TRUNC(x)</code> (com <code>(int) x</code>) · <code>REDON(x)</code> (com <code>Math.round(x)</code>)</td></tr><tr><td><strong>Text ↔ número</strong></td><td>Sí: <code>Integer.parseInt()</code>, <code>String.valueOf()</code>…</td><td>Pot fallar si el text no és un número</td><td><code>ConvertirANumero(t)</code> · <code>ConvertirATexto(n)</code></td></tr></tbody></table></div><p class="text">Per passar d'un tipus gran a un de més petit cal indicar-ho escrivint el tipus de destinació entre parèntesis: <code>(int) 9.99</code>. Amb això diem al compilador «ja sé que puc perdre informació».</p><div class="exemple">
@@ -351,7 +351,7 @@ a</pre></div>
 </div><details class="mes"><summary>📚 Per saber-ne més · taula de seqüències d'escapament</summary><div class="mes-body"><div class="table-wrap"><table><thead><tr><th>Seqüència</th><th>Què representa</th></tr></thead><tbody><tr><td><code>\n</code></td><td>Salt de línia</td></tr><tr><td><code>\t</code></td><td>Tabulació</td></tr><tr><td><code>\'</code></td><td>Cometa simple (<code>'</code>)</td></tr><tr><td><code>\"</code></td><td>Cometes dobles (<code>"</code>) dins d'un text</td></tr><tr><td><code>\\</code></td><td>Contrabarra (<code>\</code>)</td></tr></tbody></table></div></div></details><div class="box box-errors"><span class="box-label">⚠️ Errors típics</span><p>Una ruta de Windows escrita tal qual, <code>"C:\nous"</code>, no fa el que esperes: <code>\n</code> és un salt de línia! Cal doblar la contrabarra: <code>"C:\\nous"</code>.</p></div><div class="box box-pseint"><span class="box-label">🔁 De PSeInt a Java</span><div class="table-wrap"><table class="ps-table"><thead><tr><th>PSeInt</th><th>Java</th></tr></thead><tbody><tr><td>Un altre <code>Escribir</code> per saltar de línia</td><td><code>\n</code> dins del text</td></tr><tr><td><code>'Diu: "hola"'</code> (cometes simples per fora)</td><td><code>"Diu: \"hola\""</code></td></tr></tbody></table></div></div>
 </section><section class="section" id="exercicis">
   <div class="sec-head"><span class="sec-num">✍</span><div><h2 class="sec-title">Exercicis</h2><p class="sec-sub">Posa-ho tot en pràctica</p></div></div>
-  <p class="lead">Aquests dos exercicis fan servir tot el que has vist: les conversions implícites i el <em>casting</em>, la conversió entre text i números, la composició seqüencial i les seqüències d'escapament. Escriu-los al projecte <code>AEA1_A1</code> i compara la sortida amb l'exemple d'execució.</p><div class="exercici-card practica" id="ex1">
+  <p class="lead">Aquests dos exercicis fan servir tot el que has vist: les conversions implícites i el <em>casting</em>, la conversió entre text i números i les seqüències d'escapament. Escriu-los al projecte <code>AEA1_A1</code> i compara la sortida amb l'exemple d'execució.</p><div class="exercici-card practica" id="ex1">
   <div class="exercici-header"><span class="exercici-num">✍️ Ara tu · Exercici 1</span><span class="exercici-title">La marató de pel·lícules</span><span class="badge badge-basic" style="margin-left:auto">Bàsic</span></div>
   <div class="exercici-body">
     <div class="passos-ex"><span class="pas-ex">1 · Llegeix l'algorisme</span><span class="flux-fl">→</span><span class="pas-ex">2 · Escriu-lo en Java</span><span class="flux-fl">→</span><span class="pas-ex">3 · Executa i compara</span></div>
