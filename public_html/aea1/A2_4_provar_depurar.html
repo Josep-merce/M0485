@@ -211,6 +211,8 @@
       th, td { padding:.5rem .65rem; }
       .pagina-nav { flex-direction:column; align-items:center; }
     }
+    .toggle-bar { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:.75rem; }
+    .pseudo[hidden], .exercici-tasques[hidden] { display:none; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } .btn-solucio, .btn-solucio .icon, details.mes > summary::before { transition:none; } }
   </style>
 </head>
@@ -302,23 +304,26 @@ Velocitat 105 km/h: Multa lleu</pre></div><div class="ex-grid"><div class="soluc
   <div class="exercici-header"><span class="exercici-num">✍️ Ara tu · Exercici 2</span><span class="exercici-title">L'enviament gratuït (amb error)</span><span class="badge badge-mitja" style="margin-left:auto">Mitjà</span></div>
   <div class="exercici-body">
     <div class="passos-ex"><span class="pas-ex">1 · Llegeix l'algorisme</span><span class="flux-fl">→</span><span class="pas-ex">2 · Escriu-lo en Java</span><span class="flux-fl">→</span><span class="pas-ex">3 · Depura i corregeix</span></div>
-    <p>La regla de la botiga és: <strong>els clients prèmium i les compres de 50 € o més no paguen enviament</strong>; la resta paga 5 €. Però l'algorisme té un error. L'algorisme <strong>demana per teclat</strong> l'import de la compra i si el client és prèmium. Tradueix-lo a Java <strong>tal com està</strong> (classe <code>Enviament</code>), executa'l introduint una compra de 50 € d'un client no prèmium i, amb el depurador, troba per quina branca entra. Després corregeix-lo i <strong>documenta</strong> la regla.</p><div class="pseudo">Algoritmo Enviament
+    <p>La regla de la botiga és: <strong>els clients prèmium i les compres de 50 € o més no paguen enviament</strong>; la resta paga 5 €. Però l'algorisme té un error. L'algorisme <strong>demana per teclat</strong> l'import de la compra i si el client és prèmium. Tradueix-lo a Java <strong>tal com està</strong> (classe <code>Enviament</code>), executa'l introduint una compra de 50 € d'un client no prèmium i, amb el depurador, troba per quina branca entra. Després corregeix-lo i <strong>documenta</strong> la regla.</p><div class="toggle-bar"><button type="button" class="btn-solucio btn-toggle" onclick="toggleBloc(this)" aria-controls="ex2-pseudo" aria-expanded="false" data-closed="Veure pseudocodi" data-open="Amagar pseudocodi"><span class="icon">▶</span><span class="label">Veure pseudocodi</span></button><button type="button" class="btn-solucio btn-toggle" onclick="toggleBloc(this)" aria-controls="ex2-ajuda" aria-expanded="false" data-closed="Veure ajuda" data-open="Amagar ajuda"><span class="icon">▶</span><span class="label">Veure ajuda</span></button></div><div class="pseudo" id="ex2-pseudo" hidden>Algoritmo Enviament
     Definir importCompra, costEnviament, total Como Entero
     Definir esPremium Como Logico
+
     Escribir Sin Saltar "Import de la compra (€)? "
     Leer importCompra
     Escribir Sin Saltar "És client prèmium (true/false)? "
     Leer esPremium
     Escribir ""
+
     Si esPremium O importCompra &gt; 50 Entonces
         costEnviament &lt;- 0
     SiNo
         costEnviament &lt;- 5
     FinSi
+
     total &lt;- importCompra + costEnviament
     Escribir "Compra: ", importCompra, " € · enviament: ", costEnviament, " €"
     Escribir "Total: ", total, " €"
-FinAlgoritmo</div><ul class="exercici-tasques"><li>Llegeix l'import amb <code>sc.nextInt()</code> i si és prèmium amb <code>sc.nextBoolean()</code>.</li><li>Primer tradueix-lo sense canviar res (<code>O</code> → <code>||</code>): si introdueixes 50 i <code>false</code>, sortirà <code>enviament: 5 €</code> i <code>Total: 55 €</code>.</li><li>Posa un <em>breakpoint</em> a la línia de l'<code>if</code>, avança amb <code>F8</code> i mira els valors a la finestra <strong>Variables</strong>. Explica l'error en un comentari.</li><li>Corregeix-lo, converteix el 50 i el 5 en constants i torna'l a provar introduint 49, 50 i 51 € i un client prèmium (<code>true</code>).</li></ul><div class="console"><div class="console-header">🖥️ Exemple d'execució</div><pre>Import de la compra (€)? 50
+FinAlgoritmo</div><ul class="exercici-tasques" id="ex2-ajuda" hidden><li>Llegeix l'import amb <code>sc.nextInt()</code> i si és prèmium amb <code>sc.nextBoolean()</code>.</li><li>Primer tradueix-lo sense canviar res (<code>O</code> → <code>||</code>): si introdueixes 50 i <code>false</code>, sortirà <code>enviament: 5 €</code> i <code>Total: 55 €</code>.</li><li>Posa un <em>breakpoint</em> a la línia de l'<code>if</code>, avança amb <code>F8</code> i mira els valors a la finestra <strong>Variables</strong>. Explica l'error en un comentari.</li><li>Corregeix-lo, converteix el 50 i el 5 en constants i torna'l a provar introduint 49, 50 i 51 € i un client prèmium (<code>true</code>).</li></ul><div class="console"><div class="console-header">🖥️ Exemple d'execució</div><pre>Import de la compra (€)? 50
 És client prèmium (true/false)? false
 
 Compra: 50 € · enviament: 0 €
@@ -328,10 +333,14 @@ Total: 50 €</pre></div><div class="ex-grid"><div class="solucio-wrap">
     </button>
     <div class="solucio-body"><div class="solucio-header">✅ Solució</div><div class="code-block"><span class="kw">import</span> java.util.<span class="cls">Scanner</span>;
 
+<span class="cmt">// Calcula el total d'una compra amb l'enviament (gratuït per a prèmium o 50 € o més)</span>
 <span class="kw">public</span> <span class="kw">class</span> <span class="cls">Enviament</span> {
+
     <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
+
         <span class="kw">final</span> <span class="kw">int</span> IMPORT_ENVIAMENT_GRATUIT = <span class="num">50</span>;  <span class="cmt">// euros</span>
         <span class="kw">final</span> <span class="kw">int</span> COST_ENVIAMENT = <span class="num">5</span>;             <span class="cmt">// euros</span>
+
         <span class="cmt">// Dades d'entrada: l'import (euros) i si el client és prèmium, llegits del teclat</span>
         <span class="cls">Scanner</span> sc = <span class="kw">new</span> <span class="cls">Scanner</span>(<span class="cls">System</span>.in);
         <span class="cls">System</span>.out.<span class="fn">print</span>(<span class="str">"Import de la compra (€)? "</span>);
@@ -340,6 +349,7 @@ Total: 50 €</pre></div><div class="ex-grid"><div class="solucio-wrap">
         <span class="kw">boolean</span> esPremium = sc.<span class="fn">nextBoolean</span>();
         <span class="cls">System</span>.out.<span class="fn">println</span>();
         <span class="kw">int</span> costEnviament;
+
         <span class="cmt">// Els clients prèmium i les compres de 50 € o més no paguen enviament.</span>
         <span class="cmt">// ERROR ORIGINAL: la condició era "importCompra &gt; 50" i una compra</span>
         <span class="cmt">// de 50 € justos pagava l'enviament. Ha de ser &gt;= (frontera inclosa).</span>
@@ -348,12 +358,15 @@ Total: 50 €</pre></div><div class="ex-grid"><div class="solucio-wrap">
         } <span class="kw">else</span> {
             costEnviament = COST_ENVIAMENT;
         }
+
         <span class="kw">int</span> total = importCompra + costEnviament;
         <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Compra: "</span> + importCompra + <span class="str">" € · enviament: "</span> + costEnviament + <span class="str">" €"</span>);
         <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Total: "</span> + total + <span class="str">" €"</span>);
 
         sc.<span class="fn">close</span>();
+
     }
+
 }</div></div>
   </div></div><div class="claus ex-claus"><strong>✔ Què es valora</strong><ul><li>S'ha fet servir el depurador per veure la branca on entra.</li><li>Un comentari explica la regla i la causa de l'error (la frontera de 50 € no s'incloïa).</li><li>No hi ha números màgics: l'import mínim i el cost de l'enviament són constants.</li><li>L'import i el tipus de client es llegeixen del teclat amb <code>Scanner</code>, i les proves es fan introduint valors diferents.</li><li>S'han provat les fronteres 49, 50 i 51 i el client prèmium.</li></ul></div></div>
   <div class="exercici-footer"><span class="badge badge-mitja">Mitjà</span><span class="ex-ca">CA: 3.1 · 3.6 · 3.7</span></div>
@@ -365,6 +378,15 @@ Total: 50 €</pre></div><div class="ex-grid"><div class="solucio-wrap">
   Institut La Mercè · Formació Professional &nbsp;·&nbsp; Cicle DAW · Mòdul M0485 Programació
 </footer>
 <script>
+  // Mostra/amaga un bloc (pseudocodi, ajuda) indicat per aria-controls
+  function toggleBloc(btn) {
+    const bloc = document.getElementById(btn.getAttribute('aria-controls'));
+    const obert = bloc.hidden;
+    bloc.hidden = !obert;
+    btn.classList.toggle('obert', obert);
+    btn.setAttribute('aria-expanded', String(obert));
+    btn.querySelector('.label').textContent = obert ? btn.dataset.open : btn.dataset.closed;
+  }
   function toggleSolucio(btn) {
     const body = btn.closest('.solucio-wrap').querySelector('.solucio-body');
     const obert = !body.classList.contains('visible');
