@@ -141,6 +141,10 @@
     .ex-ca { font-size:.82rem; color:var(--text-soft); }
     .subex { border-top:1px dashed var(--border); margin-top:1rem; padding-top:1rem; }
     .demo-part { font-family:var(--mono); font-size:.8rem; font-weight:700; color:var(--hero-line); margin:.25rem 0 .5rem; }
+    .toggle-bar { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:.75rem; }
+    .pseudo[hidden], .exercici-tasques[hidden] { display:none; }
+    .code-label { font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--text-soft); margin-top:.9rem; }
+    .code-label + .pseudo, .code-label + .code-block { margin-top:.3rem; }
     /* Exercicis intercalats (Ara tu) */
     .practica { border-color:var(--hero-line); margin-top:2rem; }
     .practica .exercici-header { background:var(--hero-line); }
@@ -218,7 +222,7 @@
 <header class="hero">
   <p class="hero-eyebrow">AEA1 · A3 · Disseny d'algorismes iteratius</p>
   <h1>A3.1 — Els tres bucles</h1>
-  <p>La composició iterativa i els tres bucles de Java: <code>while</code>, <code>do-while</code> i <code>for</code>. Quan s'ha de fer servir cadascun.</p>
+  <p>La composició iterativa i els tres bucles de Java: <code>for</code>, <code>while</code> i <code>do-while</code>. Quan s'ha de fer servir cadascun.</p>
   <div class="hero-pills"><span class="pill">RA3</span><span class="pill">CA 3.2 · 3.5</span></div>
 </header>
 <nav class="breadcrumb" aria-label="Ruta de navegació">
@@ -229,28 +233,12 @@
 </nav>
 <main>
 <a class="backlink" href="A3_algorismes_iteratius.html">← A3 · Disseny d'algorismes iteratius</a>
-<div class="obj-box"><div class="obj-icon">🎯</div><div><div class="obj-label">Objectiu · criteris 3.2 i 3.5</div><div class="obj-text">Entendre les quatre parts d'un bucle i escriure programes amb <code>while</code>, <code>do-while</code> i <code>for</code>, triant en cada cas el bucle més adequat.</div><div class="obj-text" style="margin-top:.5rem">✍️ Al final de la pàgina hi ha dos exercicis <strong>Ara tu</strong>: algorismes en PSeInt que has de passar a Java.</div></div></div>
+<div class="obj-box"><div class="obj-icon">🎯</div><div><div class="obj-label">Objectiu · criteris 3.2 i 3.5</div><div class="obj-text">Escriure programes amb <code>for</code>, <code>while</code> i <code>do-while</code>, triant en cada cas el bucle més adequat.</div><div class="obj-text" style="margin-top:.5rem">✍️ Cada bucle té un exemple curt en PSeInt i en Java i un exercici <strong>Ara tu</strong>. Al final hi ha <strong>exercicis de repàs</strong>.</div></div></div>
 <div class="nota-ra5">📌 <strong>Recorda: lectura amb Scanner.</strong> Com a l'<a href="A1_1_primer_programa.html">A1.1</a> i l'<a href="A1_2_dades.html">A1.2</a>: <code>import java.util.Scanner;</code> (a dalt de tot del fitxer) · <code>Scanner sc = new Scanner(System.in);</code> (al principi del <code>main</code>) · <code>sc.nextInt()</code> per a enters (<code>sc.nextLong()</code> si són molt grans), <code>sc.nextDouble()</code> per a decimals, <code>sc.nextLine()</code> per a textos, <code>sc.next().charAt(0)</code> per a un caràcter · <code>sc.close();</code> (al final del <code>main</code>). L'entrada i sortida de dades s'estudiarà a fons a l'<strong>RA5</strong>.</div>
 <div class="box box-fixat"><span class="box-label">📌 Projecte Maven</span>Crea a NetBeans un projecte <em>Java with Maven</em> anomenat <code>AEA1_A3</code> amb <em>Group Id</em> <code>daw</code>. Cada exemple o exercici és una classe nova dins del paquet <code>daw.aea1_a3</code> (clic dret al paquet → New → Java Class) i s'executa amb <strong>Run File</strong> (<kbd>Maj</kbd>+<kbd>F6</kbd>). Els exemples ometen la línia <code>package</code> per fer-los més curts: deixa la que ja escriu NetBeans i enganxa el codi a sota. <code>Scanner</code> forma part del JDK: no cal afegir cap dependència al <code>pom.xml</code>.</div>
 <section class="section">
-  <div class="sec-head"><span class="sec-num">1</span><div><h2 class="sec-title">La composició iterativa i el bucle while</h2><p class="sec-sub">Repetir mentre es compleixi una condició</p></div></div>
+  <div class="sec-head"><span class="sec-num">1</span><div><h2 class="sec-title">La composició iterativa</h2><p class="sec-sub">Repetir mentre es compleixi una condició</p></div></div>
   <p class="lead">La <strong>composició iterativa</strong> (o <em>bucle</em>) permet <strong>repetir</strong> un bloc d'instruccions mentre es compleixi una condició. Cada repetició s'anomena <strong>iteració</strong>. Sense bucles, per mostrar els números de l'1 al 1000 hauríem d'escriure mil instruccions.</p>
-<div class="pseudo">comptador ← 1
-MENTRE comptador &lt;= 5 FER
-    ESCRIURE comptador
-    comptador ← comptador + 1
-FI MENTRE</div>
-<div class="table-wrap">
-  <table>
-    <thead><tr><th>Part del bucle</th><th>Descripció</th><th>En l'exemple</th></tr></thead>
-    <tbody>
-      <tr><td><strong>1. Inicialització</strong></td><td>Donem valor inicial a la variable de control, <em>abans</em> del bucle.</td><td><code>comptador ← 1</code></td></tr>
-      <tr><td><strong>2. Condició</strong></td><td>Expressió booleana que es comprova a cada volta. Si és falsa, el bucle s'acaba.</td><td><code>comptador &lt;= 5</code></td></tr>
-      <tr><td><strong>3. Cos</strong></td><td>Instruccions que es repeteixen.</td><td><code>ESCRIURE comptador</code></td></tr>
-      <tr><td><strong>4. Actualització</strong></td><td>Canvi de la variable de control que fa que, algun dia, la condició sigui falsa.</td><td><code>comptador ← comptador + 1</code></td></tr>
-    </tbody>
-  </table>
-</div>
 <div class="table-wrap">
   <table>
     <thead><tr><th>Bucle</th><th>Comprova la condició…</th><th>Quan usar-lo</th><th>PSeInt</th></tr></thead>
@@ -261,155 +249,140 @@ FI MENTRE</div>
     </tbody>
   </table>
 </div>
-<h3 class="sub-title">El bucle while</h3><p class="text"><code>while (condició) { cos }</code>: mentre la condició sigui <code>true</code>, s'executa el cos. Si d'entrada és <code>false</code>, el cos no s'executa cap vegada. És el bucle per als casos en què <strong>no sabem quantes voltes farà</strong>. En passar-lo de PSeInt a Java, l'actualització <code>n &lt;- n + 10</code> s'escriu <code>n = n + 10;</code> (o <code>n += 10;</code>), i dels operadors de comparació, <code>&lt;=</code> i <code>&gt;=</code> no canvien però <code>&lt;&gt;</code> passa a ser <code>!=</code>.</p>
+</section>
+<section class="section" id="for">
+  <div class="sec-head"><span class="sec-num">2</span><div><h2 class="sec-title">El bucle for</h2><p class="sec-sub">Quan sabem quantes voltes farà</p></div></div>
+  <p class="lead">El <code>for</code> reuneix en una sola línia les tres parts de control del bucle. És la millor opció quan sabem <strong>quantes iteracions</strong> farem.</p>
+<div class="box box-fixat"><span class="box-label">📌 Sintaxi</span><code>for (inicialització; condició; actualització) { cos }</code><br>La inicialització s'executa un sol cop. La condició es comprova abans de cada volta. L'actualització s'executa al final de cada volta.</div>
 <div class="exemple">
-  <div class="exemple-header"><span>Quants anys calen per doblar uns estalvis?</span></div>
-  <div class="code-block"><span class="kw">public</span> <span class="kw">class</span> <span class="cls">DoblarEstalvis</span> {
+  <div class="exemple-header"><span>Comptar de l'1 al 5</span></div>
+  <div class="code-label">PSeInt</div><div class="pseudo">Algoritmo Comptar
+    Definir i Como Entero
+    Para i &lt;- 1 Hasta 5 Hacer
+        Escribir "Volta ", i
+    FinPara
+    Escribir "Fi"
+FinAlgoritmo</div>
+  <div class="code-label">Java</div><div class="code-block"><span class="kw">public</span> <span class="kw">class</span> <span class="cls">Comptar</span> {
 
     <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
 
-        <span class="kw">final</span> <span class="kw">double</span> INTERES_ANUAL = <span class="num">0.10</span>;   <span class="cmt">// 10 % anual</span>
-
-        <span class="kw">double</span> inicial = <span class="num">1000.0</span>;
-        <span class="kw">double</span> saldo = inicial;              <span class="cmt">// 1. inicialització</span>
-        <span class="kw">int</span> anys = <span class="num">0</span>;
-
-        <span class="cmt">// No sabem quantes voltes farà: per això fem servir while</span>
-        <span class="kw">while</span> (saldo &lt; <span class="num">2</span> * inicial) {        <span class="cmt">// 2. condició</span>
-            saldo = saldo * (<span class="num">1</span> + INTERES_ANUAL);  <span class="cmt">// 4. actualització</span>
-            <span class="cmt">// 3. cos: comptem l'any i mostrem el saldo</span>
-            anys++;
-            <span class="kw">double</span> euros = <span class="cls">Math</span>.<span class="fn">round</span>(saldo * <span class="num">100</span>) / <span class="num">100.0</span>;
-            <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Any "</span> + anys + <span class="str">": "</span> + euros + <span class="str">" €"</span>);
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i &lt;= <span class="num">5</span>; i++) {
+            <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Volta "</span> + i);
         }
-
-        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Calen "</span> + anys + <span class="str">" anys per doblar-los."</span>);
+        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Fi"</span>);
 
     }
 
 }</div>
-  <div class="console"><div class="console-header">🖥️ Sortida per consola</div><pre>Any 1: 1100.0 €
-Any 2: 1210.0 €
-Any 3: 1331.0 €
-Any 4: 1464.1 €
-Any 5: 1610.51 €
-Any 6: 1771.56 €
-Any 7: 1948.72 €
-Any 8: 2143.59 €
-Calen 8 anys per doblar-los.</pre></div>
-  <div class="com-funciona"><span class="cf-label">Com funciona</span><p>Els comentaris numerats marquen les quatre parts del bucle, amb la mateixa numeració que la taula de dalt: la <strong>inicialització</strong> (<code>saldo</code> comença valent 1000), la <strong>condició</strong> que es comprova abans de cada volta, el <strong>cos</strong> (comptar l'any i mostrar el saldo) i l'<strong>actualització</strong>, que fa créixer el saldo un 10 %. Aquí l'actualització és la primera instrucció del cos perquè volem mostrar el saldo ja actualitzat. Sense l'actualització, la condició no canviaria mai i el bucle seria infinit.</p><p>No sabem d'entrada quantes voltes farà: depèn de quan el saldo arribi al doble. Per això és un <code>while</code> i no un <code>for</code>. A cada volta <code>anys++</code> compta un any més i es mostra el saldo arrodonit a dos decimals.</p><p>Si la condició fos <code>false</code> des del principi (per exemple, amb un saldo inicial que ja fos el doble), el cos no s'executaria cap vegada i el programa diria que calen 0 anys.</p></div>
+  <div class="console"><div class="console-header">🖥️ Sortida per consola</div><pre>Volta 1
+Volta 2
+Volta 3
+Volta 4
+Volta 5
+Fi</pre></div>
+  <div class="com-funciona"><span class="cf-label">Com funciona</span><p><code>i</code> comença valent 1 (<strong>inicialització</strong>), es comprova <code>i &lt;= 5</code> abans de cada volta (<strong>condició</strong>) i al final de cada volta <code>i++</code> li suma 1 (<strong>actualització</strong>). Sabem d'entrada que farà exactament 5 voltes: per això és un <code>for</code>.</p><p>Quan <code>i</code> val 6 la condició és falsa, el bucle s'acaba i s'executa la instrucció de després: <code>Fi</code>.</p></div>
 </div>
-<div class="box box-errors"><span class="box-label">⚠️ Bucle infinit</span>Si oblides l'actualització, la condició no deixarà mai de ser certa i el programa no s'acabarà. A NetBeans, atura'l amb el botó quadrat vermell de la finestra <em>Output</em>.</div>
-</section>
-<section class="section">
-  <div class="sec-head"><span class="sec-num">2</span><div><h2 class="sec-title">El bucle do-while</h2><p class="sec-sub">Primer fa, després pregunta</p></div></div>
-  <p class="lead"><code>do { cos } while (condició);</code>: primer executa el cos i després comprova la condició. Per tant, el cos s'executa <strong>com a mínim una vegada</strong>. Fixa't en el punt i coma final.</p>
-<div class="exemple">
-  <div class="exemple-header"><span>Comptar xifres fins que l'usuari vulgui parar</span></div>
-  <div class="code-block"><span class="kw">import</span> java.util.<span class="cls">Scanner</span>;
+<div class="box box-pseint"><span class="box-label">🔁 De PSeInt a Java</span><div class="table-wrap"><table class="ps-table"><thead><tr><th>PSeInt</th><th>Java</th></tr></thead><tbody><tr><td><code>Para i &lt;- 1 Hasta 10 Hacer</code></td><td><code>for (int i = 1; i &lt;= 10; i++) {</code></td></tr><tr><td><code>Para i &lt;- 2 Hasta 20 Con Paso 2 Hacer</code></td><td><code>for (int i = 2; i &lt;= 20; i += 2) {</code></td></tr><tr><td><code>Para i &lt;- 10 Hasta 1 Con Paso -1 Hacer</code></td><td><code>for (int i = 10; i &gt;= 1; i--) {</code></td></tr><tr><td><code>FinPara</code></td><td><code>}</code></td></tr></tbody></table></div></div>
+<div class="box box-costum"><span class="box-label">💡 Àmbit de la variable del <code>for</code></span>La <code>i</code> declarada dins del <code>for</code> només existeix dins del bucle. Si la fas servir després, el compilador donarà l'error <em>cannot find symbol</em>. Per això en un altre <code>for</code> pots tornar a declarar <code>int i</code>.</div>
+<div class="exercici-card practica" id="ex1">
+  <div class="exercici-header"><span class="exercici-num">✍️ Ara tu · Exercici 1</span><span class="exercici-title">Potències de 2</span><span class="badge badge-basic" style="margin-left:auto">Bàsic</span></div>
+  <div class="exercici-body">
+    <div class="passos-ex"><span class="pas-ex">1 · Llegeix l'enunciat</span><span class="flux-fl">→</span><span class="pas-ex">2 · Escriu-lo en Java</span><span class="flux-fl">→</span><span class="pas-ex">3 · Executa i compara</span></div>
+    <p>Demana per teclat un número <code>n</code> i mostra les potències de 2 des de 2<sup>1</sup> fins a 2<sup>n</sup>, una per línia. Escriu-lo a la classe <code>Potencies</code>.</p><div class="toggle-bar"><button type="button" class="btn-solucio btn-toggle" onclick="toggleBloc(this)" aria-controls="ex1-ajuda" aria-expanded="false" data-closed="Veure ajuda" data-open="Amagar ajuda"><span class="icon">▶</span><span class="label">Veure ajuda</span></button><button type="button" class="btn-solucio btn-toggle" onclick="toggleBloc(this)" aria-controls="ex1-pseudo" aria-expanded="false" data-closed="Veure pseudocodi" data-open="Amagar pseudocodi"><span class="icon">▶</span><span class="label">Veure pseudocodi</span></button></div><ul class="exercici-tasques" id="ex1-ajuda" hidden><li>Sabem quantes voltes farà (n): fes servir un <code>for</code> que vagi d'1 a <code>n</code>.</li><li>Guarda la potència en una variable que comenci valent <strong>1</strong> i multiplica-la per 2 a cada volta (<code>potencia *= 2;</code>). No cal <code>Math.pow</code>.</li><li>Llegeix <code>n</code> amb <code>sc.nextInt()</code>. Si vols arribar més enllà de 2<sup>30</sup>, fes servir <code>long</code>.</li></ul><div class="pseudo" id="ex1-pseudo" hidden>Algoritmo Potencies
+    Definir n, i, potencia Como Entero
+    Escribir Sin Saltar "Fins a quina potència? "
+    Leer n
+    potencia &lt;- 1
+    Para i &lt;- 1 Hasta n Hacer
+        potencia &lt;- potencia * 2
+        Escribir "2^", i, " = ", potencia
+    FinPara
+FinAlgoritmo</div><div class="console"><div class="console-header">🖥️ Exemple d'execució</div><pre>Fins a quina potència? 8
+2^1 = 2
+2^2 = 4
+2^3 = 8
+2^4 = 16
+2^5 = 32
+2^6 = 64
+2^7 = 128
+2^8 = 256</pre></div><div class="ex-grid"><div class="solucio-wrap">
+    <button type="button" class="btn-solucio" onclick="toggleSolucio(this)" aria-expanded="false" data-closed="Veure solució" data-open="Amagar solució">
+      <span class="icon">▶</span><span class="label">Veure solució</span>
+    </button>
+    <div class="solucio-body"><div class="solucio-header">✅ Solució</div><div class="code-block"><span class="kw">import</span> java.util.<span class="cls">Scanner</span>;
 
-<span class="kw">public</span> <span class="kw">class</span> <span class="cls">ComptarXifres</span> {
+<span class="cmt">// Mostra les potències de 2 des de 2^1 fins a 2^n</span>
+<span class="kw">public</span> <span class="kw">class</span> <span class="cls">Potencies</span> {
 
     <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
 
         <span class="cls">Scanner</span> sc = <span class="kw">new</span> <span class="cls">Scanner</span>(<span class="cls">System</span>.in);
-        <span class="cls">String</span> resposta;
+        <span class="cls">System</span>.out.<span class="fn">print</span>(<span class="str">"Fins a quina potència? "</span>);
+        <span class="kw">int</span> n = sc.<span class="fn">nextInt</span>();
 
-        <span class="cmt">// Bucle extern: es repeteix mentre l'usuari respongui "s"</span>
-        <span class="kw">do</span> {
-            <span class="cls">System</span>.out.<span class="fn">print</span>(<span class="str">"Número: "</span>);
-            <span class="kw">int</span> numero = sc.<span class="fn">nextInt</span>();
-            sc.<span class="fn">nextLine</span>();                 <span class="cmt">// recull el salt de línia que deixa nextInt()</span>
-            <span class="kw">int</span> n = numero;
-            <span class="kw">int</span> xifres = <span class="num">0</span>;
+        <span class="kw">int</span> potencia = <span class="num">1</span>;                  <span class="cmt">// acumulador del producte: comença a 1</span>
 
-            <span class="cmt">// Bucle intern: el 0 també té 1 xifra</span>
-            <span class="kw">do</span> {
-                xifres++;
-                n = n / <span class="num">10</span>;          <span class="cmt">// traiem l'última xifra</span>
-            } <span class="kw">while</span> (n != <span class="num">0</span>);
+        <span class="cmt">// Sabem quantes voltes farà (n): per això fem servir for</span>
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i &lt;= n; i++) {
+            potencia *= <span class="num">2</span>;
+            <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"2^"</span> + i + <span class="str">" = "</span> + potencia);
+        }
 
-            <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Té "</span> + xifres + <span class="str">" xifra/es"</span>);
-            <span class="cls">System</span>.out.<span class="fn">print</span>(<span class="str">"Un altre? (s/n): "</span>);
-            resposta = sc.<span class="fn">nextLine</span>();
-        } <span class="kw">while</span> (resposta.<span class="fn">equals</span>(<span class="str">"s"</span>));
-
-        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Fins aviat."</span>);
         sc.<span class="fn">close</span>();
 
     }
 
-}</div>
-  <div class="console"><div class="console-header">🖥️ Exemple d'execució</div><pre>Número: 2024
-Té 4 xifra/es
-Un altre? (s/n): s
-Número: 0
-Té 1 xifra/es
-Un altre? (s/n): n
-Fins aviat.</pre></div>
-  <div class="com-funciona"><span class="cf-label">Com funciona</span><p>El <code>do-while</code> extern fa la típica estructura de menú: primer demana un número i el tracta, i <strong>després</strong> pregunta si se'n vol un altre. Com que la pregunta es fa al final, el programa sempre s'executa com a mínim una vegada.</p><p>El <code>do-while</code> intern compta les xifres: a cada volta en suma una i treu l'última amb <code>n / 10</code>, fins que <code>n</code> val 0. Amb un <code>while</code> normal, el número 0 no entraria mai al bucle i diria que té 0 xifres; amb el <code>do-while</code> en surt 1, que és correcte.</p><p>Després del <code>sc.nextInt()</code> hi ha un <code>sc.nextLine();</code> de més: el <code>nextInt()</code> deixa el salt de línia sense llegir i, si no el recollíssim, la resposta <code>s/n</code> seria un text buit (és un dels errors típics de l'<a href="A1_2_dades.html">A1.2</a>).</p><p>La condició <code>resposta.equals("s")</code> compara textos: amb <code>String</code> no es fa servir <code>==</code>. Qualsevol resposta diferent de <code>s</code> fa sortir del bucle.</p></div>
-</div><div class="box box-pseint"><span class="box-label">🔁 De PSeInt a Java</span><div class="table-wrap"><table class="ps-table"><thead><tr><th>PSeInt</th><th>Java</th></tr></thead><tbody><tr><td><code>Repetir</code> … <code>Hasta Que condició</code></td><td><code>do {</code> … <code>} while (!condició);</code></td></tr><tr><td><code>Hasta Que n = 0</code> (repeteix <em>fins que</em> és cert)</td><td><code>while (n != 0);</code> (repeteix <em>mentre</em> és cert)</td></tr><tr><td><code>trunc(n / 2)</code></td><td><code>n / 2</code> (entre enters, la divisió ja és entera)</td></tr></tbody></table></div></div>
+}</div></div>
+  </div></div><div class="claus ex-claus"><strong>✔ Què es valora</strong><ul><li>El <code>for</code> va d'1 a <code>n</code> (<code>i &lt;= n</code>).</li><li>L'acumulador comença a 1 i s'inicialitza <strong>fora</strong> del bucle.</li><li>No es fa servir <code>Math.pow</code>: cada potència surt de l'anterior.</li></ul></div></div>
+  <div class="exercici-footer"><span class="badge badge-basic">Bàsic</span><span class="ex-ca">CA: 3.2 · 3.5</span></div>
+</div>
 </section>
-<section class="section">
-  <div class="sec-head"><span class="sec-num">3</span><div><h2 class="sec-title">El bucle for</h2><p class="sec-sub">Quan sabem quantes voltes farà</p></div></div>
-  <p class="lead">El <code>for</code> reuneix en una sola línia les tres parts de control del bucle. És la millor opció quan sabem <strong>quantes iteracions</strong> farem.</p>
-<div class="box box-fixat"><span class="box-label">📌 Sintaxi</span><code>for (inicialització; condició; actualització) { cos }</code><br>La inicialització s'executa un sol cop. La condició es comprova abans de cada volta. L'actualització s'executa al final de cada volta.</div>
+<section class="section" id="while">
+  <div class="sec-head"><span class="sec-num">3</span><div><h2 class="sec-title">El bucle while</h2><p class="sec-sub">Quan no sabem quantes voltes farà</p></div></div>
+  <p class="lead"><code>while (condició) { cos }</code>: mentre la condició sigui <code>true</code>, s'executa el cos. Si d'entrada és <code>false</code>, el cos no s'executa cap vegada. És el bucle per als casos en què <strong>no sabem quantes voltes farà</strong>.</p>
 <div class="exemple">
-  <div class="exemple-header"><span>Taula de multiplicar, endavant i cap enrere</span></div>
-  <div class="code-block"><span class="kw">public</span> <span class="kw">class</span> <span class="cls">TaulaMultiplicar</span> {
+  <div class="exemple-header"><span>Doblar fins arribar a 100</span></div>
+  <div class="code-label">PSeInt</div><div class="pseudo">Algoritmo Doblar
+    Definir n Como Entero
+    n &lt;- 1
+    Mientras n &lt; 100 Hacer
+        Escribir n
+        n &lt;- n * 2
+    FinMientras
+    Escribir "Primer valor &gt;= 100: ", n
+FinAlgoritmo</div>
+  <div class="code-label">Java</div><div class="code-block"><span class="kw">public</span> <span class="kw">class</span> <span class="cls">Doblar</span> {
 
     <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
 
-        <span class="kw">int</span> taula = <span class="num">7</span>;
-
-        <span class="cmt">// D'1 a 10, d'1 en 1</span>
-        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i &lt;= <span class="num">10</span>; i++) {
-            <span class="cls">System</span>.out.<span class="fn">println</span>(taula + <span class="str">" x "</span> + i + <span class="str">" = "</span> + taula * i);
+        <span class="kw">int</span> n = <span class="num">1</span>;                    <span class="cmt">// inicialització</span>
+        <span class="kw">while</span> (n &lt; <span class="num">100</span>) {             <span class="cmt">// condició</span>
+            <span class="cls">System</span>.out.<span class="fn">println</span>(n);
+            n = n * <span class="num">2</span>;                <span class="cmt">// actualització</span>
         }
-
-        <span class="cmt">// De 10 a 2, cap enrere i de 2 en 2</span>
-        <span class="cls">System</span>.out.<span class="fn">print</span>(<span class="str">"Cap enrere:"</span>);
-        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">10</span>; i &gt;= <span class="num">2</span>; i -= <span class="num">2</span>) {
-            <span class="cls">System</span>.out.<span class="fn">print</span>(<span class="str">" "</span> + taula * i);
-        }
-        <span class="cls">System</span>.out.<span class="fn">println</span>();
+        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Primer valor &gt;= 100: "</span> + n);
 
     }
 
 }</div>
-  <div class="console"><div class="console-header">🖥️ Sortida per consola</div><pre>7 x 1 = 7
-7 x 2 = 14
-7 x 3 = 21
-7 x 4 = 28
-7 x 5 = 35
-7 x 6 = 42
-7 x 7 = 49
-7 x 8 = 56
-7 x 9 = 63
-7 x 10 = 70
-Cap enrere: 70 56 42 28 14</pre></div>
-  <div class="com-funciona"><span class="cf-label">Com funciona</span><p>El primer <code>for</code> és el cas més habitual: <code>i</code> va d'1 a 10 sumant 1 a cada volta (<code>i++</code>), i a cada volta es mostra una línia de la taula. Sabem que farà exactament 10 voltes.</p><p>El segon <code>for</code> canvia les tres parts: comença a 10, continua mentre <code>i &gt;= 2</code> i resta 2 a cada volta (<code>i -= 2</code>). Així recorre 10, 8, 6, 4 i 2, i mostra els productes en una sola línia amb <code>print</code>. El <code>println()</code> final només fa el salt de línia.</p><p>Totes dues <code>i</code> es poden dir igual perquè cadascuna només existeix dins del seu <code>for</code>.</p></div>
+  <div class="console"><div class="console-header">🖥️ Sortida per consola</div><pre>1
+2
+4
+8
+16
+32
+64
+Primer valor &gt;= 100: 128</pre></div>
+  <div class="com-funciona"><span class="cf-label">Com funciona</span><p>Abans de cada volta es comprova <code>n &lt; 100</code>. Mentre és certa, es mostra <code>n</code> i es dobla. No hem calculat d'entrada quantes voltes farà: s'atura quan la condició deixa de ser certa. Per això és un <code>while</code>.</p><p>Si <code>n</code> comencés valent 200, la condició seria falsa des del principi i el cos no s'executaria <strong>cap vegada</strong>.</p></div>
 </div>
-<div class="box box-costum"><span class="box-label">💡 Àmbit de la variable del <code>for</code></span>La <code>i</code> declarada dins del <code>for</code> només existeix dins del bucle. Si la fas servir després, el compilador donarà l'error <em>cannot find symbol</em>. Per això podem tornar a declarar <code>int i</code> al segon bucle.</div>
-<div class="table-wrap">
-  <table>
-    <thead><tr><th>Si vols…</th><th>Millor usar</th></tr></thead>
-    <tbody>
-      <tr><td>Repetir un nombre conegut de vegades</td><td><code>for</code></td></tr>
-      <tr><td>Repetir fins que passi alguna cosa (no saps quan)</td><td><code>while</code></td></tr>
-      <tr><td>Fer l'acció almenys un cop i repetir-la si cal</td><td><code>do-while</code></td></tr>
-    </tbody>
-  </table>
-</div><div class="box box-pseint"><span class="box-label">🔁 De PSeInt a Java</span><div class="table-wrap"><table class="ps-table"><thead><tr><th>PSeInt</th><th>Java</th></tr></thead><tbody><tr><td><code>Para i &lt;- 1 Hasta 10 Hacer</code></td><td><code>for (int i = 1; i &lt;= 10; i++) {</code></td></tr><tr><td><code>Para i &lt;- 2 Hasta 20 Con Paso 2 Hacer</code></td><td><code>for (int i = 2; i &lt;= 20; i += 2) {</code></td></tr><tr><td><code>Para i &lt;- 10 Hasta 1 Con Paso -1 Hacer</code></td><td><code>for (int i = 10; i &gt;= 1; i--) {</code></td></tr><tr><td><code>FinPara</code></td><td><code>}</code></td></tr></tbody></table></div></div>
-</section>
-
-<section class="section" id="exercicis">
-  <div class="sec-head"><span class="sec-num">✍</span><div><h2 class="sec-title">Exercicis</h2><p class="sec-sub">Posa-ho tot en pràctica</p></div></div>
-  <p class="lead">Aquests dos exercicis fan servir el que has vist: les parts d'un bucle, el <code>while</code> quan no sabem quantes voltes farà i el <code>do-while</code> quan l'acció s'ha de fer almenys un cop. Escriu-los al projecte <code>AEA1_A3</code> i compara la sortida amb l'exemple d'execució. Als exemples d'execució, el que escriu l'usuari és la resposta que hi ha just després de cada pregunta del programa (per exemple, el <code>6</code> de <code>Número de la taula: 6</code>).</p><div class="exercici-card practica" id="ex1">
-  <div class="exercici-header"><span class="exercici-num">✍️ Ara tu · Exercici 1</span><span class="exercici-title">La bateria del mòbil</span><span class="badge badge-basic" style="margin-left:auto">Bàsic</span></div>
+<div class="box box-pseint"><span class="box-label">🔁 De PSeInt a Java</span><div class="table-wrap"><table class="ps-table"><thead><tr><th>PSeInt</th><th>Java</th></tr></thead><tbody><tr><td><code>Mientras n &lt; 100 Hacer</code></td><td><code>while (n &lt; 100) {</code></td></tr><tr><td><code>FinMientras</code></td><td><code>}</code></td></tr><tr><td><code>n &lt;- n + 10</code></td><td><code>n = n + 10;</code> o <code>n += 10;</code></td></tr><tr><td><code>a &lt;&gt; b</code></td><td><code>a != b</code></td></tr></tbody></table></div></div>
+<div class="box box-errors"><span class="box-label">⚠️ Bucle infinit</span>Si oblides l'actualització, la condició no deixarà mai de ser certa i el programa no s'acabarà. A NetBeans, atura'l amb el botó quadrat vermell de la finestra <em>Output</em>.</div>
+<div class="exercici-card practica" id="ex2">
+  <div class="exercici-header"><span class="exercici-num">✍️ Ara tu · Exercici 2</span><span class="exercici-title">La bateria del mòbil</span><span class="badge badge-basic" style="margin-left:auto">Bàsic</span></div>
   <div class="exercici-body">
-    <div class="passos-ex"><span class="pas-ex">1 · Llegeix l'algorisme</span><span class="flux-fl">→</span><span class="pas-ex">2 · Escriu-lo en Java</span><span class="flux-fl">→</span><span class="pas-ex">3 · Executa i compara</span></div>
-    <p>Un mòbil comença amb la bateria al <strong>100 %</strong> i cada hora d'ús en gasta un <strong>15 %</strong>. Quan arriba al 20 % o menys, s'activa el mode estalvi. Aquest algorisme mostra la càrrega que queda cada hora i quantes hores han passat. Tradueix-lo a Java a la classe <code>Bateria</code>.</p><div class="pseudo">Algoritmo Bateria
+    <div class="passos-ex"><span class="pas-ex">1 · Llegeix l'enunciat</span><span class="flux-fl">→</span><span class="pas-ex">2 · Escriu-lo en Java</span><span class="flux-fl">→</span><span class="pas-ex">3 · Executa i compara</span></div>
+    <p>Un mòbil comença amb la bateria al <strong>100 %</strong> i cada hora d'ús en gasta un <strong>15 %</strong>. Quan arriba al 20 % o menys, s'activa el mode estalvi. Mostra la càrrega que queda cada hora i quantes hores han passat. Escriu-lo a la classe <code>Bateria</code>.</p><div class="toggle-bar"><button type="button" class="btn-solucio btn-toggle" onclick="toggleBloc(this)" aria-controls="ex2-ajuda" aria-expanded="false" data-closed="Veure ajuda" data-open="Amagar ajuda"><span class="icon">▶</span><span class="label">Veure ajuda</span></button><button type="button" class="btn-solucio btn-toggle" onclick="toggleBloc(this)" aria-controls="ex2-pseudo" aria-expanded="false" data-closed="Veure pseudocodi" data-open="Amagar pseudocodi"><span class="icon">▶</span><span class="label">Veure pseudocodi</span></button></div><ul class="exercici-tasques" id="ex2-ajuda" hidden><li>Marca amb un comentari la inicialització, la condició i l'actualització del bucle.</li><li><code>Mientras</code> → <code>while</code>; <code>bateria &lt;- bateria - 15</code> → <code>bateria -= 15;</code> i <code>hores &lt;- hores + 1</code> → <code>hores++;</code>.</li><li>Per què és un <code>while</code> i no un <code>for</code>? Pensa si sabem d'entrada quantes voltes farà.</li></ul><div class="pseudo" id="ex2-pseudo" hidden>Algoritmo Bateria
     Definir bateria, hores Como Entero
     bateria &lt;- 100
     hores &lt;- 0
@@ -419,7 +392,7 @@ Cap enrere: 70 56 42 28 14</pre></div>
         Escribir "Hora ", hores, ": ", bateria, " %"
     FinMientras
     Escribir "Mode estalvi activat després de ", hores, " hores."
-FinAlgoritmo</div><ul class="exercici-tasques"><li>Marca amb un comentari la inicialització, la condició i l'actualització del bucle.</li><li><code>Mientras</code> → <code>while</code>; <code>bateria &lt;- bateria - 15</code> → <code>bateria -= 15;</code> i <code>hores &lt;- hores + 1</code> → <code>hores++;</code>.</li><li>Per què és un <code>while</code> i no un <code>for</code>? Pensa si sabem d'entrada quantes voltes farà.</li></ul><div class="console"><div class="console-header">🖥️ Exemple d'execució</div><pre>Hora 1: 85 %
+FinAlgoritmo</div><div class="console"><div class="console-header">🖥️ Exemple d'execució</div><pre>Hora 1: 85 %
 Hora 2: 70 %
 Hora 3: 55 %
 Hora 4: 40 %
@@ -452,11 +425,62 @@ Mode estalvi activat després de 6 hores.</pre></div><div class="ex-grid"><div c
   </div></div><div class="claus ex-claus"><strong>✔ Què es valora</strong><ul><li>Les variables <code>bateria</code> i <code>hores</code> s'inicialitzen abans del bucle.</li><li>La condició del <code>while</code> és la mateixa que la del <code>Mientras</code>.</li><li>L'actualització és dins del cos, i per això el bucle s'acaba.</li><li>La sortida coincideix amb l'exemple, espais inclosos.</li></ul></div></div>
   <div class="exercici-footer"><span class="badge badge-basic">Bàsic</span><span class="ex-ca">CA: 3.2 · 3.5</span></div>
 </div>
-<div class="exercici-card practica" id="ex2">
-  <div class="exercici-header"><span class="exercici-num">✍️ Ara tu · Exercici 2</span><span class="exercici-title">Endevina el número</span><span class="badge badge-mitja" style="margin-left:auto">Mitjà</span></div>
+</section>
+<section class="section" id="do-while">
+  <div class="sec-head"><span class="sec-num">4</span><div><h2 class="sec-title">El bucle do { … } while (condició);</h2><p class="sec-sub">Primer fa, després pregunta</p></div></div>
+  <p class="lead"><code>do { cos } while (condició);</code>: primer executa el cos i després comprova la condició. Per tant, el cos s'executa <strong>com a mínim una vegada</strong>. Fixa't en el punt i coma final.</p>
+<div class="exemple">
+  <div class="exemple-header"><span>Demanar una nota fins que sigui vàlida</span></div>
+  <div class="code-label">PSeInt</div><div class="pseudo">Algoritmo Validar
+    Definir nota Como Entero
+    Repetir
+        Escribir Sin Saltar "Nota (0-10): "
+        Leer nota
+    Hasta Que nota &gt;= 0 Y nota &lt;= 10
+    Escribir "Nota correcta: ", nota
+FinAlgoritmo</div>
+  <div class="code-label">Java</div><div class="code-block"><span class="kw">import</span> java.util.<span class="cls">Scanner</span>;
+
+<span class="kw">public</span> <span class="kw">class</span> <span class="cls">Validar</span> {
+
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
+
+        <span class="cls">Scanner</span> sc = <span class="kw">new</span> <span class="cls">Scanner</span>(<span class="cls">System</span>.in);
+        <span class="kw">int</span> nota;
+
+        <span class="kw">do</span> {
+            <span class="cls">System</span>.out.<span class="fn">print</span>(<span class="str">"Nota (0-10): "</span>);
+            nota = sc.<span class="fn">nextInt</span>();
+        } <span class="kw">while</span> (nota &lt; <span class="num">0</span> || nota &gt; <span class="num">10</span>);   <span class="cmt">// repeteix MENTRE no és vàlida</span>
+
+        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Nota correcta: "</span> + nota);
+        sc.<span class="fn">close</span>();
+
+    }
+
+}</div>
+  <div class="console"><div class="console-header">🖥️ Sortida per consola</div><pre>Nota (0-10): 12
+Nota (0-10): -3
+Nota (0-10): 7
+Nota correcta: 7</pre></div>
+  <div class="com-funciona"><span class="cf-label">Com funciona</span><p>La nota s'ha de demanar <strong>com a mínim una vegada</strong>: primer es demana i després es comprova. Per això és un <code>do-while</code>.</p><p>PSeInt repeteix <em>fins que</em> la condició és certa; Java repeteix <em>mentre</em> és certa. Per això la condició s'ha de <strong>negar</strong>: <code>nota &gt;= 0 Y nota &lt;= 10</code> passa a ser <code>nota &lt; 0 || nota &gt; 10</code>.</p><p>La variable <code>nota</code> es declara <strong>fora</strong> del bucle perquè la condició del <code>while</code> la pugui fer servir.</p></div>
+</div>
+<div class="box box-pseint"><span class="box-label">🔁 De PSeInt a Java</span><div class="table-wrap"><table class="ps-table"><thead><tr><th>PSeInt</th><th>Java</th></tr></thead><tbody><tr><td><code>Repetir</code> … <code>Hasta Que condició</code></td><td><code>do {</code> … <code>} while (!condició);</code></td></tr><tr><td><code>Hasta Que n = 0</code> (repeteix <em>fins que</em> és cert)</td><td><code>while (n != 0);</code> (repeteix <em>mentre</em> és cert)</td></tr><tr><td><code>Hasta Que a &gt;= 0 Y a &lt;= 10</code></td><td><code>while (a &lt; 0 || a &gt; 10);</code></td></tr></tbody></table></div></div>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Si vols…</th><th>Millor usar</th></tr></thead>
+    <tbody>
+      <tr><td>Repetir un nombre conegut de vegades</td><td><code>for</code></td></tr>
+      <tr><td>Repetir fins que passi alguna cosa (no saps quan)</td><td><code>while</code></td></tr>
+      <tr><td>Fer l'acció almenys un cop i repetir-la si cal</td><td><code>do-while</code></td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="exercici-card practica" id="ex3">
+  <div class="exercici-header"><span class="exercici-num">✍️ Ara tu · Exercici 3</span><span class="exercici-title">Endevina el número</span><span class="badge badge-mitja" style="margin-left:auto">Mitjà</span></div>
   <div class="exercici-body">
-    <div class="passos-ex"><span class="pas-ex">1 · Llegeix l'algorisme</span><span class="flux-fl">→</span><span class="pas-ex">2 · Escriu-lo en Java</span><span class="flux-fl">→</span><span class="pas-ex">3 · Executa i compara</span></div>
-    <p>Un joc amaga el número secret <strong>37</strong>. L'usuari va dient números i el programa li respon si ha d'anar més amunt o més avall, fins que l'encerta. Al final diu quants intents ha necessitat. Com que sempre cal demanar almenys un número, l'algorisme fa servir un <code>Repetir</code>. Tradueix-lo a Java a la classe <code>Endevina</code>.</p><div class="pseudo">Algoritmo Endevina
+    <div class="passos-ex"><span class="pas-ex">1 · Llegeix l'enunciat</span><span class="flux-fl">→</span><span class="pas-ex">2 · Escriu-lo en Java</span><span class="flux-fl">→</span><span class="pas-ex">3 · Executa i compara</span></div>
+    <p>Un joc amaga el número secret <strong>37</strong>. L'usuari va dient números i el programa li respon si ha d'anar més amunt o més avall, fins que l'encerta. Al final diu quants intents ha necessitat. Escriu-lo a la classe <code>Endevina</code>.</p><div class="toggle-bar"><button type="button" class="btn-solucio btn-toggle" onclick="toggleBloc(this)" aria-controls="ex3-ajuda" aria-expanded="false" data-closed="Veure ajuda" data-open="Amagar ajuda"><span class="icon">▶</span><span class="label">Veure ajuda</span></button><button type="button" class="btn-solucio btn-toggle" onclick="toggleBloc(this)" aria-controls="ex3-pseudo" aria-expanded="false" data-closed="Veure pseudocodi" data-open="Amagar pseudocodi"><span class="icon">▶</span><span class="label">Veure pseudocodi</span></button></div><ul class="exercici-tasques" id="ex3-ajuda" hidden><li>Com que sempre cal demanar almenys un número, fes servir un <code>do-while</code>.</li><li>Declara el secret com a constant <code>final</code> i llegeix els números amb <code>sc.nextInt()</code>.</li><li><code>Repetir</code> … <code>Hasta Que intent = secret</code> → <code>do { … } while (intent != secret);</code>: cal negar la condició.</li><li>El <code>SiNo</code> amb un <code>Si</code> a dins es pot escriure en Java com a <code>else if</code>.</li></ul><div class="pseudo" id="ex3-pseudo" hidden>Algoritmo Endevina
     Definir secret, intent, intents Como Entero
     secret &lt;- 37
     intents &lt;- 0
@@ -473,7 +497,7 @@ Mode estalvi activat després de 6 hores.</pre></div><div class="ex-grid"><div c
         FinSi
     Hasta Que intent = secret
     Escribir "Encertat en ", intents, " intents!"
-FinAlgoritmo</div><ul class="exercici-tasques"><li>Llegeix els números amb <code>Scanner</code> seguint el patró de la nota de dalt (<code>Leer intent</code> → <code>intent = sc.nextInt();</code>), i declara el secret com a constant <code>final</code>.</li><li><code>Repetir</code> … <code>Hasta Que intent = secret</code> → <code>do { … } while (intent != secret);</code>: cal negar la condició.</li><li>El <code>SiNo</code> amb un <code>Si</code> a dins es pot escriure en Java com a <code>else if</code>.</li></ul><div class="console"><div class="console-header">🖥️ Exemple d'execució</div><pre>Digues un número (1-100): 50
+FinAlgoritmo</div><div class="console"><div class="console-header">🖥️ Exemple d'execució</div><pre>Digues un número (1-100): 50
 Més avall!
 Digues un número (1-100): 25
 Més amunt!
@@ -517,21 +541,14 @@ Encertat en 4 intents!</pre></div><div class="ex-grid"><div class="solucio-wrap"
   </div></div><div class="claus ex-claus"><strong>✔ Què es valora</strong><ul><li>Es fa servir un <code>do-while</code> amb el <code>;</code> final.</li><li>La condició està negada correctament (<code>intent != SECRET</code>).</li><li>El comptador d'intents s'inicialitza a 0 abans del bucle i augmenta a cada volta.</li><li>La variable <code>intent</code> es declara fora del bucle perquè la condició la pugui fer servir.</li></ul></div></div>
   <div class="exercici-footer"><span class="badge badge-mitja">Mitjà</span><span class="ex-ca">CA: 3.2 · 3.5</span></div>
 </div>
-</section><section class="section">
-  <div class="sec-head"><span class="sec-num">★</span><div><h2 class="sec-title">Practica-ho</h2><p class="sec-sub">Exercicis per consolidar l'apartat</p></div></div>
-  <p class="lead">Resol aquests exercicis de més d'un pas. Dissenya l'algorisme en paper i fes-ne una traça abans de programar. Als exemples d'execució, el que escriu l'usuari és la resposta que hi ha just després de cada pregunta del programa (per exemple, el <code>6</code> de <code>Número de la taula: 6</code>).</p><div class="exercici-card" id="p1">
-  <div class="exercici-header">
-    <span class="exercici-num">Pràctica 1</span>
-    <span class="exercici-title">Taula de multiplicar amb capçalera</span>
-    <span class="badge badge-basic" style="margin-left:auto">Bàsic</span>
-  </div>
+</section>
+<section class="section" id="repas">
+  <div class="sec-head"><span class="sec-num">★</span><div><h2 class="sec-title">Exercicis de repàs</h2><p class="sec-sub">Enunciat, exemple d'execució i solució</p></div></div>
+  <p class="lead">Ara sense pseudocodi: dissenya tu l'algorisme, tria el bucle més adequat i compara la sortida amb l'exemple d'execució. Als exemples, el que escriu l'usuari és la resposta que hi ha just després de cada pregunta del programa.</p>
+<div class="exercici-card" id="r1">
+  <div class="exercici-header"><span class="exercici-num">Repàs 1</span><span class="exercici-title">Taula de multiplicar amb suma</span><span class="badge badge-basic" style="margin-left:auto">Bàsic</span></div>
   <div class="exercici-body">
     <p>Demana per teclat un número i mostra la seva taula de multiplicar de l'1 al 10 amb una capçalera i, al final, la suma de tots els resultats.</p>
-    <ul class="exercici-tasques">
-      <li>Llegeix el número amb <code>Scanner</code> i <code>sc.nextInt()</code>.</li>
-      <li>Fes servir un <code>for</code> i una variable acumuladora.</li>
-      <li>Format de cada línia: <code>6 x 3 = 18</code>.</li>
-    </ul>
     <div class="console"><div class="console-header">🖥️ Exemple d'execució</div><pre>Número de la taula: 6
 --- Taula del 6 ---
 6 x 1 = 6
@@ -545,18 +562,11 @@ Encertat en 4 intents!</pre></div><div class="ex-grid"><div class="solucio-wrap"
 6 x 9 = 54
 6 x 10 = 60
 Suma de resultats: 330</pre></div>
-  </div>
-  <div class="exercici-footer">
-    <span class="badge badge-basic">Bàsic</span>
-    <span class="ex-ca">CA: 3.2 · 3.5</span>
-  </div>
-  <div class="solucio-wrap">
+    <div class="ex-grid"><div class="solucio-wrap">
     <button type="button" class="btn-solucio" onclick="toggleSolucio(this)" aria-expanded="false" data-closed="Veure solució" data-open="Amagar solució">
       <span class="icon">▶</span><span class="label">Veure solució</span>
     </button>
-    <div class="solucio-body">
-      <div class="solucio-header">✅ Solució</div>
-      <div class="code-block"><span class="kw">import</span> java.util.<span class="cls">Scanner</span>;
+    <div class="solucio-body"><div class="solucio-header">✅ Solució</div><div class="code-block"><span class="kw">import</span> java.util.<span class="cls">Scanner</span>;
 
 <span class="kw">public</span> <span class="kw">class</span> <span class="cls">TaulaAmbSuma</span> {
 
@@ -580,39 +590,23 @@ Suma de resultats: 330</pre></div>
 
     }
 
-}</div>
-      <div class="claus"><strong>✔ Què es valora</strong><ul><li>El <code>for</code> té la inicialització, condició i actualització correctes.</li><li>L'acumulador s'inicialitza a 0 <strong>fora</strong> del bucle.</li><li>El número es demana per teclat amb <code>sc.nextInt()</code> i l'<code>Scanner</code> es tanca al final.</li></ul></div>
-    </div>
+}</div></div>
+  </div></div><div class="claus ex-claus"><strong>✔ Què es valora</strong><ul><li>El <code>for</code> té la inicialització, la condició i l'actualització correctes.</li><li>L'acumulador s'inicialitza a 0 <strong>fora</strong> del bucle.</li></ul></div>
   </div>
+  <div class="exercici-footer"><span class="badge badge-basic">Bàsic</span><span class="ex-ca">CA: 3.2 · 3.5</span></div>
 </div>
-<div class="exercici-card" id="p2">
-  <div class="exercici-header">
-    <span class="exercici-num">Pràctica 2</span>
-    <span class="exercici-title">Suma i factorial</span>
-    <span class="badge badge-basic" style="margin-left:auto">Bàsic</span>
-  </div>
+<div class="exercici-card" id="r2">
+  <div class="exercici-header"><span class="exercici-num">Repàs 2</span><span class="exercici-title">Suma i factorial</span><span class="badge badge-basic" style="margin-left:auto">Bàsic</span></div>
   <div class="exercici-body">
-    <p>Demana per teclat un enter n i calcula la suma dels números de l'1 fins a n i el factorial de n (n! = 1 × 2 × … × n).</p>
-    <ul class="exercici-tasques">
-      <li>Llegeix <code>n</code> amb <code>Scanner</code> i <code>sc.nextInt()</code>.</li>
-      <li>Fes-ho en un sol bucle <code>for</code>.</li>
-      <li>El factorial creix molt de pressa: fes servir <code>long</code>. Prova amb <code>n = 20</code> i <code>n = 21</code>: què passa amb el 21?</li>
-    </ul>
+    <p>Demana per teclat un enter n i calcula, en un sol bucle, la suma dels números de l'1 fins a n i el factorial de n (n! = 1 × 2 × … × n). Prova-ho també amb <code>n = 21</code>: què passa?</p>
     <div class="console"><div class="console-header">🖥️ Exemple d'execució</div><pre>Valor de n: 10
 Suma de 1 a 10: 55
 10! = 3628800</pre></div>
-  </div>
-  <div class="exercici-footer">
-    <span class="badge badge-basic">Bàsic</span>
-    <span class="ex-ca">CA: 3.2 · 3.5 · 3.6</span>
-  </div>
-  <div class="solucio-wrap">
+    <div class="ex-grid"><div class="solucio-wrap">
     <button type="button" class="btn-solucio" onclick="toggleSolucio(this)" aria-expanded="false" data-closed="Veure solució" data-open="Amagar solució">
       <span class="icon">▶</span><span class="label">Veure solució</span>
     </button>
-    <div class="solucio-body">
-      <div class="solucio-header">✅ Solució</div>
-      <div class="code-block"><span class="kw">import</span> java.util.<span class="cls">Scanner</span>;
+    <div class="solucio-body"><div class="solucio-header">✅ Solució</div><div class="code-block"><span class="kw">import</span> java.util.<span class="cls">Scanner</span>;
 
 <span class="kw">public</span> <span class="kw">class</span> <span class="cls">SumaFactorial</span> {
 
@@ -640,41 +634,64 @@ Suma de 1 a 10: 55
 
     }
 
-}</div>
-      <div class="claus"><strong>✔ Què es valora</strong><ul><li>L'acumulador del producte s'inicialitza a 1 (si fos 0, el resultat sempre seria 0).</li><li>Detecta i explica el desbordament amb n = 21.</li><li>El valor de <code>n</code> es demana per teclat amb <code>sc.nextInt()</code> i l'<code>Scanner</code> es tanca al final.</li></ul></div>
-    </div>
+}</div></div>
+  </div></div><div class="claus ex-claus"><strong>✔ Què es valora</strong><ul><li>L'acumulador del producte s'inicialitza a 1 (si fos 0, el resultat sempre seria 0).</li><li>El factorial és <code>long</code>, i amb n = 21 es detecta el desbordament.</li></ul></div>
   </div>
+  <div class="exercici-footer"><span class="badge badge-basic">Bàsic</span><span class="ex-ca">CA: 3.2 · 3.5 · 3.6</span></div>
 </div>
-<div class="exercici-card" id="p3">
-  <div class="exercici-header">
-    <span class="exercici-num">Pràctica 3</span>
-    <span class="exercici-title">Validació de PIN amb 3 intents</span>
-    <span class="badge badge-mitja" style="margin-left:auto">Mitjà</span>
-  </div>
+<div class="exercici-card" id="r3">
+  <div class="exercici-header"><span class="exercici-num">Repàs 3</span><span class="exercici-title">Xifres al revés</span><span class="badge badge-mitja" style="margin-left:auto">Mitjà</span></div>
   <div class="exercici-body">
-    <p>Un caixer demana el PIN (el correcte és 1234). L'usuari té com a màxim 3 intents. Si l'encerta, mostra "Accés concedit"; si esgota els intents, "Targeta bloquejada".</p>
-    <ul class="exercici-tasques">
-      <li>Fes servir <code>Scanner</code> i <code>sc.nextLine()</code> per llegir el PIN com a text: un PIN com <code>0123</code> perdria el <code>0</code> si el guardéssim en un <code>int</code>, i no fem càlculs amb ell.</li>
-      <li>Usa un <code>do-while</code>: el PIN sempre es demana almenys un cop.</li>
-      <li>Després de cada error, indica quants intents queden.</li>
-      <li>Les constants <code>PIN_CORRECTE</code> i <code>MAX_INTENTS</code> han de ser <code>final</code>.</li>
-    </ul>
+    <p>Demana per teclat un enter positiu i mostra'l amb les xifres girades, i també quantes xifres té.</p>
+    <div class="console"><div class="console-header">🖥️ Exemple d'execució</div><pre>Número: 12340
+Al revés: 04321
+Té 5 xifres</pre></div>
+    <div class="ex-grid"><div class="solucio-wrap">
+    <button type="button" class="btn-solucio" onclick="toggleSolucio(this)" aria-expanded="false" data-closed="Veure solució" data-open="Amagar solució">
+      <span class="icon">▶</span><span class="label">Veure solució</span>
+    </button>
+    <div class="solucio-body"><div class="solucio-header">✅ Solució</div><div class="code-block"><span class="kw">import</span> java.util.<span class="cls">Scanner</span>;
+
+<span class="kw">public</span> <span class="kw">class</span> <span class="cls">XifresRevers</span> {
+
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
+
+        <span class="cls">Scanner</span> sc = <span class="kw">new</span> <span class="cls">Scanner</span>(<span class="cls">System</span>.in);
+        <span class="cls">System</span>.out.<span class="fn">print</span>(<span class="str">"Número: "</span>);
+        <span class="kw">int</span> n = sc.<span class="fn">nextInt</span>();
+        <span class="kw">int</span> xifres = <span class="num">0</span>;
+
+        <span class="cls">System</span>.out.<span class="fn">print</span>(<span class="str">"Al revés: "</span>);
+        <span class="cmt">// No sabem quantes xifres té: per això fem servir while</span>
+        <span class="kw">while</span> (n &gt; <span class="num">0</span>) {
+            <span class="cls">System</span>.out.<span class="fn">print</span>(n % <span class="num">10</span>);   <span class="cmt">// última xifra</span>
+            n = n / <span class="num">10</span>;                 <span class="cmt">// la traiem</span>
+            xifres++;
+        }
+        <span class="cls">System</span>.out.<span class="fn">println</span>();
+        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Té "</span> + xifres + <span class="str">" xifres"</span>);
+        sc.<span class="fn">close</span>();
+
+    }
+
+}</div></div>
+  </div></div><div class="claus ex-claus"><strong>✔ Què es valora</strong><ul><li><code>n % 10</code> dona l'última xifra i <code>n / 10</code> la treu.</li><li>Les xifres es mostren amb <code>print</code> a mesura que surten; així el 0 final (<code>04321</code>) no es perd.</li><li>Es fa servir <code>while</code> perquè el nombre de voltes depèn del número.</li></ul></div>
+  </div>
+  <div class="exercici-footer"><span class="badge badge-mitja">Mitjà</span><span class="ex-ca">CA: 3.2 · 3.5 · 3.6</span></div>
+</div>
+<div class="exercici-card" id="r4">
+  <div class="exercici-header"><span class="exercici-num">Repàs 4</span><span class="exercici-title">Validació de PIN amb 3 intents</span><span class="badge badge-mitja" style="margin-left:auto">Mitjà</span></div>
+  <div class="exercici-body">
+    <p>Un caixer demana el PIN (el correcte és <code>1234</code>). L'usuari té com a màxim 3 intents. Després de cada error s'indica quants intents queden. Si l'encerta, mostra "Accés concedit."; si esgota els intents, "PIN incorrecte. Targeta bloquejada.". Llegeix el PIN com a text (<code>sc.nextLine()</code>): un PIN com <code>0123</code> perdria el 0 en un <code>int</code>.</p>
     <div class="console"><div class="console-header">🖥️ Exemple d'execució</div><pre>Introdueix el PIN: 1111
 PIN incorrecte. Et queden 2 intents.
 Introdueix el PIN: 1234
 Accés concedit.</pre></div>
-  </div>
-  <div class="exercici-footer">
-    <span class="badge badge-mitja">Mitjà</span>
-    <span class="ex-ca">CA: 3.2 · 3.5 · 3.6</span>
-  </div>
-  <div class="solucio-wrap">
+    <div class="ex-grid"><div class="solucio-wrap">
     <button type="button" class="btn-solucio" onclick="toggleSolucio(this)" aria-expanded="false" data-closed="Veure solució" data-open="Amagar solució">
       <span class="icon">▶</span><span class="label">Veure solució</span>
     </button>
-    <div class="solucio-body">
-      <div class="solucio-header">✅ Solució</div>
-      <div class="code-block"><span class="kw">import</span> java.util.<span class="cls">Scanner</span>;
+    <div class="solucio-body"><div class="solucio-header">✅ Solució</div><div class="code-block"><span class="kw">import</span> java.util.<span class="cls">Scanner</span>;
 
 <span class="kw">public</span> <span class="kw">class</span> <span class="cls">ValidacioPin</span> {
 
@@ -710,10 +727,10 @@ Accés concedit.</pre></div>
 
     }
 
-}</div>
-      <div class="claus"><strong>✔ Què es valora</strong><ul><li>La condició del <code>do-while</code> combina les dues maneres d'acabar (encert i intents esgotats).</li><li>Els textos es comparen amb <code>equals</code>.</li><li>Prova-ho també fallant tres vegades.</li></ul></div>
-    </div>
+}</div></div>
+  </div></div><div class="claus ex-claus"><strong>✔ Què es valora</strong><ul><li>La condició del <code>do-while</code> combina les dues maneres d'acabar (encert i intents esgotats).</li><li>Els textos es comparen amb <code>equals</code>.</li><li>Les constants <code>PIN_CORRECTE</code> i <code>MAX_INTENTS</code> són <code>final</code>.</li></ul></div>
   </div>
+  <div class="exercici-footer"><span class="badge badge-mitja">Mitjà</span><span class="ex-ca">CA: 3.2 · 3.5 · 3.6</span></div>
 </div>
 </section>
 <nav class="pagina-nav" aria-label="Navegació entre subpàgines"><span></span><a href="A3_algorismes_iteratius.html" class="nav-hub">A3 · Índex</a><a href="A3_2_recorregut_cerca.html">A3.2 Recorregut i cerca →</a></nav>
@@ -722,6 +739,15 @@ Accés concedit.</pre></div>
   Institut La Mercè · Formació Professional &nbsp;·&nbsp; Cicle DAW · Mòdul M0485 Programació
 </footer>
 <script>
+  // Mostra/amaga un bloc (pseudocodi, ajuda) indicat per aria-controls
+  function toggleBloc(btn) {
+    const bloc = document.getElementById(btn.getAttribute('aria-controls'));
+    const obert = bloc.hidden;
+    bloc.hidden = !obert;
+    btn.classList.toggle('obert', obert);
+    btn.setAttribute('aria-expanded', String(obert));
+    btn.querySelector('.label').textContent = obert ? btn.dataset.open : btn.dataset.closed;
+  }
   function toggleSolucio(btn) {
     const body = btn.closest('.solucio-wrap').querySelector('.solucio-body');
     const obert = !body.classList.contains('visible');
