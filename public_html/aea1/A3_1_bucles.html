@@ -382,17 +382,22 @@ Primer valor &gt;= 100: 128</pre></div>
   <div class="exercici-header"><span class="exercici-num">✍️ Ara tu · Exercici 2</span><span class="exercici-title">La bateria del mòbil</span><span class="badge badge-basic" style="margin-left:auto">Bàsic</span></div>
   <div class="exercici-body">
     <div class="passos-ex"><span class="pas-ex">1 · Llegeix l'enunciat</span><span class="flux-fl">→</span><span class="pas-ex">2 · Escriu-lo en Java</span><span class="flux-fl">→</span><span class="pas-ex">3 · Executa i compara</span></div>
-    <p>Un mòbil comença amb la bateria al <strong>100 %</strong> i cada hora d'ús en gasta un <strong>15 %</strong>. Quan arriba al 20 % o menys, s'activa el mode estalvi. Mostra la càrrega que queda cada hora i quantes hores han passat. Escriu-lo a la classe <code>Bateria</code>.</p><div class="toggle-bar"><button type="button" class="btn-solucio btn-toggle" onclick="toggleBloc(this)" aria-controls="ex2-ajuda" aria-expanded="false" data-closed="Veure ajuda" data-open="Amagar ajuda"><span class="icon">▶</span><span class="label">Veure ajuda</span></button><button type="button" class="btn-solucio btn-toggle" onclick="toggleBloc(this)" aria-controls="ex2-pseudo" aria-expanded="false" data-closed="Veure pseudocodi" data-open="Amagar pseudocodi"><span class="icon">▶</span><span class="label">Veure pseudocodi</span></button></div><ul class="exercici-tasques" id="ex2-ajuda" hidden><li>Marca amb un comentari la inicialització, la condició i l'actualització del bucle.</li><li><code>Mientras</code> → <code>while</code>; <code>bateria &lt;- bateria - 15</code> → <code>bateria -= 15;</code> i <code>hores &lt;- hores + 1</code> → <code>hores++;</code>.</li><li>Per què és un <code>while</code> i no un <code>for</code>? Pensa si sabem d'entrada quantes voltes farà.</li></ul><div class="pseudo" id="ex2-pseudo" hidden>Algoritmo Bateria
-    Definir bateria, hores Como Entero
-    bateria &lt;- 100
+    <p>Un mòbil gasta cada hora d'ús el mateix percentatge de bateria. Quan arriba al 20 % o menys, s'activa el mode estalvi. Demana per teclat la <strong>càrrega inicial</strong> i el <strong>consum per hora</strong>, i mostra la càrrega que queda cada hora i quantes hores han passat. Escriu-lo a la classe <code>Bateria</code>.</p><div class="toggle-bar"><button type="button" class="btn-solucio btn-toggle" onclick="toggleBloc(this)" aria-controls="ex2-ajuda" aria-expanded="false" data-closed="Veure ajuda" data-open="Amagar ajuda"><span class="icon">▶</span><span class="label">Veure ajuda</span></button><button type="button" class="btn-solucio btn-toggle" onclick="toggleBloc(this)" aria-controls="ex2-pseudo" aria-expanded="false" data-closed="Veure pseudocodi" data-open="Amagar pseudocodi"><span class="icon">▶</span><span class="label">Veure pseudocodi</span></button></div><ul class="exercici-tasques" id="ex2-ajuda" hidden><li>Llegeix les dues dades amb <code>Scanner</code> i <code>sc.nextInt()</code> (<code>Leer bateria</code> → <code>bateria = sc.nextInt();</code>), i tanca l'<code>Scanner</code> al final.</li><li>Marca amb un comentari la inicialització, la condició i l'actualització del bucle.</li><li><code>Mientras</code> → <code>while</code>; <code>bateria &lt;- bateria - consum</code> → <code>bateria -= consum;</code> i <code>hores &lt;- hores + 1</code> → <code>hores++;</code>.</li><li>Prova-ho també amb una càrrega inicial de <code>15</code>: el cos no s'executa cap vegada. Què passaria si el consum fos <code>0</code>?</li></ul><div class="pseudo" id="ex2-pseudo" hidden>Algoritmo Bateria
+    Definir bateria, consum, hores Como Entero
+    Escribir Sin Saltar "Càrrega inicial (%)? "
+    Leer bateria
+    Escribir Sin Saltar "Consum per hora (%)? "
+    Leer consum
     hores &lt;- 0
     Mientras bateria &gt; 20 Hacer
-        bateria &lt;- bateria - 15
+        bateria &lt;- bateria - consum
         hores &lt;- hores + 1
         Escribir "Hora ", hores, ": ", bateria, " %"
     FinMientras
     Escribir "Mode estalvi activat després de ", hores, " hores."
-FinAlgoritmo</div><div class="console"><div class="console-header">🖥️ Exemple d'execució</div><pre>Hora 1: 85 %
+FinAlgoritmo</div><div class="console"><div class="console-header">🖥️ Exemple d'execució</div><pre>Càrrega inicial (%)? 100
+Consum per hora (%)? 15
+Hora 1: 85 %
 Hora 2: 70 %
 Hora 3: 55 %
 Hora 4: 40 %
@@ -402,27 +407,34 @@ Mode estalvi activat després de 6 hores.</pre></div><div class="ex-grid"><div c
     <button type="button" class="btn-solucio" onclick="toggleSolucio(this)" aria-expanded="false" data-closed="Veure solució" data-open="Amagar solució">
       <span class="icon">▶</span><span class="label">Veure solució</span>
     </button>
-    <div class="solucio-body"><div class="solucio-header">✅ Solució</div><div class="code-block"><span class="cmt">// Simula com es descarrega la bateria d'un mòbil hora a hora</span>
+    <div class="solucio-body"><div class="solucio-header">✅ Solució</div><div class="code-block"><span class="kw">import</span> java.util.<span class="cls">Scanner</span>;
+
+<span class="cmt">// Simula com es descarrega la bateria d'un mòbil hora a hora</span>
 <span class="kw">public</span> <span class="kw">class</span> <span class="cls">Bateria</span> {
 
     <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
 
-        <span class="kw">int</span> bateria = <span class="num">100</span>;              <span class="cmt">// inicialització (percentatge)</span>
+        <span class="cls">Scanner</span> sc = <span class="kw">new</span> <span class="cls">Scanner</span>(<span class="cls">System</span>.in);
+        <span class="cls">System</span>.out.<span class="fn">print</span>(<span class="str">"Càrrega inicial (%)? "</span>);
+        <span class="kw">int</span> bateria = sc.<span class="fn">nextInt</span>();     <span class="cmt">// inicialització (percentatge)</span>
+        <span class="cls">System</span>.out.<span class="fn">print</span>(<span class="str">"Consum per hora (%)? "</span>);
+        <span class="kw">int</span> consum = sc.<span class="fn">nextInt</span>();
         <span class="kw">int</span> hores = <span class="num">0</span>;
 
         <span class="cmt">// No sabem quantes hores durarà: per això fem servir while</span>
         <span class="kw">while</span> (bateria &gt; <span class="num">20</span>) {          <span class="cmt">// condició</span>
-            bateria -= <span class="num">15</span>;              <span class="cmt">// actualització: gasta un 15 % cada hora</span>
+            bateria -= consum;          <span class="cmt">// actualització: gasta el consum cada hora</span>
             hores++;
             <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Hora "</span> + hores + <span class="str">": "</span> + bateria + <span class="str">" %"</span>);
         }
 
         <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Mode estalvi activat després de "</span> + hores + <span class="str">" hores."</span>);
+        sc.<span class="fn">close</span>();
 
     }
 
 }</div></div>
-  </div></div><div class="claus ex-claus"><strong>✔ Què es valora</strong><ul><li>Les variables <code>bateria</code> i <code>hores</code> s'inicialitzen abans del bucle.</li><li>La condició del <code>while</code> és la mateixa que la del <code>Mientras</code>.</li><li>L'actualització és dins del cos, i per això el bucle s'acaba.</li><li>La sortida coincideix amb l'exemple, espais inclosos.</li></ul></div></div>
+  </div></div><div class="claus ex-claus"><strong>✔ Què es valora</strong><ul><li>Les dues dades es llegeixen per teclat amb <code>sc.nextInt()</code> abans del bucle.</li><li>La condició del <code>while</code> és la mateixa que la del <code>Mientras</code>.</li><li>L'actualització és dins del cos, i per això el bucle s'acaba (si el consum és més gran que 0).</li><li>La sortida coincideix amb l'exemple, espais inclosos.</li></ul></div></div>
   <div class="exercici-footer"><span class="badge badge-basic">Bàsic</span><span class="ex-ca">CA: 3.2 · 3.5</span></div>
 </div>
 </section>
