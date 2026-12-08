@@ -308,22 +308,36 @@ Fi del programa.</pre></div>
 
     <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
 
+        <span class="cmt">// Dues dades en format text (com les que escriuria l'usuari)</span>
         <span class="cls">String</span> textDividend = <span class="str">"100"</span>;
         <span class="cls">String</span> textDivisor = <span class="str">"0"</span>;
 
+        <span class="cmt">// try: aquí dins posem el codi que pot fallar</span>
         <span class="kw">try</span> {
+            <span class="cmt">// Converteix el text "100" en el número 100 (falla si no és un enter)</span>
             <span class="kw">int</span> dividend = <span class="cls">Integer</span>.<span class="fn">parseInt</span>(textDividend);
+            <span class="cmt">// Converteix el text "0" en el número 0</span>
             <span class="kw">int</span> divisor = <span class="cls">Integer</span>.<span class="fn">parseInt</span>(textDivisor);
-            <span class="kw">int</span> resultat = dividend / divisor;    <span class="cmt">// falla si divisor és 0</span>
+            <span class="cmt">// Divideix 100 entre 0: aquí es produeix l'error</span>
+            <span class="kw">int</span> resultat = dividend / divisor;
+            <span class="cmt">// Aquesta línia no s'executa, perquè Java ja ha saltat al catch</span>
             <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Resultat: "</span> + resultat);
+
+        <span class="cmt">// Primer catch: s'executa si algun text no era un número enter</span>
         } <span class="kw">catch</span> (<span class="cls">NumberFormatException</span> e) {
             <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Error: algun valor no és un enter."</span>);
+
+        <span class="cmt">// Segon catch: s'executa si s'ha dividit per zero (el nostre cas)</span>
         } <span class="kw">catch</span> (<span class="cls">ArithmeticException</span> e) {
+            <span class="cmt">// e és l'error que s'ha produït; getMessage() en dona la descripció</span>
             <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Error: "</span> + e.<span class="fn">getMessage</span>());
+
+        <span class="cmt">// finally: s'executa sempre, hi hagi error o no</span>
         } <span class="kw">finally</span> {
             <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"[finally] Sempre s'executa."</span>);
         }
 
+        <span class="cmt">// Com que l'error s'ha capturat, el programa no s'atura i arriba aquí</span>
         <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"El programa continua..."</span>);
 
     }
@@ -334,6 +348,7 @@ Fi del programa.</pre></div>
 El programa continua...</pre></div>
   <div class="com-funciona"><span class="cf-label">Com funciona, pas a pas</span><p><strong>1.</strong> Les dues conversions funcionen: <code>dividend</code> val 100 i <code>divisor</code> val 0.</p><p><strong>2.</strong> <code>100 / 0</code> falla amb una <code>ArithmeticException</code>. Java salta directament al <code>catch</code> d'aquest error. El <code>println</code> del resultat <strong>no</strong> s'executa.</p><p><strong>3.</strong> El <code>catch</code> mostra el missatge de l'error. <code>e.getMessage()</code> ens dona el text que posa Java: <code>/ by zero</code>.</p><p><strong>4.</strong> S'executa el <code>finally</code> i, després, la resta del programa.</p><p>Si <code>textDivisor</code> fos <code>"cent"</code>, fallaria <code>parseInt</code> i s'executaria el primer <code>catch</code> (<code>NumberFormatException</code>).</p></div>
 </div>
+<div class="box box-costum"><span class="box-label">🔎 Què és la <code style="text-transform:none">e</code> del catch?</span><p>Quan es produeix un error, Java crea un «paquet» amb tota la informació d'aquell error (quin tipus d'error és i un missatge que l'explica) i el guarda en una <strong>variable</strong>. La <code>e</code> és el nom d'aquesta variable.</p><p><code>catch (ArithmeticException e)</code> vol dir: «si l'error és una <code>ArithmeticException</code>, guarda'l a la variable <code>e</code> i executa aquest bloc». És com quan declarem <code>int numero</code>: primer el tipus i després el nom.</p><p>La lletra <code>e</code> (d'<em>error</em> o <em>exception</em>) és només un costum: podríem dir-ne <code>error</code> i funcionaria igual. El que més farem servir és <code>e.getMessage()</code>, que retorna el text de l'error; en aquest cas, <code>/ by zero</code>.</p></div>
 <details class="mes"><summary>Per saber-ne més: altres excepcions i un cas curiós</summary><div class="mes-body">
 <div class="table-wrap">
   <table>
