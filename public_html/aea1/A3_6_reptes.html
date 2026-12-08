@@ -219,8 +219,8 @@
 <header class="hero">
   <p class="hero-eyebrow">AEA1 · A3 · Disseny d'algorismes iteratius</p>
   <h1>A3.6 — Reptes de síntesi</h1>
-  <p>Dos programes complets que fan servir alhora bucles, sentències de salt, valors aleatoris i control d'excepcions.</p>
-  <div class="hero-pills"><span class="pill">RA3</span><span class="pill">CA 3.1 – 3.8</span></div>
+  <p>Dos programes complets que fan servir alhora bucles, sentències de salt, valors aleatoris, excepcions i assercions.</p>
+  <div class="hero-pills"><span class="pill">RA3</span><span class="pill">CA 3.1 – 3.7 · 3.9</span></div>
 </header>
 <nav class="breadcrumb" aria-label="Ruta de navegació">
   <a href="../index.html">M0485</a><span>›</span>
@@ -230,7 +230,7 @@
 </nav>
 <main>
 <a class="backlink" href="A3_algorismes_iteratius.html">← A3 · Disseny d'algorismes iteratius</a>
-<div class="obj-box"><div class="obj-icon">🎯</div><div><div class="obj-label">Objectiu · criteris 3.1 a 3.8</div><div class="obj-text">Integrar en un sol programa les estructures de control i el control d'excepcions de tota l'activitat.</div></div></div>
+<div class="obj-box"><div class="obj-icon">🎯</div><div><div class="obj-label">Objectiu · criteris 3.1 a 3.7 i 3.9</div><div class="obj-text">Integrar en un sol programa tot el que has treballat a l'A3: bucles, sentències de salt, valors aleatoris, control d'excepcions, assercions i documentació.</div></div></div>
 <section class="section">
   <div class="sec-head"><span class="sec-num">1</span><div><h2 class="sec-title">Joc d'endevinar un número</h2><p class="sec-sub">Bucles, salts, aleatoris i excepcions alhora</p></div></div>
   <p class="lead">Aquests dos reptes combinen tot el que has treballat a l'A3. Abans de programar, dissenya l'algorisme en paper i decideix quins bucles, quines sentències de salt i quines excepcions necessites.</p><div class="exercici-card" id="r1">
@@ -246,7 +246,18 @@
       <li>Llegeix cada intent com a text amb <code>sc.nextLine()</code> i converteix-lo amb <code>Integer.parseInt()</code>, com a l'<a href="A3_4_excepcions.html">A3.4</a>. Si l'usuari escriu text, salta una <code>NumberFormatException</code>: avisa'l i <strong>no</strong> comptis l'intent (fes servir <code>try-catch</code> i <code>continue</code>).</li>
       <li>Surt del bucle amb <code>break</code> quan encerti.</li>
       <li>Al final, indica en quants intents ho ha aconseguit o quin era el número.</li>
-    </ul><div class="ex-grid"><div class="solucio-wrap">
+      <li>Afegeix després del bucle una asserció que comprovi que els intents són entre 1 i 6, i un comentari Javadoc a la classe (com a l'<a href="A3_5_assercions_depuracio.html">A3.5</a>).</li>
+    </ul><div class="console"><div class="console-header">🖥️ Exemple d'execució</div><pre>He pensat un número entre 1 i 50.
+Intent 1: 25
+Més gran!
+Intent 2: quaranta
+Això no és un número. No compta com a intent.
+Intent 2: 40
+Més petit!
+Intent 3: 33
+Més gran!
+Intent 4: 36
+Encertat en 4 intents!</pre></div><p class="nota-sortida">El número secret canvia a cada execució (en aquest exemple era el 36).</p><div class="ex-grid"><div class="solucio-wrap">
     <button type="button" class="btn-solucio" onclick="toggleSolucio(this)" aria-expanded="false" data-closed="Veure solució" data-open="Amagar solució">
       <span class="icon">▶</span><span class="label">Veure solució</span>
     </button>
@@ -255,6 +266,14 @@
       <div class="code-block"><span class="kw">import</span> java.util.<span class="cls">Random</span>;
 <span class="kw">import</span> java.util.<span class="cls">Scanner</span>;
 
+<span class="cmt">/**</span>
+<span class="cmt"> * Joc d'endevinar un número secret entre 1 i 50.</span>
+<span class="cmt"> * El jugador té 6 intents i, després de cada intent, el programa</span>
+<span class="cmt"> * li diu si el secret és més gran o més petit.</span>
+<span class="cmt"> *</span>
+<span class="cmt"> * @author Nom i cognoms de l'alumne</span>
+<span class="cmt"> * @version 1.0</span>
+<span class="cmt"> */</span>
 <span class="kw">public</span> <span class="kw">class</span> <span class="cls">JocEndevinar</span> {
 
     <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
@@ -264,6 +283,7 @@
         <span class="cls">Random</span> aleatori = <span class="kw">new</span> <span class="cls">Random</span>();
         <span class="cls">Scanner</span> sc = <span class="kw">new</span> <span class="cls">Scanner</span>(<span class="cls">System</span>.in);
 
+        <span class="cmt">// nextInt(50) dona de 0 a 49; sumant 1 queda de 1 a 50</span>
         <span class="kw">int</span> secret = aleatori.<span class="fn">nextInt</span>(<span class="num">50</span>) + <span class="num">1</span>;
         <span class="kw">int</span> intents = <span class="num">0</span>;
         <span class="kw">boolean</span> encertat = <span class="kw">false</span>;
@@ -278,14 +298,14 @@
                 proposta = <span class="cls">Integer</span>.<span class="fn">parseInt</span>(sc.<span class="fn">nextLine</span>());
             } <span class="kw">catch</span> (<span class="cls">NumberFormatException</span> e) {
                 <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Això no és un número. No compta com a intent."</span>);
-                <span class="kw">continue</span>;
+                <span class="kw">continue</span>;       <span class="cmt">// tornem a preguntar sense sumar l'intent</span>
             }
 
             intents++;
 
             <span class="kw">if</span> (proposta == secret) {
                 encertat = <span class="kw">true</span>;
-                <span class="kw">break</span>;
+                <span class="kw">break</span>;          <span class="cmt">// ja l'ha encertat: no cal continuar preguntant</span>
             } <span class="kw">else</span> <span class="kw">if</span> (proposta &lt; secret) {
                 <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Més gran!"</span>);
             } <span class="kw">else</span> {
@@ -293,6 +313,9 @@
             }
 
         }
+
+        <span class="cmt">// Postcondició: mai es poden haver fet més intents dels permesos</span>
+        <span class="kw">assert</span> intents &gt;= <span class="num">1</span> &amp;&amp; intents &lt;= MAX_INTENTS : <span class="str">"Intents incorrectes: "</span> + intents;
 
         <span class="kw">if</span> (encertat) {
             <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Encertat en "</span> + intents + <span class="str">" intents!"</span>);
@@ -307,22 +330,11 @@
 }</div>
       
     </div>
-  </div></div><div class="claus ex-claus"><strong>✔ Què es valora</strong><ul><li>Un text incorrecte no consumeix intent.</li><li><code>break</code> i <code>continue</code> s'utilitzen amb sentit.</li><li>Estratègia recomanada per provar-lo: mostra temporalment el secret per pantalla mentre depures.</li></ul></div>
-    <div class="console"><div class="console-header">🖥️ Exemple d'execució</div><pre>He pensat un número entre 1 i 50.
-Intent 1: 25
-Més gran!
-Intent 2: quaranta
-Això no és un número. No compta com a intent.
-Intent 2: 40
-Més petit!
-Intent 3: 33
-Més gran!
-Intent 4: 36
-Encertat en 4 intents!</pre></div><p class="nota-sortida">El número secret canvia a cada execució (en aquest exemple era el 36).</p>
-  </div>
+  </div></div><div class="claus ex-claus"><strong>✔ Què es valora</strong><ul><li>Un text incorrecte no consumeix intent.</li><li><code>break</code> i <code>continue</code> s'utilitzen amb sentit.</li><li>L'asserció comprova el nombre d'intents i la classe té Javadoc.</li><li>Estratègia recomanada per provar-lo: mostra temporalment el secret per pantalla mentre depures.</li></ul></div>
+</div>
   <div class="exercici-footer">
     <span class="badge badge-avancat">Avançat</span>
-    <span class="ex-ca">CA: 3.2 · 3.3 · 3.4 · 3.5</span>
+    <span class="ex-ca">CA: 3.2 · 3.3 · 3.4 · 3.5 · 3.6 · 3.9</span>
   </div>
 </div>
 </section>
@@ -338,10 +350,26 @@ Encertat en 4 intents!</pre></div><p class="nota-sortida">El número secret canv
     <p>Crea una calculadora d'enters que funcioni en bucle: demana dos números i una operació (+, -, *, /, %) i mostra el resultat. Quan l'usuari escriu <code>fi</code> com a primer número, el programa acaba i mostra quantes operacions s'han fet correctament.</p>
     <ul class="exercici-tasques">
       <li>Llegeix totes les dades com a text amb <code>sc.nextLine()</code>.</li>
-      <li>Fes servir un <code>switch</code> per a l'operació; si l'operador no existeix, llança una excepció pròpia <code>OperacioDesconegudaException</code>.</li>
-      <li>Captura <code>NumberFormatException</code>, <code>ArithmeticException</code> (divisió per zero) i la teva excepció, amb un missatge diferent per a cadascuna.</li>
+      <li>Fes servir un <code>switch</code> per a l'operació. Si l'operador no existeix, llança una <code>IllegalArgumentException</code> amb <code>throw</code> des del <code>default</code>, com a l'<a href="A3_4_excepcions.html">A3.4</a>.</li>
+      <li>Captura <code>NumberFormatException</code>, <code>ArithmeticException</code> (divisió per zero) i <code>IllegalArgumentException</code>, amb un missatge diferent per a cadascuna. Recorda: el <code>catch</code> de <code>NumberFormatException</code> ha d'anar abans que el d'<code>IllegalArgumentException</code>.</li>
       <li>Un error no ha d'aturar la calculadora: s'informa i es torna a començar.</li>
-    </ul><div class="ex-grid"><div class="solucio-wrap">
+      <li>Documenta la classe amb Javadoc i comenta les decisions importants.</li>
+    </ul><div class="console"><div class="console-header">🖥️ Exemple d'execució</div><pre>Primer número (o &#x27;fi&#x27;): 17
+Operació (+ - * / %): %
+Segon número: 5
+17 % 5 = 2
+Primer número (o &#x27;fi&#x27;): 8
+Operació (+ - * / %): /
+Segon número: 0
+Error: no es pot dividir per zero.
+Primer número (o &#x27;fi&#x27;): 8
+Operació (+ - * / %): ^
+Segon número: 2
+Error: Operació desconeguda: ^
+Primer número (o &#x27;fi&#x27;): dotze
+Error: cal escriure números enters.
+Primer número (o &#x27;fi&#x27;): fi
+Operacions correctes: 1</pre></div><div class="ex-grid"><div class="solucio-wrap">
     <button type="button" class="btn-solucio" onclick="toggleSolucio(this)" aria-expanded="false" data-closed="Veure solució" data-open="Amagar solució">
       <span class="icon">▶</span><span class="label">Veure solució</span>
     </button>
@@ -349,20 +377,13 @@ Encertat en 4 intents!</pre></div><p class="nota-sortida">El número secret canv
       <div class="solucio-header">✅ Solució</div>
       <div class="code-block"><span class="kw">import</span> java.util.<span class="cls">Scanner</span>;
 
-<span class="cmt">/*</span>
+<span class="cmt">/**</span>
 <span class="cmt"> * Calculadora d'enters que funciona en bucle fins que l'usuari escriu "fi".</span>
 <span class="cmt"> * Cap error d'entrada atura el programa: es captura, s'informa i es torna a començar.</span>
+<span class="cmt"> *</span>
+<span class="cmt"> * @author Nom i cognoms de l'alumne</span>
+<span class="cmt"> * @version 1.0</span>
 <span class="cmt"> */</span>
-
-<span class="cmt">// Excepció pròpia: es llança quan l'operació no és cap de les cinc admeses</span>
-<span class="kw">class</span> <span class="cls">OperacioDesconegudaException</span> <span class="kw">extends</span> <span class="cls">Exception</span> {
-
-    <span class="kw">public</span> <span class="cls">OperacioDesconegudaException</span>(<span class="cls">String</span> missatge) {
-        <span class="kw">super</span>(missatge);
-    }
-
-}
-
 <span class="kw">public</span> <span class="kw">class</span> <span class="cls">CalculadoraRobusta</span> {
 
     <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
@@ -387,24 +408,24 @@ Encertat en 4 intents!</pre></div><p class="nota-sortida">El número secret canv
                 <span class="cls">System</span>.out.<span class="fn">print</span>(<span class="str">"Segon número: "</span>);
                 <span class="kw">int</span> b = <span class="cls">Integer</span>.<span class="fn">parseInt</span>(sc.<span class="fn">nextLine</span>());
 
-                <span class="cmt">// El switch calcula el resultat; si l'operació no existeix, llança l'excepció pròpia</span>
+                <span class="cmt">// Si l'operació no existeix, la llancem nosaltres amb throw</span>
                 <span class="kw">int</span> resultat = <span class="kw">switch</span> (op) {
                     <span class="kw">case</span> <span class="str">"+"</span> -&gt; a + b;
                     <span class="kw">case</span> <span class="str">"-"</span> -&gt; a - b;
                     <span class="kw">case</span> <span class="str">"*"</span> -&gt; a * b;
                     <span class="kw">case</span> <span class="str">"/"</span> -&gt; a / b;                   <span class="cmt">// ArithmeticException si b == 0</span>
                     <span class="kw">case</span> <span class="str">"%"</span> -&gt; a % b;
-                    <span class="kw">default</span> -&gt; <span class="kw">throw</span> <span class="kw">new</span> <span class="cls">OperacioDesconegudaException</span>(<span class="str">"Operació desconeguda: "</span> + op);
+                    <span class="kw">default</span> -&gt; <span class="kw">throw</span> <span class="kw">new</span> <span class="cls">IllegalArgumentException</span>(<span class="str">"Operació desconeguda: "</span> + op);
                 };
 
                 <span class="cls">System</span>.out.<span class="fn">println</span>(a + <span class="str">" "</span> + op + <span class="str">" "</span> + b + <span class="str">" = "</span> + resultat);
                 correctes++;                             <span class="cmt">// només s'arriba aquí si no hi ha hagut cap error</span>
 
-            } <span class="kw">catch</span> (<span class="cls">NumberFormatException</span> e) {      <span class="cmt">// algun número no era un enter</span>
+            } <span class="kw">catch</span> (<span class="cls">NumberFormatException</span> e) {      <span class="cmt">// primer: és un cas particular d'IllegalArgumentException</span>
                 <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Error: cal escriure números enters."</span>);
             } <span class="kw">catch</span> (<span class="cls">ArithmeticException</span> e) {        <span class="cmt">// divisió o mòdul per zero</span>
                 <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Error: no es pot dividir per zero."</span>);
-            } <span class="kw">catch</span> (<span class="cls">OperacioDesconegudaException</span> e) { <span class="cmt">// operació no admesa</span>
+            } <span class="kw">catch</span> (<span class="cls">IllegalArgumentException</span> e) {   <span class="cmt">// l'operació no és cap de les cinc</span>
                 <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Error: "</span> + e.<span class="fn">getMessage</span>());
             }
 
@@ -419,27 +440,11 @@ Encertat en 4 intents!</pre></div><p class="nota-sortida">El número secret canv
 }</div>
       
     </div>
-  </div></div><div class="claus ex-claus"><strong>✔ Què es valora</strong><ul><li>Cap entrada incorrecta atura el programa.</li><li>Hi ha un <code>catch</code> específic per a cada tipus d'error.</li><li>L'excepció pròpia es llança des del <code>default</code> del <code>switch</code>.</li><li>El codi està comentat i és llegible.</li></ul></div>
-    <div class="console"><div class="console-header">🖥️ Exemple d'execució</div><pre>Primer número (o &#x27;fi&#x27;): 17
-Operació (+ - * / %): %
-Segon número: 5
-17 % 5 = 2
-Primer número (o &#x27;fi&#x27;): 8
-Operació (+ - * / %): /
-Segon número: 0
-Error: no es pot dividir per zero.
-Primer número (o &#x27;fi&#x27;): 8
-Operació (+ - * / %): ^
-Segon número: 2
-Error: Operació desconeguda: ^
-Primer número (o &#x27;fi&#x27;): dotze
-Error: cal escriure números enters.
-Primer número (o &#x27;fi&#x27;): fi
-Operacions correctes: 1</pre></div>
-  </div>
+  </div></div><div class="claus ex-claus"><strong>✔ Què es valora</strong><ul><li>Cap entrada incorrecta atura el programa.</li><li>Hi ha un <code>catch</code> específic per a cada tipus d'error.</li><li>L'<code>IllegalArgumentException</code> es llança des del <code>default</code> del <code>switch</code>.</li><li>La classe té Javadoc i els comentaris expliquen el perquè.</li></ul></div>
+</div>
   <div class="exercici-footer">
     <span class="badge badge-avancat">Avançat</span>
-    <span class="ex-ca">CA: 3.1 · 3.2 · 3.4 · 3.5 · 3.6 · 3.7 · 3.8</span>
+    <span class="ex-ca">CA: 3.1 · 3.2 · 3.4 · 3.5 · 3.7 · 3.9</span>
   </div>
 </div>
 </section>
