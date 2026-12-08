@@ -589,72 +589,97 @@ Suma de 1 a 10: 55</pre></div><div class="ex-grid"><div class="solucio-wrap">
   <div class="exercici-footer"><span class="badge badge-basic">Bàsic</span><span class="ex-ca">CA: 3.6 · 3.9</span></div>
 </div>
 <div class="exercici-card practica" id="ex2">
-  <div class="exercici-header"><span class="exercici-num">✍️ Ara tu · Exercici 2</span><span class="exercici-title">Depura i documenta el MCD</span><span class="badge badge-mitja" style="margin-left:auto">Mitjà</span></div>
+  <div class="exercici-header"><span class="exercici-num">✍️ Ara tu · Exercici 2</span><span class="exercici-title">Depura i documenta la llista de cançons</span><span class="badge badge-mitja" style="margin-left:auto">Mitjà</span></div>
   <div class="exercici-body">
     <div class="passos-ex"><span class="pas-ex">1 · Executa'l</span><span class="flux-fl">→</span><span class="pas-ex">2 · Afegeix l'asserció</span><span class="flux-fl">→</span><span class="pas-ex">3 · Depura'l</span><span class="flux-fl">→</span><span class="pas-ex">4 · Corregeix i documenta</span></div>
-    <p>Aquest programa hauria de calcular el <strong>màxim comú divisor</strong> (MCD) de 84 i 36 amb l'<strong>algorisme d'Euclides</strong>: mentre <code>b</code> no valgui 0, la parella <code>(a, b)</code> passa a ser <code>(b, a % b)</code>. Quan <code>b</code> val 0, el MCD és <code>a</code>. Per exemple, el MCD de 84 i 36 és 12, perquè 12 és el número més gran que divideix tots dos.</p>
-    <p>Hauria de mostrar <code>MCD de 84 i 36: 12</code>, però mostra <code>MCD de 0 i 0: 0</code>. Copia'l a la classe <code>MaximComuDivisor</code>, troba els <strong>dos errors</strong> amb el depurador i deixa'l ben documentat.</p><div class="code-block"><span class="kw">public</span> <span class="kw">class</span> <span class="cls">MaximComuDivisor</span> {
+    <p>Aquest programa demana la durada en segons de les cançons d'una llista de reproducció, fins que l'usuari escriu <code>0</code>. Després mostra quantes cançons hi ha, la durada total en minuts i segons i la durada mitjana.</p>
+    <p>Amb les cançons de 200, 185 i 240 segons hauria de mostrar <code>Cançons: 3</code>, <code>Durada total: 10 min 25 s</code> i <code>Mitjana per cançó: 208 s</code>. Però mostra <code>Cançons: 4</code>, <code>10 min 10 s</code> i <code>156 s</code>. Copia'l a la classe <code>DuradaLlista</code>, troba els <strong>dos errors</strong> i deixa'l ben documentat.</p><div class="code-block"><span class="kw">import</span> java.util.<span class="cls">Scanner</span>;
+
+<span class="kw">public</span> <span class="kw">class</span> <span class="cls">DuradaLlista</span> {
 
     <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
 
-        <span class="kw">int</span> a = <span class="num">84</span>;
-        <span class="kw">int</span> b = <span class="num">36</span>;
+        <span class="cls">Scanner</span> sc = <span class="kw">new</span> <span class="cls">Scanner</span>(<span class="cls">System</span>.in);
+        <span class="kw">int</span> total = <span class="num">0</span>;
+        <span class="kw">int</span> cancons = <span class="num">0</span>;
+        <span class="kw">int</span> durada = -<span class="num">1</span>;
 
-        <span class="kw">while</span> (b != <span class="num">0</span>) {
-            <span class="kw">int</span> residu = a % b;
-            b = residu;
-            a = b;
+        <span class="kw">while</span> (durada != <span class="num">0</span>) {
+            <span class="cls">System</span>.out.<span class="fn">print</span>(<span class="str">"Durada de la cançó en segons (0 per acabar): "</span>);
+            durada = sc.nextInt();
+            total += durada;
+            cancons++;
         }
 
-        <span class="kw">int</span> mcd = a;
+        <span class="kw">int</span> minuts = total / <span class="num">60</span>;
+        <span class="kw">int</span> segons = total / <span class="num">60</span>;
 
-        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"MCD de "</span> + a + <span class="str">" i "</span> + b + <span class="str">": "</span> + mcd);
+        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Cançons: "</span> + cancons);
+        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Durada total: "</span> + minuts + <span class="str">" min "</span> + segons + <span class="str">" s"</span>);
+        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Mitjana per cançó: "</span> + total / cancons + <span class="str">" s"</span>);
+        sc.<span class="fn">close</span>();
 
     }
 
-}</div><ul class="exercici-tasques"><li>Afegeix, abans del <code>println</code>, una asserció de postcondició: el MCD ha de ser més gran que 0 i ha de dividir exactament els dos números (<code>84 % mcd == 0</code> i <code>36 % mcd == 0</code>). Executa-ho amb <code>-ea</code>: ha de saltar l'<code>AssertionError</code>.</li><li>Posa un <em>breakpoint</em> a la línia <code>int residu = a % b;</code>, avança amb <kbd>F8</kbd> i mira a la finestra <em>Variables</em> com canvien <code>a</code>, <code>b</code> i <code>residu</code>. Per què <code>a</code> i <code>b</code> acaben valent el mateix?</li><li>Quan corregeixis el primer error, el MCD ja serà 12, però el missatge dirà <code>MCD de 12 i 0: 12</code>. Troba el segon error.</li><li>Afegeix un comentari Javadoc a la classe i comentaris que expliquin <strong>per què</strong>, no què.</li></ul><div class="console"><div class="console-header">🖥️ Exemple d'execució</div><pre>MCD de 84 i 36: 12</pre></div><div class="ex-grid"><div class="solucio-wrap">
+}</div><ul class="exercici-tasques"><li>Afegeix, abans dels <code>println</code>, una asserció de postcondició: si tornes a passar els minuts i els segons a segons (<code>minuts * 60 + segons</code>), has d'obtenir el <code>total</code>. Executa-ho amb <code>-ea</code> i les durades 200, 185, 240 i 0: ha de saltar l'<code>AssertionError</code>. Corregeix l'error que detecta.</li><li>L'asserció no detecta l'altre error. Posa un <em>breakpoint</em> a la línia <code>total += durada;</code>, avança amb <kbd>F5</kbd> i mira a la finestra <em>Variables</em> com canvien <code>durada</code>, <code>total</code> i <code>cancons</code>. Per què surten 4 cançons si n'has escrit 3?</li><li>Quan ho tinguis corregit, prova què passa si l'usuari escriu <code>0</code> de seguida. El programa no s'ha d'aturar amb un error.</li><li>Afegeix un comentari Javadoc a la classe i comentaris que expliquin <strong>per què</strong>, no què.</li></ul><div class="console"><div class="console-header">🖥️ Exemple d'execució</div><pre>Durada de la cançó en segons (0 per acabar): 200
+Durada de la cançó en segons (0 per acabar): 185
+Durada de la cançó en segons (0 per acabar): 240
+Durada de la cançó en segons (0 per acabar): 0
+Cançons: 3
+Durada total: 10 min 25 s
+Mitjana per cançó: 208 s</pre></div><div class="ex-grid"><div class="solucio-wrap">
     <button type="button" class="btn-solucio" onclick="toggleSolucio(this)" aria-expanded="false" data-closed="Veure solució" data-open="Amagar solució">
       <span class="icon">▶</span><span class="label">Veure solució</span>
     </button>
-    <div class="solucio-body"><div class="solucio-header">✅ Solució</div><div class="code-block"><span class="cmt">/**</span>
-<span class="cmt"> * Calcula el màxim comú divisor (MCD) de dos números</span>
-<span class="cmt"> * amb l'algorisme d'Euclides.</span>
+    <div class="solucio-body"><div class="solucio-header">✅ Solució</div><div class="code-block"><span class="kw">import</span> java.util.<span class="cls">Scanner</span>;
+
+<span class="cmt">/**</span>
+<span class="cmt"> * Llegeix la durada de les cançons d'una llista de reproducció</span>
+<span class="cmt"> * fins que l'usuari escriu 0, i mostra quantes cançons hi ha,</span>
+<span class="cmt"> * la durada total en minuts i segons i la durada mitjana.</span>
 <span class="cmt"> *</span>
 <span class="cmt"> * @author Nom i cognoms de l'alumne</span>
 <span class="cmt"> * @version 1.0</span>
 <span class="cmt"> */</span>
-<span class="kw">public</span> <span class="kw">class</span> <span class="cls">MaximComuDivisor</span> {
+<span class="kw">public</span> <span class="kw">class</span> <span class="cls">DuradaLlista</span> {
 
     <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
 
-        <span class="kw">int</span> a = <span class="num">84</span>;
-        <span class="kw">int</span> b = <span class="num">36</span>;
+        <span class="cls">Scanner</span> sc = <span class="kw">new</span> <span class="cls">Scanner</span>(<span class="cls">System</span>.in);
+        <span class="kw">int</span> total = <span class="num">0</span>;
+        <span class="kw">int</span> cancons = <span class="num">0</span>;
+        <span class="kw">int</span> durada = -<span class="num">1</span>;    <span class="cmt">// qualsevol valor diferent de 0 perquè el bucle comenci</span>
 
-        <span class="cmt">// Treballem amb còpies perquè el bucle canvia els valors</span>
-        <span class="cmt">// i al final volem mostrar els números originals</span>
-        <span class="kw">int</span> x = a;
-        <span class="kw">int</span> y = b;
-
-        <span class="cmt">// Euclides: (x, y) passa a ser (y, x % y) fins que y val 0</span>
-        <span class="kw">while</span> (y != <span class="num">0</span>) {
-            <span class="kw">int</span> residu = x % y;
-            <span class="cmt">// Error 1: primer x = y i després y = residu (a l'inrevés es perdia y)</span>
-            x = y;
-            y = residu;
+        <span class="kw">while</span> (durada != <span class="num">0</span>) {
+            <span class="cls">System</span>.out.<span class="fn">print</span>(<span class="str">"Durada de la cançó en segons (0 per acabar): "</span>);
+            durada = sc.nextInt();
+            <span class="cmt">// Error 1: el 0 només indica el final, no és una cançó</span>
+            <span class="kw">if</span> (durada != <span class="num">0</span>) {
+                total += durada;
+                cancons++;
+            }
         }
 
-        <span class="kw">int</span> mcd = x;
+        <span class="cmt">// Si no hi ha cançons no podem calcular la mitjana (dividiríem per 0)</span>
+        <span class="kw">if</span> (cancons == <span class="num">0</span>) {
+            <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"La llista és buida."</span>);
+        } else {
+            <span class="kw">int</span> minuts = total / <span class="num">60</span>;
+            <span class="kw">int</span> segons = total % <span class="num">60</span>;     <span class="cmt">// error 2: era total / 60</span>
 
-        <span class="cmt">// Postcondició: el MCD ha de dividir exactament els dos números</span>
-        <span class="kw">assert</span> mcd &gt; <span class="num">0</span> &amp;&amp; a % mcd == <span class="num">0</span> &amp;&amp; b % mcd == <span class="num">0</span> : <span class="str">"MCD incorrecte: "</span> + mcd;
+            <span class="cmt">// Postcondició: tornant a passar a segons hem d'obtenir el total</span>
+            <span class="kw">assert</span> minuts * <span class="num">60</span> + segons == total : <span class="str">"Conversió incorrecta: "</span> + minuts + <span class="str">" min "</span> + segons + <span class="str">" s"</span>;
 
-        <span class="cmt">// Error 2: abans es mostraven a i b, que el bucle ja havia modificat</span>
-        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"MCD de "</span> + a + <span class="str">" i "</span> + b + <span class="str">": "</span> + mcd);
+            <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Cançons: "</span> + cancons);
+            <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Durada total: "</span> + minuts + <span class="str">" min "</span> + segons + <span class="str">" s"</span>);
+            <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Mitjana per cançó: "</span> + total / cancons + <span class="str">" s"</span>);
+        }
+        sc.<span class="fn">close</span>();
 
     }
 
 }</div></div>
-  </div></div><div class="claus ex-claus"><strong>✔ Què es valora</strong><ul><li>L'asserció comprova que el MCD divideix els dos números i salta amb el codi original.</li><li>Es detecta amb el depurador que <code>b = residu</code> s'executa abans de <code>a = b</code> i es perd el valor de <code>b</code>.</li><li>Es detecta que el bucle modifica <code>a</code> i <code>b</code>, i es fan servir còpies per poder mostrar els números originals.</li><li>La classe té Javadoc i els comentaris expliquen decisions, no repeteixen el codi.</li></ul></div></div>
+  </div></div><div class="claus ex-claus"><strong>✔ Què es valora</strong><ul><li>L'asserció comprova la conversió a minuts i segons i salta amb el codi original.</li><li>Es corregeix el càlcul dels segons: <code>total % 60</code> (el residu) i no <code>total / 60</code>.</li><li>Es detecta amb el depurador que el <code>0</code> final també se suma i es compta com una cançó.</li><li>Si la llista és buida, el programa no divideix per 0.</li><li>La classe té Javadoc i els comentaris expliquen decisions, no repeteixen el codi.</li></ul></div></div>
   <div class="exercici-footer"><span class="badge badge-mitja">Mitjà</span><span class="ex-ca">CA: 3.6 · 3.7 · 3.9</span></div>
 </div>
 </section>
