@@ -248,16 +248,7 @@
   </table>
 </div>
 <p class="text">Un recorregut sempre té tres parts: <strong>abans</strong> del bucle s'inicialitzen els comptadors i acumuladors, <strong>dins</strong> es tracta cada element i <strong>després</strong> es mostren els resultats.</p>
-<div class="code-label">Esquema</div><div class="pseudo">comptador &lt;- 0
-acumulador &lt;- 0
-Para cada element Hacer
-    Leer element
-    acumulador &lt;- acumulador + element
-    Si element compleix la condició Entonces
-        comptador &lt;- comptador + 1
-    FinSi
-FinPara
-Escribir comptador, acumulador</div><div class="exemple">
+<div class="exemple">
   <div class="exemple-header"><span>Notes d'una classe: suma i aprovats</span></div>
   <div class="code-label">PSeInt</div><div class="pseudo">Algoritmo NotesClasse
     Definir n, i, nota, suma, aprovats Como Entero
@@ -382,15 +373,7 @@ Suma: 91</pre></div><div class="ex-grid"><div class="solucio-wrap">
   <div class="sec-head"><span class="sec-num">2</span><div><h2 class="sec-title">Cerca amb sentinella</h2><p class="sec-sub">La seqüència acaba amb un valor especial</p></div></div>
   <p class="lead">Sovint les dades arriben <strong>una a una</strong> per teclat i no sabem quantes n'hi haurà. Llavors es fa servir un <strong>valor sentinella</strong>: un valor especial (per exemple <code>-1</code>) que indica que la seqüència s'ha acabat i que <strong>no s'ha de tractar</strong> com una dada més.</p>
 <p class="text">Es fa una <strong>lectura avançada</strong>: es llegeix el primer valor abans del bucle i el següent al final de cada volta. En una <strong>cerca</strong>, el bucle s'atura per dos motius, i tots dos van a la condició del <code>while</code>: arriba el sentinella <em>o</em> trobem el que busquem. Després del bucle mirem quin dels dos ha passat.</p>
-<div class="code-label">Esquema</div><div class="pseudo">Leer x                                  // lectura avançada
-Mientras x &lt;&gt; sentinella Y x no és el que busquem Hacer
-    Leer x                              // següent valor
-FinMientras
-Si x &lt;&gt; sentinella Entonces
-    Escribir "Trobat"
-SiNo
-    Escribir "No trobat"
-FinSi</div><div class="exemple">
+<div class="exemple">
   <div class="exemple-header"><span>Hi ha algun 10?</span></div>
   <div class="code-label">PSeInt</div><div class="pseudo">Algoritmo BuscarDeu
     Definir nota, posicio Como Entero
@@ -510,19 +493,7 @@ Primer suspens: nota 4 a la posició 3</pre></div><div class="ex-grid"><div clas
 <section class="section" id="cerca-trobat">
   <div class="sec-head"><span class="sec-num">3</span><div><h2 class="sec-title">Cerca amb variable trobat</h2><p class="sec-sub">Mentre no trobat, continuem buscant</p></div></div>
   <p class="lead">Quan la condició de la cerca és més complicada (o no es pot posar directament al <code>while</code>), fem servir una variable <code>boolean</code> anomenada <code>trobat</code>. Comença a <code>false</code> i el bucle continua <strong>mentre queden elements i no s'ha trobat</strong>. Quan l'element compleix la condició, <code>trobat</code> passa a <code>true</code> i el bucle s'atura.</p>
-<div class="code-label">Esquema</div><div class="pseudo">trobat &lt;- Falso
-Mientras queden elements Y NO trobat Hacer
-    Si l'element compleix la condició Entonces
-        trobat &lt;- Verdadero
-    SiNo
-        passar al següent element
-    FinSi
-FinMientras
-Si trobat Entonces
-    Escribir "Trobat"
-SiNo
-    Escribir "No trobat"
-FinSi</div><div class="exemple">
+<div class="exemple">
   <div class="exemple-header"><span>El divisor més petit d'un número</span></div>
   <div class="code-label">PSeInt</div><div class="pseudo">Algoritmo CercaDivisor
     Definir numero, divisor Como Entero
