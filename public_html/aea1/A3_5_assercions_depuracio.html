@@ -522,112 +522,179 @@ Meta (42,195 km): 3:30:58</pre></div></div></details>
 </section>
 <section class="section" id="exercicis">
   <div class="sec-head"><span class="sec-num">✍</span><div><h2 class="sec-title">Exercicis</h2><p class="sec-sub">Posa-ho tot en pràctica</p></div></div>
-  <p class="lead">Aquests dos exercicis fan servir les quatre eines de la pàgina. Fes-los en Java i recorda executar-los amb <code>-ea</code> perquè funcionin les assercions.</p><div class="exercici-card practica" id="ex1">
-  <div class="exercici-header"><span class="exercici-num">✍️ Ara tu · Exercici 1</span><span class="exercici-title">Traça i asserció</span><span class="badge badge-basic" style="margin-left:auto">Bàsic</span></div>
+  <p class="lead">Dos exercicis nous per practicar les eines d'aquesta pàgina: les assercions, el depurador de NetBeans i la documentació del codi. Fes-los en Java i executa'ls amb <code>-ea</code> perquè funcionin les assercions.</p><div class="exercici-card practica" id="ex1">
+  <div class="exercici-header"><span class="exercici-num">✍️ Ara tu · Exercici 1</span><span class="exercici-title">Aforament d'una sala</span><span class="badge badge-basic" style="margin-left:auto">Bàsic</span></div>
   <div class="exercici-body">
-    <div class="passos-ex"><span class="pas-ex">1 · Fes la traça</span><span class="flux-fl">→</span><span class="pas-ex">2 · Afegeix l'asserció</span><span class="flux-fl">→</span><span class="pas-ex">3 · Executa amb -ea</span></div>
-    <p>Aquest programa suma les xifres d'un número. Abans d'executar-lo, segueix-lo amb paper i llapis. Després, afegeix-hi una asserció de postcondició que comprovi el resultat: un número i la suma de les seves xifres sempre donen el mateix residu en dividir-los entre 9 (3759 % 9 = 6 i 24 % 9 = 6). Copia'l a la classe <code>SumaXifres</code>.</p><div class="code-block"><span class="kw">public</span> <span class="kw">class</span> <span class="cls">SumaXifres</span> {
-
-    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
-
-        <span class="kw">int</span> numero = <span class="num">3759</span>;
-        <span class="kw">int</span> suma = <span class="num">0</span>;
-        <span class="kw">int</span> n = numero;
-
-        <span class="kw">while</span> (n &gt; <span class="num">0</span>) {
-            suma += n % <span class="num">10</span>;
-            n = n / <span class="num">10</span>;
-        }
-
-        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Suma de xifres de "</span> + numero + <span class="str">": "</span> + suma);
-
-    }
-
-}</div><ul class="exercici-tasques"><li>Fes una taula amb una fila inicial i una fila per iteració, amb <code>n</code> a l'inici, <code>n % 10</code>, <code>suma</code> i <code>n</code> al final.</li><li>Afegeix, després del bucle, <code>assert condició : "missatge";</code> amb la propietat del residu entre 9.</li><li>Executa-ho amb <code>-ea</code>: no ha de saltar l'asserció. Després canvia <code>n % 10</code> per <code>n % 100</code> i observa l'<code>AssertionError</code>.</li></ul><div class="console"><div class="console-header">🖥️ Exemple d'execució</div><pre>Suma de xifres de 3759: 24</pre></div><div class="ex-grid"><div class="solucio-wrap">
+    <div class="passos-ex"><span class="pas-ex">1 · Llegeix els grups</span><span class="flux-fl">→</span><span class="pas-ex">2 · Deixa'ls entrar si hi caben</span><span class="flux-fl">→</span><span class="pas-ex">3 · Afegeix l'asserció</span><span class="flux-fl">→</span><span class="pas-ex">4 · Prova que salta</span></div>
+    <p>Una sala de concerts té <strong>50 places</strong>. A la porta arriben grups de persones i el programa decideix si poden entrar: un grup només entra si <strong>hi cap sencer</strong>. Escriu la classe <code>Aforament</code>.</p>
+    <ul class="exercici-tasques"><li>Amb un bucle, demana quantes persones té cada grup. L'usuari escriu <code>0</code> per tancar la porta. Si escriu un text o un número negatiu, avisa'l i torna a preguntar amb el patró <code>try-catch</code> de l'<a href="A3_4_excepcions.html">A3.4</a>.</li><li>Si el grup hi cap, suma'l a les persones que hi ha dins i mostra les places lliures. Si no hi cap, mostra quantes places queden. Quan la sala és plena, el bucle s'acaba.</li><li>Dins del bucle, afegeix una asserció que comprovi que les persones de dins sempre són entre 0 i 50. Executa-ho amb <code>-ea</code>: no ha de saltar.</li><li>Ara provoca un error: a la condició que decideix si el grup hi cap, oblida't de les persones que ja hi ha dins (<code>grup &lt;= AFORAMENT</code>). Prova amb els grups 20, 25 i 10: has de veure <code>AssertionError: Aforament superat: 55 persones</code>.</li><li>Torna a deixar el codi bé i afegeix un comentari Javadoc a la classe.</li></ul>
+    <div class="console"><div class="console-header">🖥️ Exemple d'execució</div><pre>Persones del grup (0 per tancar): 20
+Entren 20. Places lliures: 30
+Persones del grup (0 per tancar): vint
+&#x27;vint&#x27; no és un número enter.
+Persones del grup (0 per tancar): 25
+Entren 25. Places lliures: 5
+Persones del grup (0 per tancar): -3
+Un grup no pot tenir persones negatives.
+Persones del grup (0 per tancar): 10
+No hi caben. Només queden 5 places.
+Persones del grup (0 per tancar): 5
+Entren 5. Places lliures: 0
+Sala plena!
+Persones a la sala: 50</pre></div><div class="ex-grid"><div class="solucio-wrap">
     <button type="button" class="btn-solucio" onclick="toggleSolucio(this)" aria-expanded="false" data-closed="Veure solució" data-open="Amagar solució">
       <span class="icon">▶</span><span class="label">Veure solució</span>
     </button>
-    <div class="solucio-body"><div class="solucio-header">✅ Solució</div><div class="table-wrap"><table><thead><tr><th>Iteració</th><th><code>n</code> (inici)</th><th><code>n % 10</code></th><th><code>suma</code></th><th><code>n</code> (final)</th></tr></thead><tbody><tr><td>inici</td><td>—</td><td>—</td><td>0</td><td>3759</td></tr><tr><td>1</td><td>3759</td><td>9</td><td>9</td><td>375</td></tr><tr><td>2</td><td>375</td><td>5</td><td>14</td><td>37</td></tr><tr><td>3</td><td>37</td><td>7</td><td>21</td><td>3</td></tr><tr><td>4</td><td>3</td><td>3</td><td>24</td><td>0 → surt</td></tr></tbody></table></div><div class="code-block"><span class="cmt">// Suma les xifres d'un número i comprova el resultat amb una asserció</span>
-<span class="kw">public</span> <span class="kw">class</span> <span class="cls">SumaXifres</span> {
+    <div class="solucio-body"><div class="solucio-header">✅ Solució</div><div class="code-block"><span class="kw">import</span> java.util.<span class="cls">Scanner</span>;
 
-    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
-
-        <span class="kw">int</span> numero = <span class="num">3759</span>;
-        <span class="kw">int</span> suma = <span class="num">0</span>;
-        <span class="kw">int</span> n = numero;
-
-        <span class="kw">while</span> (n &gt; <span class="num">0</span>) {
-            suma += n % <span class="num">10</span>;          <span class="cmt">// afegim l'última xifra</span>
-            n = n / <span class="num">10</span>;              <span class="cmt">// i la traiem del número</span>
-        }
-
-        <span class="cmt">// Postcondició: un número i la suma de les seves xifres</span>
-        <span class="cmt">// donen el mateix residu en dividir-los entre 9</span>
-        assert suma % <span class="num">9</span> == numero % <span class="num">9</span> : <span class="str">"Suma incorrecta: "</span> + suma;
-
-        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Suma de xifres de "</span> + numero + <span class="str">": "</span> + suma);
-
-    }
-
-}</div></div>
-  </div></div><div class="claus ex-claus"><strong>✔ Què es valora</strong><ul><li>La taula té una fila per iteració i els valors són correctes.</li><li>S'identifica quan la condició <code>n &gt; 0</code> deixa de complir-se.</li><li>L'asserció és després del bucle i comprova el resultat, no les dades d'entrada.</li><li>El resultat de la traça coincideix amb el de l'execució.</li></ul></div></div>
-  <div class="exercici-footer"><span class="badge badge-basic">Bàsic</span><span class="ex-ca">CA: 3.6 · 3.9</span></div>
-</div>
-<div class="exercici-card practica" id="ex2">
-  <div class="exercici-header"><span class="exercici-num">✍️ Ara tu · Exercici 2</span><span class="exercici-title">Depura i documenta</span><span class="badge badge-mitja" style="margin-left:auto">Mitjà</span></div>
-  <div class="exercici-body">
-    <div class="passos-ex"><span class="pas-ex">1 · Executa'l</span><span class="flux-fl">→</span><span class="pas-ex">2 · Depura'l</span><span class="flux-fl">→</span><span class="pas-ex">3 · Corregeix i documenta</span></div>
-    <p>Aquest programa hauria de sumar els 10 primers números senars (1 + 3 + 5 + … + 19). Aquesta suma sempre val n²: amb n = 10, ha de donar 100. Però mostra <code>Suma dels 10 primers senars: 45</code>. Copia'l a la classe <code>SumaSenars</code>, troba els dos errors amb el depurador i deixa'l ben documentat.</p><div class="code-block"><span class="kw">public</span> <span class="kw">class</span> <span class="cls">SumaSenars</span> {
-
-    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
-
-        <span class="kw">int</span> n = <span class="num">10</span>;
-        <span class="kw">int</span> suma = <span class="num">0</span>;
-        <span class="kw">int</span> senar = <span class="num">1</span>;
-
-        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i &lt; n; i++) {
-            suma += senar;
-            senar += <span class="num">1</span>;
-        }
-
-        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Suma dels "</span> + n + <span class="str">" primers senars: "</span> + suma);
-
-    }
-
-}</div><ul class="exercici-tasques"><li>Afegeix una asserció de postcondició <code>suma == n * n</code> i executa-ho amb <code>-ea</code>: ha de saltar l'<code>AssertionError</code>.</li><li>Posa un <em>breakpoint</em> a la línia <code>suma += senar;</code>, avança amb <kbd>F5</kbd> i mira a la finestra <em>Variables</em> quins valors prenen <code>i</code> i <code>senar</code>.</li><li>Corregeix els dos errors i afegeix un comentari Javadoc a la classe i comentaris que expliquin <strong>per què</strong>, no què.</li></ul><div class="console"><div class="console-header">🖥️ Exemple d'execució</div><pre>Suma dels 10 primers senars: 100</pre></div><div class="ex-grid"><div class="solucio-wrap">
-    <button type="button" class="btn-solucio" onclick="toggleSolucio(this)" aria-expanded="false" data-closed="Veure solució" data-open="Amagar solució">
-      <span class="icon">▶</span><span class="label">Veure solució</span>
-    </button>
-    <div class="solucio-body"><div class="solucio-header">✅ Solució</div><div class="code-block"><span class="cmt">/**</span>
-<span class="cmt"> * Suma els n primers números senars (1 + 3 + 5 + ...).</span>
-<span class="cmt"> * El resultat ha de ser sempre n * n: amb n = 10, 100.</span>
+<span class="cmt">/**</span>
+<span class="cmt"> * Controla l'entrada de grups a una sala de concerts de 50 places.</span>
+<span class="cmt"> * Un grup només pot entrar si hi cap sencer.</span>
 <span class="cmt"> *</span>
 <span class="cmt"> * @author Nom i cognoms de l'alumne</span>
 <span class="cmt"> * @version 1.0</span>
 <span class="cmt"> */</span>
-<span class="kw">public</span> <span class="kw">class</span> <span class="cls">SumaSenars</span> {
+<span class="kw">public</span> <span class="kw">class</span> <span class="cls">Aforament</span> {
 
     <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
 
-        <span class="kw">int</span> n = <span class="num">10</span>;
-        <span class="kw">int</span> suma = <span class="num">0</span>;
-        <span class="kw">int</span> senar = <span class="num">1</span>;
+        <span class="cls">Scanner</span> sc = <span class="kw">new</span> <span class="cls">Scanner</span>(<span class="cls">System</span>.in);
+        <span class="kw">final</span> <span class="kw">int</span> AFORAMENT = <span class="num">50</span>;
+        <span class="kw">int</span> dins = <span class="num">0</span>;
+        <span class="kw">boolean</span> oberta = <span class="kw">true</span>;
 
-        <span class="cmt">// Una volta per cada senar: i va d'1 a n, totes dues incloses</span>
-        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i &lt;= n; i++) {           <span class="cmt">// error 1: era i &lt; n i faltava una volta</span>
-            suma += senar;
-            senar += <span class="num">2</span>;                          <span class="cmt">// error 2: era += 1 i sumava també els parells</span>
+        <span class="kw">while</span> (oberta) {
+            <span class="cls">System</span>.out.<span class="fn">print</span>(<span class="str">"Persones del grup (0 per tancar): "</span>);
+            <span class="cls">String</span> text = sc.<span class="fn">nextLine</span>();
+            <span class="kw">try</span> {
+                <span class="kw">int</span> grup = <span class="cls">Integer</span>.<span class="fn">parseInt</span>(text);
+                <span class="kw">if</span> (grup &lt; <span class="num">0</span>) {
+                    <span class="kw">throw</span> <span class="kw">new</span> <span class="cls">IllegalArgumentException</span>(<span class="str">"Un grup no pot tenir persones negatives."</span>);
+                }
+                <span class="kw">if</span> (grup == <span class="num">0</span>) {
+                    oberta = <span class="kw">false</span>;
+                } else <span class="kw">if</span> (dins + grup &lt;= AFORAMENT) {      <span class="cmt">// comptem els que ja hi ha dins</span>
+                    dins += grup;
+                    <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Entren "</span> + grup + <span class="str">". Places lliures: "</span> + (AFORAMENT - dins));
+                } else {
+                    <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"No hi caben. Només queden "</span> + (AFORAMENT - dins) + <span class="str">" places."</span>);
+                }
+            } <span class="kw">catch</span> (<span class="cls">NumberFormatException</span> e) {
+                <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"'"</span> + text + <span class="str">"' no és un número enter."</span>);
+            } <span class="kw">catch</span> (<span class="cls">IllegalArgumentException</span> e) {
+                <span class="cls">System</span>.out.<span class="fn">println</span>(e.<span class="fn">getMessage</span>());
+            }
+
+            <span class="cmt">// A cada volta, les persones de dins han d'estar entre 0 i l'aforament</span>
+            <span class="kw">assert</span> dins &gt;= <span class="num">0</span> &amp;&amp; dins &lt;= AFORAMENT : <span class="str">"Aforament superat: "</span> + dins + <span class="str">" persones"</span>;
+
+            <span class="kw">if</span> (dins == AFORAMENT) {
+                <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Sala plena!"</span>);
+                oberta = <span class="kw">false</span>;
+            }
         }
 
-        <span class="cmt">// Postcondició: la suma dels n primers senars és n²</span>
-        assert suma == n * n : <span class="str">"S'esperava "</span> + (n * n) + <span class="str">" i la suma és "</span> + suma;
-
-        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Suma dels "</span> + n + <span class="str">" primers senars: "</span> + suma);
+        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Persones a la sala: "</span> + dins);
+        sc.<span class="fn">close</span>();
 
     }
 
 }</div></div>
-  </div></div><div class="claus ex-claus"><strong>✔ Què es valora</strong><ul><li>Es detecta que el bucle fa una volta de menys (<code>i &lt; n</code> en lloc de <code>i &lt;= n</code>).</li><li>Es detecta que <code>senar</code> ha d'augmentar de 2 en 2.</li><li>L'asserció verifica el resultat i ja no salta amb el codi corregit.</li><li>La classe té Javadoc i els comentaris expliquen decisions, no repeteixen el codi.</li></ul></div></div>
+  </div></div><div class="claus ex-claus"><strong>✔ Què es valora</strong><ul><li>Si l'usuari escriu un text o un número negatiu, el programa no s'atura: torna a preguntar.</li><li>Un grup només entra si <code>dins + grup</code> no supera l'aforament.</li><li>El bucle s'acaba quan l'usuari escriu 0 o quan la sala és plena.</li><li>L'asserció és dins del bucle i comprova que <code>dins</code> és entre 0 i 50.</li><li>Amb la condició incorrecta l'asserció salta, i amb el codi correcte no.</li><li>La classe té Javadoc.</li></ul></div></div>
+  <div class="exercici-footer"><span class="badge badge-basic">Bàsic</span><span class="ex-ca">CA: 3.6 · 3.9</span></div>
+</div>
+<div class="exercici-card practica" id="ex2">
+  <div class="exercici-header"><span class="exercici-num">✍️ Ara tu · Exercici 2</span><span class="exercici-title">Depura i documenta la llista de cançons</span><span class="badge badge-mitja" style="margin-left:auto">Mitjà</span></div>
+  <div class="exercici-body">
+    <div class="passos-ex"><span class="pas-ex">1 · Executa'l</span><span class="flux-fl">→</span><span class="pas-ex">2 · Afegeix l'asserció</span><span class="flux-fl">→</span><span class="pas-ex">3 · Depura'l</span><span class="flux-fl">→</span><span class="pas-ex">4 · Corregeix i documenta</span></div>
+    <p>Aquest programa demana la durada en segons de les cançons d'una llista de reproducció, fins que l'usuari escriu <code>0</code>. Després mostra quantes cançons hi ha, la durada total en minuts i segons i la durada mitjana.</p>
+    <p>Amb les cançons de 200, 185 i 240 segons hauria de mostrar <code>Cançons: 3</code>, <code>Durada total: 10 min 25 s</code> i <code>Mitjana per cançó: 208 s</code>. Però mostra <code>Cançons: 4</code>, <code>10 min 10 s</code> i <code>156 s</code>. Copia'l a la classe <code>DuradaLlista</code>, troba els <strong>dos errors</strong> i deixa'l ben documentat.</p><div class="code-block"><span class="kw">import</span> java.util.<span class="cls">Scanner</span>;
+
+<span class="kw">public</span> <span class="kw">class</span> <span class="cls">DuradaLlista</span> {
+
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
+
+        <span class="cls">Scanner</span> sc = <span class="kw">new</span> <span class="cls">Scanner</span>(<span class="cls">System</span>.in);
+        <span class="kw">int</span> total = <span class="num">0</span>;
+        <span class="kw">int</span> cancons = <span class="num">0</span>;
+        <span class="kw">int</span> durada = -<span class="num">1</span>;
+
+        <span class="kw">while</span> (durada != <span class="num">0</span>) {
+            <span class="cls">System</span>.out.<span class="fn">print</span>(<span class="str">"Durada de la cançó en segons (0 per acabar): "</span>);
+            durada = sc.nextInt();
+            total += durada;
+            cancons++;
+        }
+
+        <span class="kw">int</span> minuts = total / <span class="num">60</span>;
+        <span class="kw">int</span> segons = total / <span class="num">60</span>;
+
+        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Cançons: "</span> + cancons);
+        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Durada total: "</span> + minuts + <span class="str">" min "</span> + segons + <span class="str">" s"</span>);
+        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Mitjana per cançó: "</span> + total / cancons + <span class="str">" s"</span>);
+        sc.<span class="fn">close</span>();
+
+    }
+
+}</div><ul class="exercici-tasques"><li>Afegeix, abans dels <code>println</code>, una asserció de postcondició: si tornes a passar els minuts i els segons a segons (<code>minuts * 60 + segons</code>), has d'obtenir el <code>total</code>. Executa-ho amb <code>-ea</code> i les durades 200, 185, 240 i 0: ha de saltar l'<code>AssertionError</code>. Corregeix l'error que detecta.</li><li>L'asserció no detecta l'altre error. Posa un <em>breakpoint</em> a la línia <code>total += durada;</code>, avança amb <kbd>F5</kbd> i mira a la finestra <em>Variables</em> com canvien <code>durada</code>, <code>total</code> i <code>cancons</code>. Per què surten 4 cançons si n'has escrit 3?</li><li>Quan ho tinguis corregit, prova què passa si l'usuari escriu <code>0</code> de seguida. El programa no s'ha d'aturar amb un error.</li><li>Afegeix un comentari Javadoc a la classe i comentaris que expliquin <strong>per què</strong>, no què.</li></ul><div class="console"><div class="console-header">🖥️ Exemple d'execució</div><pre>Durada de la cançó en segons (0 per acabar): 200
+Durada de la cançó en segons (0 per acabar): 185
+Durada de la cançó en segons (0 per acabar): 240
+Durada de la cançó en segons (0 per acabar): 0
+Cançons: 3
+Durada total: 10 min 25 s
+Mitjana per cançó: 208 s</pre></div><div class="ex-grid"><div class="solucio-wrap">
+    <button type="button" class="btn-solucio" onclick="toggleSolucio(this)" aria-expanded="false" data-closed="Veure solució" data-open="Amagar solució">
+      <span class="icon">▶</span><span class="label">Veure solució</span>
+    </button>
+    <div class="solucio-body"><div class="solucio-header">✅ Solució</div><div class="code-block"><span class="kw">import</span> java.util.<span class="cls">Scanner</span>;
+
+<span class="cmt">/**</span>
+<span class="cmt"> * Llegeix la durada de les cançons d'una llista de reproducció</span>
+<span class="cmt"> * fins que l'usuari escriu 0, i mostra quantes cançons hi ha,</span>
+<span class="cmt"> * la durada total en minuts i segons i la durada mitjana.</span>
+<span class="cmt"> *</span>
+<span class="cmt"> * @author Nom i cognoms de l'alumne</span>
+<span class="cmt"> * @version 1.0</span>
+<span class="cmt"> */</span>
+<span class="kw">public</span> <span class="kw">class</span> <span class="cls">DuradaLlista</span> {
+
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
+
+        <span class="cls">Scanner</span> sc = <span class="kw">new</span> <span class="cls">Scanner</span>(<span class="cls">System</span>.in);
+        <span class="kw">int</span> total = <span class="num">0</span>;
+        <span class="kw">int</span> cancons = <span class="num">0</span>;
+        <span class="kw">int</span> durada = -<span class="num">1</span>;    <span class="cmt">// qualsevol valor diferent de 0 perquè el bucle comenci</span>
+
+        <span class="kw">while</span> (durada != <span class="num">0</span>) {
+            <span class="cls">System</span>.out.<span class="fn">print</span>(<span class="str">"Durada de la cançó en segons (0 per acabar): "</span>);
+            durada = sc.nextInt();
+            <span class="cmt">// Error 1: el 0 només indica el final, no és una cançó</span>
+            <span class="kw">if</span> (durada != <span class="num">0</span>) {
+                total += durada;
+                cancons++;
+            }
+        }
+
+        <span class="cmt">// Si no hi ha cançons no podem calcular la mitjana (dividiríem per 0)</span>
+        <span class="kw">if</span> (cancons == <span class="num">0</span>) {
+            <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"La llista és buida."</span>);
+        } else {
+            <span class="kw">int</span> minuts = total / <span class="num">60</span>;
+            <span class="kw">int</span> segons = total % <span class="num">60</span>;     <span class="cmt">// error 2: era total / 60</span>
+
+            <span class="cmt">// Postcondició: tornant a passar a segons hem d'obtenir el total</span>
+            <span class="kw">assert</span> minuts * <span class="num">60</span> + segons == total : <span class="str">"Conversió incorrecta: "</span> + minuts + <span class="str">" min "</span> + segons + <span class="str">" s"</span>;
+
+            <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Cançons: "</span> + cancons);
+            <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Durada total: "</span> + minuts + <span class="str">" min "</span> + segons + <span class="str">" s"</span>);
+            <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Mitjana per cançó: "</span> + total / cancons + <span class="str">" s"</span>);
+        }
+        sc.<span class="fn">close</span>();
+
+    }
+
+}</div></div>
+  </div></div><div class="claus ex-claus"><strong>✔ Què es valora</strong><ul><li>L'asserció comprova la conversió a minuts i segons i salta amb el codi original.</li><li>Es corregeix el càlcul dels segons: <code>total % 60</code> (el residu) i no <code>total / 60</code>.</li><li>Es detecta amb el depurador que el <code>0</code> final també se suma i es compta com una cançó.</li><li>Si la llista és buida, el programa no divideix per 0.</li><li>La classe té Javadoc i els comentaris expliquen decisions, no repeteixen el codi.</li></ul></div></div>
   <div class="exercici-footer"><span class="badge badge-mitja">Mitjà</span><span class="ex-ca">CA: 3.6 · 3.7 · 3.9</span></div>
 </div>
 </section>
