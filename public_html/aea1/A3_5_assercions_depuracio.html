@@ -328,6 +328,23 @@ Mitjana: 6.75</pre></div>
 <details class="mes"><summary>Per saber-ne més: per què fem <code>!(nota &gt;= 0 &amp;&amp; nota &lt;= 10)</code>?</summary><div class="mes-body">
 <p>Semblaria més fàcil escriure <code>nota &lt; 0 || nota &gt; 10</code>. Però <code>Double.parseDouble</code> accepta el text <code>NaN</code> (<em>Not a Number</em>, «no és un número»), i qualsevol comparació amb <code>NaN</code> dona <code>false</code>. Amb aquesta condició, <code>NaN</code> passaria com a nota vàlida.</p>
 <p>En canvi, <code>!(nota &gt;= 0 &amp;&amp; nota &lt;= 10)</code> vol dir «si <strong>no</strong> és entre 0 i 10». Com que <code>NaN</code> no és entre 0 i 10, també es rebutja.</p></div></details>
+<details class="mes"><summary>Per saber-ne més: <code>parseDouble</code> o <code>valueOf</code>?</summary><div class="mes-body">
+<p>Hi ha dues maneres de convertir un text en un número amb decimals. Totes dues llancen <code>NumberFormatException</code> si el text no és un número:</p>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Mètode</th><th>Què retorna</th><th>Exemple</th></tr></thead>
+    <tbody>
+      <tr><td><code>Double.parseDouble(text)</code></td><td>Un <code>double</code> (tipus primitiu, en minúscula)</td><td><code>double nota = Double.parseDouble("7.5");</code></td></tr>
+      <tr><td><code>Double.valueOf(text)</code></td><td>Un <code>Double</code> (un objecte, en majúscula)</td><td><code>Double nota = Double.valueOf("7.5");</code></td></tr>
+    </tbody>
+  </table>
+</div>
+<p><strong>Quin has de fer servir?</strong></p>
+<ul style="padding-left:1.2rem">
+<li><strong><code>parseDouble</code></strong>: quan només vols el número per fer càlculs (sumar, restar, multiplicar…) i la variable no ha de poder valer <code>null</code>. És l'opció més habitual i la més eficient. És la que fem servir en aquest curs.</li>
+<li><strong><code>valueOf</code></strong>: quan necessites un objecte <code>Double</code>, per exemple per guardar el número en una col·lecció com <code>List&lt;Double&gt;</code>, o quan la variable ha de poder valer <code>null</code> per indicar que falta una dada.</li>
+</ul>
+<p>Un <code>double</code> no pot valer mai <code>null</code>. Un <code>Double</code>, sí. Java converteix automàticament d'un tipus a l'altre quan cal, de manera que en programes senzills tots dos funcionen igual.</p></div></details>
   <p class="text">Ara imagina que ens equivoquem i escrivim <code>suma += nota * 10;</code>. L'usuari escriu notes correctes (7.5, 5, 8 i 6.5), però la mitjana passa a valer 67.5, que és impossible. L'error és <strong>nostre</strong>, del programador, i l'asserció el detecta:</p>
 <div class="console"><div class="console-header">🖥️ Sortida amb l'error</div><pre>Exception in thread &quot;main&quot; java.lang.AssertionError: Mitjana fora de rang: 67.5
 	at daw.aea1_a3.AssercioNotes.main(AssercioNotes.java:39)</pre></div>
