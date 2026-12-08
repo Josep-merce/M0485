@@ -219,7 +219,7 @@
 <header class="hero">
   <p class="hero-eyebrow">AEA1 · A3 · Disseny d'algorismes iteratius</p>
   <h1>A3.4 — Control d'excepcions</h1>
-  <p>Capturar els errors que es produeixen mentre el programa s'executa, tornar a demanar dades incorrectes, llançar excepcions i crear-ne de pròpies.</p>
+  <p>Com evitar que un programa s'aturi quan hi ha un error: capturar-lo, tornar a demanar la dada, llançar-lo i crear-ne de propis.</p>
   <div class="hero-pills"><span class="pill">RA3</span><span class="pill">CA 3.4 · 3.8</span></div>
 </header>
 <nav class="breadcrumb" aria-label="Ruta de navegació">
@@ -230,31 +230,86 @@
 </nav>
 <main>
 <a class="backlink" href="A3_algorismes_iteratius.html">← A3 · Disseny d'algorismes iteratius</a>
-<div class="obj-box"><div class="obj-icon">🎯</div><div><div class="obj-label">Objectiu · criteris 3.4 i 3.8</div><div class="obj-text">Escriure programes que no s'aturen davant d'un error: capturar excepcions amb <code>try-catch-finally</code>, llançar-les amb <code>throw</code> i crear excepcions pròpies.</div><div class="obj-text" style="margin-top:.5rem">Al final de la pàgina hi ha dos exercicis <strong>Ara tu</strong> per fer en Java.</div></div></div>
+<div class="obj-box"><div class="obj-icon">🎯</div><div><div class="obj-label">Objectiu · criteris 3.4 i 3.8</div><div class="obj-text">Aconseguir que un programa <strong>no s'aturi</strong> quan hi ha un error: capturar-lo amb <code>try-catch</code>, tornar a demanar una dada incorrecta, avisar d'un error amb <code>throw</code> i crear un error amb nom propi.</div><div class="obj-text" style="margin-top:.5rem">Ho veurem en 5 passos curts. Al final hi ha dos exercicis <strong>Ara tu</strong> per fer en Java.</div></div></div>
 <section class="section">
-  <div class="sec-head"><span class="sec-num">1</span><div><h2 class="sec-title">Control d'excepcions</h2><p class="sec-sub">Capturar els errors amb try-catch</p></div></div>
-  <p class="lead">Una <strong>excepció</strong> és un error que es produeix <strong>mentre el programa s'executa</strong>: dividir un enter per zero, convertir un text que no és un número… Si no la controlem, el programa s'atura i mostra un missatge d'error. Amb <code>try-catch</code> podem <strong>capturar-la</strong> i decidir què fer.</p>
+  <div class="sec-head"><span class="sec-num">1</span><div><h2 class="sec-title">Què és una excepció?</h2><p class="sec-sub">Un error que apareix mentre el programa funciona</p></div></div>
+  <p class="lead">Una <strong>excepció</strong> és un error que es produeix <strong>mentre el programa s'executa</strong>. El codi està ben escrit i compila, però en un moment concret passa alguna cosa impossible: dividir per zero, convertir <code>"hola"</code> en un número… Si no fem res, <strong>el programa s'atura de cop</strong>.</p>
+<div class="exemple">
+  <div class="exemple-header"><span>❌ Sense control: el programa s'atura</span></div>
+  <div class="code-block"><span class="kw">public</span> <span class="kw">class</span> <span class="cls">SenseControl</span> {
+
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
+
+        <span class="kw">int</span> pomes = <span class="num">10</span>;
+        <span class="kw">int</span> nens = <span class="num">0</span>;
+
+        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Comencem a repartir..."</span>);
+        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Cada nen en rep "</span> + pomes / nens);
+        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Fi del programa."</span>);
+
+    }
+
+}</div>
+  <div class="console"><div class="console-header">🖥️ Sortida per consola</div><pre>Comencem a repartir...
+Exception in thread "main" java.lang.ArithmeticException: / by zero
+	at SenseControl.main(SenseControl.java:9)</pre></div>
+  <div class="com-funciona"><span class="cf-label">Què ha passat?</span><p>A la línia 9 Java intenta fer <code>10 / 0</code>, que no es pot calcular. Llança una <code>ArithmeticException</code> i el programa <strong>s'acaba en aquell mateix moment</strong>: el missatge <code>Fi del programa.</code> no surt mai.</p></div>
+</div>
+  <p class="text">Per evitar-ho, posem el codi que pot fallar dins d'un bloc <code>try</code> («intenta-ho») i escrivim què cal fer si falla dins d'un bloc <code>catch</code> («atrapa l'error»).</p>
+<div class="exemple">
+  <div class="exemple-header"><span>✅ Amb try-catch: el programa continua</span></div>
+  <div class="code-block"><span class="kw">public</span> <span class="kw">class</span> <span class="cls">AmbControl</span> {
+
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
+
+        <span class="kw">int</span> pomes = <span class="num">10</span>;
+        <span class="kw">int</span> nens = <span class="num">0</span>;
+
+        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Comencem a repartir..."</span>);
+        <span class="kw">try</span> {
+            <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Cada nen en rep "</span> + pomes / nens);
+        } <span class="kw">catch</span> (<span class="cls">ArithmeticException</span> e) {
+            <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"No es pot repartir entre 0 nens."</span>);
+        }
+        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Fi del programa."</span>);
+
+    }
+
+}</div>
+  <div class="console"><div class="console-header">🖥️ Sortida per consola</div><pre>Comencem a repartir...
+No es pot repartir entre 0 nens.
+Fi del programa.</pre></div>
+  <div class="com-funciona"><span class="cf-label">Com funciona</span><p>Java segueix aquest camí:</p></div>
+  <div class="flux"><div class="flux-pas"><strong>try</strong>Prova la divisió</div><span class="flux-fl">→</span><div class="flux-pas"><strong>error!</strong>Salta al catch</div><span class="flux-fl">→</span><div class="flux-pas"><strong>catch</strong>Mostra l'avís</div><span class="flux-fl">→</span><div class="flux-pas"><strong>després</strong>Continua amb el programa</div></div>
+</div>
+<div class="box box-costum"><span class="box-label">💡 Pensa-ho així</span>El <code>try</code> és com un trapezista que fa un salt i el <code>catch</code> és la xarxa de sota. Si el salt surt bé, la xarxa no s'utilitza. Si cau, la xarxa l'atrapa i l'espectacle continua.</div>
+<div class="sintaxi"><span class="box-label">Plantilla</span>
+<div><code>try {</code> <span>// codi que pot fallar</span></div>
+<div><code>} catch (TipusExcepcio e) {</code> <span>// què fem si falla</span></div>
+<div><code>}</code></div></div>
+</section>
+<section class="section">
+  <div class="sec-head"><span class="sec-num">2</span><div><h2 class="sec-title">Diversos errors i el bloc finally</h2><p class="sec-sub">Un catch per a cada tipus d'error</p></div></div>
+  <p class="lead">Cada error té un <strong>nom</strong> (un tipus d'excepció). Aquests són els que trobaràs més sovint:</p>
 <div class="table-wrap">
   <table>
-    <thead><tr><th>Bloc</th><th>Quan s'executa</th></tr></thead>
+    <thead><tr><th>Nom de l'excepció</th><th>Quan passa</th></tr></thead>
     <tbody>
-      <tr><td><code>try { }</code></td><td>Sempre. Conté el codi que podria fallar.</td></tr>
-      <tr><td><code>catch (TipusExcepcio e) { }</code></td><td>Només si dins del <code>try</code> s'ha produït una excepció d'aquest tipus.</td></tr>
-      <tr><td><code>finally { }</code></td><td>Sempre, tant si hi ha hagut excepció com si no (és opcional).</td></tr>
+      <tr><td><code>ArithmeticException</code></td><td>Dividim un enter per zero: <code>5 / 0</code></td></tr>
+      <tr><td><code>NumberFormatException</code></td><td>Convertim en número un text que no ho és: <code>Integer.parseInt("abc")</code></td></tr>
+      <tr><td><code>InputMismatchException</code></td><td>Fem <code>sc.nextInt()</code> i l'usuari escriu text</td></tr>
     </tbody>
   </table>
 </div>
+  <p class="text">Si un mateix <code>try</code> pot fallar de maneres diferents, posem <strong>un <code>catch</code> per a cada error</strong>. Java només executa el que correspon a l'error que s'ha produït. A més, podem afegir un bloc <code>finally</code> (opcional), que s'executa <strong>sempre</strong>, hi hagi error o no.</p>
 <div class="exemple">
-  <div class="exemple-header"><span>Diversos catch i finally</span></div>
+  <div class="exemple-header"><span>Dos catch i un finally</span></div>
   <div class="code-block"><span class="kw">public</span> <span class="kw">class</span> <span class="cls">DivisioSegura</span> {
 
     <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
 
         <span class="cls">String</span> textDividend = <span class="str">"100"</span>;
         <span class="cls">String</span> textDivisor = <span class="str">"0"</span>;
-
-        <span class="cmt">// Sense try-catch, la divisió aturaria el programa:</span>
-        <span class="cmt">// int resultat = 100 / 0;   → ArithmeticException</span>
 
         <span class="kw">try</span> {
             <span class="kw">int</span> dividend = <span class="cls">Integer</span>.<span class="fn">parseInt</span>(textDividend);
@@ -277,25 +332,23 @@
   <div class="console"><div class="console-header">🖥️ Sortida per consola</div><pre>Error: / by zero
 [finally] Sempre s'executa.
 El programa continua...</pre></div>
-  <div class="com-funciona"><span class="cf-label">Com funciona</span><p>Sense control, la divisió entera per zero aturaria el programa amb una <code>ArithmeticException</code> (la línia comentada). En posar-la dins del <code>try</code>, quan es produeix l'error Java salta al <code>catch</code> corresponent i el <code>println</code> del resultat no s'arriba a executar.</p><p>Cada <code>catch</code> tracta un tipus d'error: si algun text no fos un enter (per exemple <code>"cent"</code>), <code>parseInt</code> llançaria una <code>NumberFormatException</code> i s'executaria el primer; com que el divisor és 0, s'executa el segon. <code>e.getMessage()</code> retorna la descripció de l'error que dona Java: <code>/ by zero</code>.</p><p>El bloc <code>finally</code> s'executa sempre, tant si hi ha hagut error com si no. I com que l'excepció s'ha capturat, el programa no s'atura: continua amb la línia que hi ha després del <code>try-catch</code>.</p></div>
+  <div class="com-funciona"><span class="cf-label">Com funciona, pas a pas</span><p><strong>1.</strong> Les dues conversions funcionen: <code>dividend</code> val 100 i <code>divisor</code> val 0.</p><p><strong>2.</strong> <code>100 / 0</code> falla amb una <code>ArithmeticException</code>. Java salta directament al <code>catch</code> d'aquest error. El <code>println</code> del resultat <strong>no</strong> s'executa.</p><p><strong>3.</strong> El <code>catch</code> mostra el missatge de l'error. <code>e.getMessage()</code> ens dona el text que posa Java: <code>/ by zero</code>.</p><p><strong>4.</strong> S'executa el <code>finally</code> i, després, la resta del programa.</p><p>Si <code>textDivisor</code> fos <code>"cent"</code>, fallaria <code>parseInt</code> i s'executaria el primer <code>catch</code> (<code>NumberFormatException</code>).</p></div>
 </div>
+<details class="mes"><summary>Per saber-ne més: altres excepcions i un cas curiós</summary><div class="mes-body">
 <div class="table-wrap">
   <table>
-    <thead><tr><th>Excepció freqüent</th><th>Causa habitual</th></tr></thead>
+    <thead><tr><th>Excepció</th><th>Quan passa</th></tr></thead>
     <tbody>
-      <tr><td><code>ArithmeticException</code></td><td>Divisió entera per zero (<code>5 / 0</code>)</td></tr>
-      <tr><td><code>NumberFormatException</code></td><td><code>Integer.parseInt("abc")</code></td></tr>
-      <tr><td><code>InputMismatchException</code></td><td><code>sc.nextInt()</code> quan l'usuari escriu text</td></tr>
-      <tr><td><code>NullPointerException</code></td><td>Usar una variable d'objecte que val <code>null</code></td></tr>
-      <tr><td><code>ArrayIndexOutOfBoundsException</code></td><td>Accedir a una posició inexistent d'una taula (ho veurem a l'AEA3)</td></tr>
+      <tr><td><code>NullPointerException</code></td><td>Usem una variable d'objecte que val <code>null</code></td></tr>
+      <tr><td><code>ArrayIndexOutOfBoundsException</code></td><td>Accedim a una posició que no existeix d'una taula (ho veurem a l'AEA3)</td></tr>
     </tbody>
   </table>
 </div>
-<div class="box box-fixat"><span class="box-label">📌 Fixa't-hi</span>Curiosament, <code>5.0 / 0</code> amb decimals <strong>no</strong> llança cap excepció: dona <code>Infinity</code>. Només la divisió entera per zero provoca <code>ArithmeticException</code>.</div>
+<p>Curiosament, <code>5.0 / 0</code> amb decimals <strong>no</strong> dona error: el resultat és <code>Infinity</code>. Només la divisió <strong>entera</strong> per zero provoca <code>ArithmeticException</code>.</p></div></details>
 </section>
 <section class="section">
-  <div class="sec-head"><span class="sec-num">2</span><div><h2 class="sec-title">Validar dades amb un bucle</h2><p class="sec-sub">Tornar a demanar fins que la dada és correcta</p></div></div>
-  <p class="text">Combinant un bucle amb <code>try-catch</code> podem tornar a demanar una dada fins que sigui correcta. És un dels patrons més útils de tot el curs.</p>
+  <div class="sec-head"><span class="sec-num">3</span><div><h2 class="sec-title">Tornar a demanar una dada</h2><p class="sec-sub">Un bucle + try-catch</p></div></div>
+  <p class="lead">Si l'usuari s'equivoca, no cal acabar el programa: li podem <strong>tornar a preguntar</strong>. Només cal posar el <code>try-catch</code> dins d'un bucle que es repeteix <strong>mentre la dada no sigui vàlida</strong>. És un dels patrons més útils de tot el curs.</p>
 <div class="exemple">
   <div class="exemple-header"><span class="badge badge-mitja">Mitjà</span><span>Demanar un número fins que sigui vàlid</span></div>
   <div class="code-block"><span class="kw">import</span> java.util.<span class="cls">Scanner</span>;
@@ -331,29 +384,22 @@ Escriu un número enter: 4.5
 &#x27;4.5&#x27; no és un enter. Torna-ho a provar.
 Escriu un número enter: 21
 Has escrit el 21. El doble és 42</pre></div>
+  <div class="com-funciona"><span class="cf-label">Com funciona</span><p>La variable <code>valid</code> comença a <code>false</code>, així que el bucle es repeteix.</p><p>Si l'usuari escriu <code>hola</code>, <code>parseInt</code> falla: Java salta al <code>catch</code> <strong>sense passar</strong> per <code>valid = true</code>. Per tant, <code>valid</code> continua a <code>false</code> i el bucle torna a preguntar.</p><p>Quan escriu <code>21</code>, la conversió funciona, s'arriba a <code>valid = true</code> i el bucle s'acaba.</p></div>
 </div>
 </section>
 <section class="section">
-  <div class="sec-head"><span class="sec-num">3</span><div><h2 class="sec-title">Llançar excepcions i crear-ne de pròpies</h2><p class="sec-sub">Quan la dada és incorrecta per a nosaltres</p></div></div>
-  <p class="lead">També podem <strong>llançar</strong> nosaltres una excepció quan detectem una dada incorrecta, amb <code>throw new TipusExcepcio("missatge")</code>. Podem fer servir una de les moltes excepcions predefinides de Java, com <code>IllegalArgumentException</code>, però de vegades volem una excepció amb un nom que expliqui exactament el problema del nostre programa: <code>SaldoInsuficientException</code>, <code>NotaInvalidaException</code>… Per crear-la, definim una classe que <strong>hereta</strong> d'<code>Exception</code>.</p>
-<div class="box box-fixat"><span class="box-label">📌 No et preocupis per <code>extends</code>, <code>super</code> i els constructors</span>Són conceptes de programació orientada a objectes que estudiarem a l'AEA2 i l'AEA3. De moment, fes servir aquesta plantilla canviant només el nom de la classe: <code>class NomException extends Exception { public NomException(String missatge) { super(missatge); } }</code></div>
+  <div class="sec-head"><span class="sec-num">4</span><div><h2 class="sec-title">Llançar una excepció amb throw</h2><p class="sec-sub">Quan Java no veu l'error, però nosaltres sí</p></div></div>
+  <p class="lead">Per a Java, una edat de <code>-4</code> és un número com qualsevol altre: no hi ha cap error. Però per al nostre programa <strong>sí</strong> que ho és. En aquests casos l'error el provoquem nosaltres amb <code>throw</code> («llança»):</p>
+<div class="sintaxi"><span class="box-label">Plantilla</span>
+<div><code>if (dada incorrecta) {</code></div>
+<div><code>&nbsp;&nbsp;&nbsp;&nbsp;throw new IllegalArgumentException("missatge");</code></div>
+<div><code>}</code></div></div>
 <div class="exemple">
-  <div class="exemple-header"><span>Llançar una excepció predefinida i una de pròpia</span></div>
-  <div class="code-block"><span class="cmt">// Excepció pròpia: es pot escriure al mateix fitxer, fora de la classe principal</span>
-<span class="kw">class</span> <span class="cls">NotaInvalidaException</span> <span class="kw">extends</span> <span class="cls">Exception</span> {
+  <div class="exemple-header"><span>Comprovar una edat</span></div>
+  <div class="code-block"><span class="kw">public</span> <span class="kw">class</span> <span class="cls">ValidarDades</span> {
 
-    <span class="kw">public</span> <span class="cls">NotaInvalidaException</span>(<span class="cls">String</span> missatge) {
-        <span class="kw">super</span>(missatge);
-    }
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
 
-}
-
-<span class="kw">public</span> <span class="kw">class</span> <span class="cls">ValidarDades</span> {
-
-    <span class="cmt">// "throws" avisa que el main pot llançar aquesta excepció</span>
-    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) <span class="kw">throws</span> <span class="cls">NotaInvalidaException</span> {
-
-        <span class="cmt">// 1. Llançar una excepció predefinida de Java</span>
         <span class="kw">int</span> edat = -<span class="num">4</span>;
 
         <span class="kw">try</span> {
@@ -365,7 +411,37 @@ Has escrit el 21. El doble és 42</pre></div>
             <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Error: "</span> + e.<span class="fn">getMessage</span>());
         }
 
-        <span class="cmt">// 2. Llançar la nostra excepció</span>
+    }
+
+}</div>
+  <div class="console"><div class="console-header">🖥️ Sortida per consola</div><pre>Error: Edat fora de rang: -4</pre></div>
+  <div class="com-funciona"><span class="cf-label">Com funciona</span><p>L'<code>if</code> detecta que l'edat és incorrecta i el <code>throw</code> crea l'error amb el missatge que volem. A partir d'aquí és igual que abans: Java salta al <code>catch</code> (el <code>println</code> d'«Edat correcta» no s'executa) i amb <code>e.getMessage()</code> recuperem el nostre missatge.</p></div>
+</div>
+</section>
+<section class="section">
+  <div class="sec-head"><span class="sec-num">5</span><div><h2 class="sec-title">Crear una excepció pròpia</h2><p class="sec-sub">Un error amb un nom que s'entén</p></div></div>
+  <p class="lead">De vegades volem que l'error tingui un nom que expliqui exactament el problema: <code>NotaInvalidaException</code>, <code>SaldoInsuficientException</code>… Per crear-lo només cal copiar aquesta plantilla i <strong>canviar el nom</strong>:</p>
+<div class="sintaxi"><span class="box-label">Plantilla d'excepció pròpia</span>
+<div><code>class <strong>NomException</strong> extends Exception {</code></div>
+<div><code>&nbsp;&nbsp;&nbsp;&nbsp;public <strong>NomException</strong>(String missatge) {</code></div>
+<div><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;super(missatge);</code></div>
+<div><code>&nbsp;&nbsp;&nbsp;&nbsp;}</code></div>
+<div><code>}</code></div></div>
+<div class="box box-fixat"><span class="box-label">📌 No et preocupis per <code>extends</code> i <code>super</code></span>Són conceptes de programació orientada a objectes que estudiarem a l'AEA2 i l'AEA3. Ara només cal que copiïs la plantilla. Es pot escriure al mateix fitxer, a sobre de la classe principal.</div>
+<div class="exemple">
+  <div class="exemple-header"><span>Comprovar una nota</span></div>
+  <div class="code-block"><span class="kw">class</span> <span class="cls">NotaInvalidaException</span> <span class="kw">extends</span> <span class="cls">Exception</span> {
+
+    <span class="kw">public</span> <span class="cls">NotaInvalidaException</span>(<span class="cls">String</span> missatge) {
+        <span class="kw">super</span>(missatge);
+    }
+
+}
+
+<span class="kw">public</span> <span class="kw">class</span> <span class="cls">RegistrarNota</span> {
+
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
+
         <span class="kw">double</span> nota = <span class="num">11.5</span>;
 
         <span class="kw">try</span> {
@@ -380,19 +456,20 @@ Has escrit el 21. El doble és 42</pre></div>
     }
 
 }</div>
-  <div class="console"><div class="console-header">🖥️ Sortida per consola</div><pre>Error: Edat fora de rang: -4
-Error: La nota 11.5 no és entre 0 i 10</pre></div>
-  <div class="com-funciona"><span class="cf-label">Com funciona</span><p>En tots dos casos el <code>throw</code> va dins d'un <code>if</code> que detecta la dada incorrecta. Quan s'executa, Java salta directament al <code>catch</code>: el <code>println</code> que hi ha després del <code>if</code> no s'arriba a executar, i el missatge que hem passat en crear l'excepció es recupera amb <code>e.getMessage()</code>.</p><p>La primera excepció és predefinida (<code>IllegalArgumentException</code>) i la segona és nostra: <code>NotaInvalidaException</code> només és una classe que hereta d'<code>Exception</code> i passa el missatge amb <code>super</code>. Es captura igual que qualsevol altra.</p></div>
+  <div class="console"><div class="console-header">🖥️ Sortida per consola</div><pre>Error: La nota 11.5 no és entre 0 i 10</pre></div>
+  <div class="com-funciona"><span class="cf-label">Com funciona</span><p>És el mateix que a l'apartat 4. L'única diferència és que, en lloc d'<code>IllegalArgumentException</code>, llancem i capturem la nostra <code>NotaInvalidaException</code>.</p></div>
 </div>
-<div class="table-wrap">
-  <table>
-    <thead><tr><th>Tipus d'excepció</th><th>Hereta de</th><th>Obligació</th></tr></thead>
-    <tbody>
-      <tr><td><strong>Comprovada</strong> (<em>checked</em>)</td><td><code>Exception</code></td><td>El compilador obliga a capturar-la amb <code>try-catch</code> o declarar-la amb <code>throws</code>.</td></tr>
-      <tr><td><strong>No comprovada</strong> (<em>unchecked</em>)</td><td><code>RuntimeException</code></td><td>No és obligatori capturar-la. Ex.: <code>ArithmeticException</code>, <code>NumberFormatException</code>.</td></tr>
-    </tbody>
-  </table>
-</div>
+<details class="mes"><summary>Per saber-ne més: excepcions comprovades i no comprovades</summary><div class="mes-body">
+<p>Si una excepció hereta d'<code>Exception</code> (com la nostra), és <strong>comprovada</strong>: el compilador t'obliga a posar-la dins d'un <code>try-catch</code> (o a declarar-la amb <code>throws</code>). Si no ho fas, el programa no compila.</p>
+<p>Les que hereten de <code>RuntimeException</code>, com <code>ArithmeticException</code> o <code>NumberFormatException</code>, són <strong>no comprovades</strong>: no és obligatori capturar-les, encara que és bona idea fer-ho.</p></div></details>
+<div class="box box-costum"><span class="box-label">✅ Recorda</span><ul>
+<li><code>try</code>: el codi que pot fallar.</li>
+<li><code>catch</code>: què fem si falla (un per a cada tipus d'error).</li>
+<li><code>finally</code>: s'executa sempre (opcional).</li>
+<li>Bucle + <code>try-catch</code>: torna a demanar fins que la dada és bona.</li>
+<li><code>throw</code>: provoquem nosaltres l'error quan una dada no ens serveix.</li>
+<li><code>class NomException extends Exception</code>: un error amb nom propi.</li>
+</ul></div>
 </section>
 <section class="section" id="exercicis">
   <div class="sec-head"><span class="sec-num">✍</span><div><h2 class="sec-title">Exercicis</h2><p class="sec-sub">Posa-ho tot en pràctica</p></div></div>
@@ -468,7 +545,7 @@ Repartiment acabat.</pre></div><div class="ex-grid"><div class="solucio-wrap">
   <div class="exercici-header"><span class="exercici-num">✍️ Ara tu · Exercici 2</span><span class="exercici-title">Reserva d'entrades</span><span class="badge badge-mitja" style="margin-left:auto">Mitjà</span></div>
   <div class="exercici-body">
     <div class="passos-ex"><span class="pas-ex">1 · Llegeix l'enunciat</span><span class="flux-fl">→</span><span class="pas-ex">2 · Escriu-lo en Java</span><span class="flux-fl">→</span><span class="pas-ex">3 · Executa i prova</span></div>
-    <p>Per a l'obra de teatre de l'institut només queden <strong>4 entrades</strong>. Escriu la classe <code>ReservaEntrades</code>, que demana quantes entrades es volen i torna a preguntar fins que la quantitat és vàlida. Si l'usuari escriu un text, si demana 0 entrades o menys, o si en demana més de les que queden, ha de veure un missatge diferent per a cada cas. Quan la quantitat és correcta, mostra la reserva i les entrades que queden.</p><ul class="exercici-tasques"><li>Fes un bucle amb <code>try-catch</code> i <code>Integer.parseInt()</code>, com a l'apartat 2, i guarda les entrades que queden en una constant <code>final</code>.</li><li>Si la quantitat és 0 o menys, llança una <code>IllegalArgumentException</code> amb <code>throw</code>.</li><li>Si en demana més de les que queden, llança una excepció pròpia <code>LimitEntradesException</code> creada amb la plantilla de l'apartat 3. Vigila l'ordre dels <code>catch</code>.</li></ul><div class="console"><div class="console-header">🖥️ Exemple d'execució</div><pre>Quantes entrades vols? tres
+    <p>Per a l'obra de teatre de l'institut només queden <strong>4 entrades</strong>. Escriu la classe <code>ReservaEntrades</code>, que demana quantes entrades es volen i torna a preguntar fins que la quantitat és vàlida. Si l'usuari escriu un text, si demana 0 entrades o menys, o si en demana més de les que queden, ha de veure un missatge diferent per a cada cas. Quan la quantitat és correcta, mostra la reserva i les entrades que queden.</p><ul class="exercici-tasques"><li>Fes un bucle amb <code>try-catch</code> i <code>Integer.parseInt()</code>, com a l'apartat 3, i guarda les entrades que queden en una constant <code>final</code>.</li><li>Si la quantitat és 0 o menys, llança una <code>IllegalArgumentException</code> amb <code>throw</code>.</li><li>Si en demana més de les que queden, llança una excepció pròpia <code>LimitEntradesException</code> creada amb la plantilla de l'apartat 5.</li><li>Posa el <code>catch</code> de <code>NumberFormatException</code> <strong>abans</strong> del d'<code>IllegalArgumentException</code>: és un cas particular d'aquesta i, si va després, Java no t'ho deixa compilar.</li></ul><div class="console"><div class="console-header">🖥️ Exemple d'execució</div><pre>Quantes entrades vols? tres
 'tres' no és un número enter.
 Quantes entrades vols? 0
 Has de demanar almenys una entrada.
