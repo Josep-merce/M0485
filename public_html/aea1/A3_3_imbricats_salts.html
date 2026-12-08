@@ -322,113 +322,46 @@ FinAlgoritmo</div>
     </tbody>
   </table>
 </div>
-<div class="box box-fixat"><span class="box-label">🏃 L'analogia · una cursa de 10 voltes</span>Amb <code>continue</code> és com si a la volta 5 et saltessis el punt d'avituallament: no hi fas res, però <strong>continues corrent</strong> la volta 6, la 7… Amb <code>break</code> és com si a la volta 5 et retiressis: <strong>la cursa s'acaba</strong> per a tu.</div>
+<div class="box box-fixat"><span class="box-label">🏃 L'analogia · una cursa de 10 voltes</span>Amb <code>break</code>, a la volta 5 et <strong>retires</strong>: la cursa s'acaba. Amb <code>continue</code>, a la volta 5 et <strong>saltes</strong> l'avituallament però continues corrent fins a la volta 10.</div>
 <div class="exemple">
-  <div class="exemple-header"><span>El mateix bucle amb continue i amb break</span></div>
-<div class="code-block"><span class="kw">public</span> <span class="kw">class</span> <span class="cls">BreakContinue</span> {
+  <div class="exemple-header"><span>break: comptar fins al 10, però parar al 5</span></div>
+<div class="code-block"><span class="kw">public</span> <span class="kw">class</span> <span class="cls">ExempleBreak</span> {
 
     <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
 
-        <span class="cls">System</span>.out.<span class="fn">print</span>(<span class="str">"Amb continue: "</span>);
         <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i &lt;= <span class="num">10</span>; i++) {
             <span class="kw">if</span> (i == <span class="num">5</span>) {
-                <span class="kw">continue</span>;          <span class="cmt">// salta NOMÉS la volta del 5</span>
+                <span class="kw">break</span>;         <span class="cmt">// surt del bucle</span>
             }
             <span class="cls">System</span>.out.<span class="fn">print</span>(i + <span class="str">" "</span>);
         }
-        <span class="cls">System</span>.out.<span class="fn">println</span>();
 
-        <span class="cls">System</span>.out.<span class="fn">print</span>(<span class="str">"Amb break:    "</span>);
+    }
+
+}</div>
+  <div class="console"><div class="console-header">🖥️ Sortida per consola</div><pre>1 2 3 4 </pre></div>
+  <div class="com-funciona"><span class="cf-label">Com funciona</span><p>El bucle compta de l'1 al 10. Quan <code>i</code> val 5, el <code>break</code> <strong>surt del bucle</strong>: el 5 no s'escriu i els números que venen després tampoc.</p></div>
+</div>
+<div class="exemple">
+  <div class="exemple-header"><span>continue: comptar fins al 10, però saltar-se el 5</span></div>
+<div class="code-block"><span class="kw">public</span> <span class="kw">class</span> <span class="cls">ExempleContinue</span> {
+
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
+
         <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i &lt;= <span class="num">10</span>; i++) {
             <span class="kw">if</span> (i == <span class="num">5</span>) {
-                <span class="kw">break</span>;             <span class="cmt">// surt del bucle en arribar al 5</span>
+                <span class="kw">continue</span>;      <span class="cmt">// salta aquesta volta</span>
             }
             <span class="cls">System</span>.out.<span class="fn">print</span>(i + <span class="str">" "</span>);
         }
-        <span class="cls">System</span>.out.<span class="fn">println</span>();
 
     }
 
 }</div>
-  <div class="console"><div class="console-header">🖥️ Sortida per consola</div><pre>Amb continue: 1 2 3 4 6 7 8 9 10 
-Amb break:    1 2 3 4 </pre></div>
-  <div class="com-funciona"><span class="cf-label">Com funciona</span><p>Els dos bucles són idèntics: compten de l'1 al 10 i, quan <code>i</code> val 5, executen una sentència de salt. Només canvia quina.</p><p>Amb <code>continue</code> el 5 <strong>no s'escriu</strong>, però el bucle segueix amb el 6, el 7… fins al 10: només s'ha saltat <strong>una volta</strong>.</p><p>Amb <code>break</code> el bucle <strong>s'acaba</strong> en arribar al 5: el 5 no s'escriu i els números que venen després tampoc.</p></div>
+  <div class="console"><div class="console-header">🖥️ Sortida per consola</div><pre>1 2 3 4 6 7 8 9 10 </pre></div>
+  <div class="com-funciona"><span class="cf-label">Com funciona</span><p>És el mateix bucle, però amb <code>continue</code>. Quan <code>i</code> val 5, se salta la resta d'aquella volta (el 5 no s'escriu) i el bucle <strong>continua</strong> amb el 6, el 7… fins al 10.</p></div>
 </div>
-<div class="exemple">
-  <div class="exemple-header"><span>break: contrasenya amb 3 intents</span></div>
-<div class="code-block"><span class="kw">import</span> java.util.<span class="cls">Scanner</span>;
-
-<span class="kw">public</span> <span class="kw">class</span> <span class="cls">Contrasenya</span> {
-
-    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
-
-        <span class="cls">Scanner</span> sc = <span class="kw">new</span> <span class="cls">Scanner</span>(<span class="cls">System</span>.in);
-        <span class="cls">String</span> correcta = <span class="str">"merce"</span>;
-        <span class="kw">boolean</span> dins = false;
-
-        <span class="kw">for</span> (<span class="kw">int</span> intent = <span class="num">1</span>; intent &lt;= <span class="num">3</span>; intent++) {
-            <span class="cls">System</span>.out.<span class="fn">print</span>(<span class="str">"Intent "</span> + intent + <span class="str">". Contrasenya: "</span>);
-            <span class="cls">String</span> text = sc.<span class="fn">nextLine</span>();
-            <span class="kw">if</span> (text.<span class="fn">equals</span>(correcta)) {
-                dins = true;
-                <span class="kw">break</span>;             <span class="cmt">// encertada: no cal demanar-la més</span>
-            }
-            <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Incorrecta"</span>);
-        }
-
-        <span class="kw">if</span> (dins) {
-            <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Benvingut!"</span>);
-        } <span class="kw">else</span> {
-            <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Compte bloquejat"</span>);
-        }
-
-    }
-
-}</div>
-  <div class="console"><div class="console-header">🖥️ Sortida per consola</div><pre>Intent 1. Contrasenya: hola
-Incorrecta
-Intent 2. Contrasenya: merce
-Benvingut!</pre></div>
-  <div class="com-funciona"><span class="cf-label">Com funciona</span><p>El bucle dona com a màxim <strong>3 intents</strong>. Si la contrasenya és correcta, posem <code>dins</code> a <code>true</code> i el <code>break</code> surt del bucle: no té sentit continuar demanant-la. Per això, a l'exemple, el tercer intent no apareix.</p><p>Si fallem les 3 vegades, el bucle acaba de manera normal i <code>dins</code> continua valent <code>false</code>: es mostra <code>Compte bloquejat</code>. Després del bucle, <code>dins</code> ens diu per quin motiu ha acabat.</p><p>És una <strong>cerca</strong>: la mateixa idea que a l'A3.2 fèiem amb <code>Mientras intent &lt;= 3 Y NO trobat</code>. Aquí el <code>break</code> fa la feina de la condició.</p></div>
-</div>
-<div class="exemple">
-  <div class="exemple-header"><span>continue: sumar només les notes vàlides</span></div>
-<div class="code-block"><span class="kw">import</span> java.util.<span class="cls">Scanner</span>;
-
-<span class="kw">public</span> <span class="kw">class</span> <span class="cls">SumaNotes</span> {
-
-    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
-
-        <span class="cls">Scanner</span> sc = <span class="kw">new</span> <span class="cls">Scanner</span>(<span class="cls">System</span>.in);
-        <span class="kw">int</span> suma = <span class="num">0</span>;
-        <span class="kw">int</span> valides = <span class="num">0</span>;
-
-        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i &lt;= <span class="num">5</span>; i++) {
-            <span class="cls">System</span>.out.<span class="fn">print</span>(<span class="str">"Nota "</span> + i + <span class="str">": "</span>);
-            <span class="kw">int</span> nota = sc.<span class="fn">nextInt</span>();
-            <span class="kw">if</span> (nota &lt; <span class="num">0</span> || nota &gt; <span class="num">10</span>) {
-                <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"  No és vàlida, no la compto"</span>);
-                <span class="kw">continue</span>;          <span class="cmt">// passa a la nota següent sense sumar</span>
-            }
-            suma = suma + nota;
-            valides++;
-        }
-
-        <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Notes vàlides: "</span> + valides + <span class="str">", suma: "</span> + suma);
-
-    }
-
-}</div>
-  <div class="console"><div class="console-header">🖥️ Sortida per consola</div><pre>Nota 1: 7
-Nota 2: 12
-  No és vàlida, no la compto
-Nota 3: 5
-Nota 4: -3
-  No és vàlida, no la compto
-Nota 5: 8
-Notes vàlides: 3, suma: 20</pre></div>
-  <div class="com-funciona"><span class="cf-label">Com funciona</span><p>Es demanen 5 notes. Si una nota no està entre 0 i 10, s'avisa i el <code>continue</code> salta la resta del cos: <strong>no se suma ni es compta</strong>, i el bucle passa directament a demanar la nota següent.</p><p>Fixa't que el bucle fa igualment les 5 voltes: <code>continue</code> no atura el bucle, només salta el que queda de la volta actual. Al final, 7 + 5 + 8 = 20 amb 3 notes vàlides.</p></div>
-</div>
+<div class="box box-costum"><span class="box-label">🔎 La diferència en una frase</span><code>break</code> <strong>acaba</strong> el bucle; <code>continue</code> només <strong>salta una volta</strong>.</div>
 <div class="box box-errors"><span class="box-label">⚠️ Fes-ne un ús moderat</span>Un bucle amb molts <code>break</code> i <code>continue</code> és difícil de seguir. Sovint una bona condició al <code>while</code> (com la variable <code>trobat</code> de l'A3.2) o un <code>if … else</code> són més clars. Consulta amb el teu professorat quina opció es demana a les proves.</div>
 </section>
 <section class="section">
