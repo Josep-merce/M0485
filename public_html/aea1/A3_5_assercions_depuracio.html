@@ -276,11 +276,11 @@
 
         <span class="cls">Scanner</span> sc = <span class="kw">new</span> <span class="cls">Scanner</span>(<span class="cls">System</span>.in);
         <span class="kw">final</span> <span class="kw">int</span> QUANTITAT = <span class="num">4</span>;
-        <span class="kw">int</span> suma = <span class="num">0</span>;
+        <span class="kw">double</span> suma = <span class="num">0</span>;
 
         <span class="cmt">// Llegim les 4 notes una a una i les anem sumant</span>
         <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i &lt;= QUANTITAT; i++) {
-            <span class="kw">int</span> nota = <span class="num">0</span>;
+            <span class="kw">double</span> nota = <span class="num">0</span>;
             <span class="kw">boolean</span> valida = <span class="kw">false</span>;
 
             <span class="cmt">// Les dades de l'usuari es comproven amb excepcions, no amb assert</span>
@@ -288,13 +288,13 @@
                 <span class="cls">System</span>.out.<span class="fn">print</span>(<span class="str">"Nota "</span> + i + <span class="str">": "</span>);
                 <span class="cls">String</span> text = sc.<span class="fn">nextLine</span>();
                 <span class="kw">try</span> {
-                    nota = <span class="cls">Integer</span>.<span class="fn">parseInt</span>(text);
-                    <span class="kw">if</span> (nota &lt; <span class="num">0</span> || nota &gt; <span class="num">10</span>) {
+                    nota = <span class="cls">Double</span>.<span class="fn">parseDouble</span>(text);
+                    <span class="kw">if</span> (!(nota &gt;= <span class="num">0</span> &amp;&amp; nota &lt;= <span class="num">10</span>)) {      <span class="cmt">// si NO és entre 0 i 10</span>
                         <span class="kw">throw</span> <span class="kw">new</span> <span class="cls">IllegalArgumentException</span>(<span class="str">"La nota ha de ser entre 0 i 10."</span>);
                     }
                     valida = <span class="kw">true</span>;              <span class="cmt">// només arribem aquí si no hi ha cap error</span>
                 } <span class="kw">catch</span> (<span class="cls">NumberFormatException</span> e) {      <span class="cmt">// primer el catch més concret</span>
-                    <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"'"</span> + text + <span class="str">"' no és un número enter."</span>);
+                    <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"'"</span> + text + <span class="str">"' no és un número. Fes servir el punt: 7.5"</span>);
                 } <span class="kw">catch</span> (<span class="cls">IllegalArgumentException</span> e) {
                     <span class="cls">System</span>.out.<span class="fn">println</span>(e.<span class="fn">getMessage</span>());
                 }
@@ -303,7 +303,7 @@
             suma += nota;
         }
 
-        <span class="kw">double</span> mitjana = (<span class="kw">double</span>) suma / QUANTITAT;
+        <span class="kw">double</span> mitjana = suma / QUANTITAT;
 
         <span class="cmt">// Una mitjana de notes SEMPRE ha d'estar entre 0 i 10</span>
         <span class="kw">assert</span> mitjana &gt;= <span class="num">0</span> &amp;&amp; mitjana &lt;= <span class="num">10</span> : <span class="str">"Mitjana fora de rang: "</span> + mitjana;
@@ -314,28 +314,31 @@
     }
 
 }</div>
-  <div class="console"><div class="console-header">🖥️ Sortida per consola</div><pre>Nota 1: 7
-Nota 2: hola
-&#x27;hola&#x27; no és un número enter.
+  <div class="console"><div class="console-header">🖥️ Sortida per consola</div><pre>Nota 1: 7,5
+&#x27;7,5&#x27; no és un número. Fes servir el punt: 7.5
+Nota 1: 7.5
 Nota 2: 5
 Nota 3: 12
 La nota ha de ser entre 0 i 10.
 Nota 3: 8
-Nota 4: 6
-Mitjana: 6.5</pre></div>
-  <div class="com-funciona"><span class="cf-label">Com funciona</span><p><strong>1.</strong> Per a cada nota fem servir el patró de l'<a href="A3_4_excepcions.html">A3.4</a>: un bucle amb <code>try-catch</code> que torna a preguntar mentre la nota no sigui vàlida.</p><p><strong>2.</strong> Si l'usuari escriu <code>hola</code>, <code>parseInt</code> llança una <code>NumberFormatException</code>. Si escriu <code>12</code>, som nosaltres qui llancem una <code>IllegalArgumentException</code> amb <code>throw</code>. En tots dos casos és un error <strong>de l'usuari</strong>: el capturem i tornem a demanar la nota.</p><p><strong>3.</strong> Amb les notes 7, 5, 8 i 6, la suma és 26 i la mitjana 26 / 4 = 6.5.</p><p><strong>4.</strong> Com que totes les notes són entre 0 i 10, la mitjana també ho ha de ser. L'<code>assert</code> ho comprova: la condició és certa, no passa res i el programa continua.</p></div>
+Nota 4: 6.5
+Mitjana: 6.75</pre></div>
+  <div class="com-funciona"><span class="cf-label">Com funciona</span><p><strong>1.</strong> Les notes poden tenir decimals, per això són <code>double</code> i les convertim amb <code>Double.parseDouble(text)</code>.</p><p><strong>2.</strong> Per a cada nota fem servir el patró de l'<a href="A3_4_excepcions.html">A3.4</a>: un bucle amb <code>try-catch</code> que torna a preguntar mentre la nota no sigui vàlida.</p><p><strong>3.</strong> Si l'usuari escriu <code>7,5</code> (amb coma), <code>parseDouble</code> llança una <code>NumberFormatException</code>: Java vol el punt, <code>7.5</code>. Si escriu <code>12</code>, som nosaltres qui llancem una <code>IllegalArgumentException</code> amb <code>throw</code>. En tots dos casos és un error <strong>de l'usuari</strong>: el capturem i tornem a demanar la nota.</p><p><strong>4.</strong> Amb les notes 7.5, 5, 8 i 6.5, la suma és 27 i la mitjana 27 / 4 = 6.75. Com que totes les notes són entre 0 i 10, la mitjana també ho ha de ser. L'<code>assert</code> ho comprova: la condició és certa i el programa continua.</p></div>
 </div>
-  <p class="text">Ara imagina que ens equivoquem i escrivim <code>suma += nota * 10;</code>. L'usuari escriu notes correctes (7, 5, 8 i 6), però la mitjana passa a valer 65.0, que és impossible. L'error és <strong>nostre</strong>, del programador, i l'asserció el detecta:</p>
-<div class="console"><div class="console-header">🖥️ Sortida amb l'error</div><pre>Exception in thread &quot;main&quot; java.lang.AssertionError: Mitjana fora de rang: 65.0
+<details class="mes"><summary>Per saber-ne més: per què fem <code>!(nota &gt;= 0 &amp;&amp; nota &lt;= 10)</code>?</summary><div class="mes-body">
+<p>Semblaria més fàcil escriure <code>nota &lt; 0 || nota &gt; 10</code>. Però <code>Double.parseDouble</code> accepta el text <code>NaN</code> (<em>Not a Number</em>, «no és un número»), i qualsevol comparació amb <code>NaN</code> dona <code>false</code>. Amb aquesta condició, <code>NaN</code> passaria com a nota vàlida.</p>
+<p>En canvi, <code>!(nota &gt;= 0 &amp;&amp; nota &lt;= 10)</code> vol dir «si <strong>no</strong> és entre 0 i 10». Com que <code>NaN</code> no és entre 0 i 10, també es rebutja.</p></div></details>
+  <p class="text">Ara imagina que ens equivoquem i escrivim <code>suma += nota * 10;</code>. L'usuari escriu notes correctes (7.5, 5, 8 i 6.5), però la mitjana passa a valer 67.5, que és impossible. L'error és <strong>nostre</strong>, del programador, i l'asserció el detecta:</p>
+<div class="console"><div class="console-header">🖥️ Sortida amb l'error</div><pre>Exception in thread &quot;main&quot; java.lang.AssertionError: Mitjana fora de rang: 67.5
 	at daw.aea1_a3.AssercioNotes.main(AssercioNotes.java:39)</pre></div>
-  <p class="text">Sense l'asserció, el programa hauria mostrat <code>Mitjana: 65.0</code> i potser no ens n'hauríem adonat.</p>
+  <p class="text">Sense l'asserció, el programa hauria mostrat <code>Mitjana: 67.5</code> i potser no ens n'hauríem adonat.</p>
 <div class="box box-errors"><span class="box-label">⚠️ Important: cal activar-les amb -ea</span>Java <strong>ignora</strong> les assercions si no les actives. A NetBeans:<ol style="margin:.4rem 0 0 1.2rem"><li>Clic dret al projecte → <em>Properties</em>.</li><li>Categoria <em>Run</em> → camp <em>VM Options</em>.</li><li>Escriu <code>-ea</code> (<em>enable assertions</em>) i prem <em>OK</em>.</li></ol></div>
 <div class="table-wrap">
   <table>
     <thead><tr><th></th><th>Asserció (<code>assert</code>)</th><th>Excepció (<code>try-catch</code>)</th></tr></thead>
     <tbody>
       <tr><td>Busca errors…</td><td>del <strong>programador</strong></td><td>de l'<strong>usuari</strong> o de l'entorn</td></tr>
-      <tr><td>Exemple</td><td>Una mitjana de 65 en una nota</td><td>L'usuari escriu «hola» en lloc d'un número</td></tr>
+      <tr><td>Exemple</td><td>Una mitjana de 67.5 en una nota</td><td>L'usuari escriu «hola» en lloc d'un número</td></tr>
       <tr><td>Quan s'utilitza</td><td>Mentre fem i provem el programa</td><td>Sempre, també quan el programa ja funciona</td></tr>
     </tbody>
   </table>
