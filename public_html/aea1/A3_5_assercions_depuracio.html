@@ -289,7 +289,7 @@
                 <span class="cls">String</span> text = sc.<span class="fn">nextLine</span>();
                 <span class="kw">try</span> {
                     nota = <span class="cls">Double</span>.<span class="fn">parseDouble</span>(text);
-                    <span class="kw">if</span> (!(nota &gt;= <span class="num">0</span> &amp;&amp; nota &lt;= <span class="num">10</span>)) {      <span class="cmt">// si NO és entre 0 i 10</span>
+                    <span class="kw">if</span> (nota &lt; <span class="num">0</span> || nota &gt; <span class="num">10</span>) {
                         <span class="kw">throw</span> <span class="kw">new</span> <span class="cls">IllegalArgumentException</span>(<span class="str">"La nota ha de ser entre 0 i 10."</span>);
                     }
                     valida = <span class="kw">true</span>;              <span class="cmt">// només arribem aquí si no hi ha cap error</span>
@@ -325,9 +325,6 @@ Nota 4: 6.5
 Mitjana: 6.75</pre></div>
   <div class="com-funciona"><span class="cf-label">Com funciona</span><p><strong>1.</strong> Les notes poden tenir decimals, per això són <code>double</code> i les convertim amb <code>Double.parseDouble(text)</code>.</p><p><strong>2.</strong> Per a cada nota fem servir el patró de l'<a href="A3_4_excepcions.html">A3.4</a>: un bucle amb <code>try-catch</code> que torna a preguntar mentre la nota no sigui vàlida.</p><p><strong>3.</strong> Si l'usuari escriu <code>7,5</code> (amb coma), <code>parseDouble</code> llança una <code>NumberFormatException</code>: Java vol el punt, <code>7.5</code>. Si escriu <code>12</code>, som nosaltres qui llancem una <code>IllegalArgumentException</code> amb <code>throw</code>. En tots dos casos és un error <strong>de l'usuari</strong>: el capturem i tornem a demanar la nota.</p><p><strong>4.</strong> Amb les notes 7.5, 5, 8 i 6.5, la suma és 27 i la mitjana 27 / 4 = 6.75. Com que totes les notes són entre 0 i 10, la mitjana també ho ha de ser. L'<code>assert</code> ho comprova: la condició és certa i el programa continua.</p></div>
 </div>
-<details class="mes"><summary>Per saber-ne més: per què fem <code>!(nota &gt;= 0 &amp;&amp; nota &lt;= 10)</code>?</summary><div class="mes-body">
-<p>Semblaria més fàcil escriure <code>nota &lt; 0 || nota &gt; 10</code>. Però <code>Double.parseDouble</code> accepta el text <code>NaN</code> (<em>Not a Number</em>, «no és un número»), i qualsevol comparació amb <code>NaN</code> dona <code>false</code>. Amb aquesta condició, <code>NaN</code> passaria com a nota vàlida.</p>
-<p>En canvi, <code>!(nota &gt;= 0 &amp;&amp; nota &lt;= 10)</code> vol dir «si <strong>no</strong> és entre 0 i 10». Com que <code>NaN</code> no és entre 0 i 10, també es rebutja.</p></div></details>
 <details class="mes"><summary>Per saber-ne més: <code>parseDouble</code> o <code>valueOf</code>?</summary><div class="mes-body">
 <p>Hi ha dues maneres de convertir un text en un número amb decimals. Totes dues llancen <code>NumberFormatException</code> si el text no és un número:</p>
 <div class="table-wrap">
