@@ -239,20 +239,31 @@
 <div class="box box-costum"><span class="box-label">💡 Pensa-ho així</span>És com el testimoni de la gasolina d'un cotxe. Mentre tot va bé, no fa res. Quan alguna cosa no quadra, s'encén i t'avisa <strong>abans</strong> que el problema sigui més gros.</div>
 <div class="exemple">
   <div class="exemple-header"><span>✅ Una asserció que es compleix</span></div>
-  <div class="code-block"><span class="kw">public</span> <span class="kw">class</span> <span class="cls">AssercioMitjana</span> {
+  <div class="code-block"><span class="kw">import</span> java.util.<span class="cls">Scanner</span>;
+
+<span class="kw">public</span> <span class="kw">class</span> <span class="cls">AssercioMitjana</span> {
 
     <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
 
+        <span class="cls">Scanner</span> sc = <span class="kw">new</span> <span class="cls">Scanner</span>(<span class="cls">System</span>.in);
+        <span class="kw">final</span> <span class="kw">int</span> QUANTITAT = <span class="num">4</span>;
         <span class="kw">int</span> suma = <span class="num">0</span>;
-        <span class="kw">int</span> quantitat = <span class="num">0</span>;
 
-        <span class="cmt">// Sumem les notes del 4 al 9</span>
-        <span class="kw">for</span> (<span class="kw">int</span> nota = <span class="num">4</span>; nota &lt;= <span class="num">9</span>; nota++) {
+        <span class="cmt">// Llegim les 4 notes una a una i les anem sumant</span>
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i &lt;= QUANTITAT; i++) {
+            <span class="cls">System</span>.out.<span class="fn">print</span>(<span class="str">"Nota "</span> + i + <span class="str">": "</span>);
+            <span class="kw">int</span> nota = sc.<span class="fn">nextInt</span>();
+
+            <span class="cmt">// Les dades de l'usuari es comproven amb un bucle, no amb assert</span>
+            <span class="kw">while</span> (nota &lt; <span class="num">0</span> || nota &gt; <span class="num">10</span>) {
+                <span class="cls">System</span>.out.<span class="fn">print</span>(<span class="str">"Ha de ser entre 0 i 10. Torna-la a escriure: "</span>);
+                nota = sc.<span class="fn">nextInt</span>();
+            }
+
             suma += nota;
-            quantitat++;
         }
 
-        <span class="kw">double</span> mitjana = (<span class="kw">double</span>) suma / quantitat;
+        <span class="kw">double</span> mitjana = (<span class="kw">double</span>) suma / QUANTITAT;
 
         <span class="cmt">// Una mitjana de notes SEMPRE ha d'estar entre 0 i 10</span>
         <span class="kw">assert</span> mitjana &gt;= <span class="num">0</span> &amp;&amp; mitjana &lt;= <span class="num">10</span> : <span class="str">"Mitjana fora de rang: "</span> + mitjana;
@@ -262,12 +273,17 @@
     }
 
 }</div>
-  <div class="console"><div class="console-header">🖥️ Sortida per consola</div><pre>Mitjana: 6.5</pre></div>
-  <div class="com-funciona"><span class="cf-label">Com funciona</span><p>La mitjana val 6.5, que és entre 0 i 10. La condició de l'<code>assert</code> és certa, així que no passa res i el programa continua.</p></div>
+  <div class="console"><div class="console-header">🖥️ Sortida per consola</div><pre>Nota 1: 7
+Nota 2: 5
+Nota 3: 12
+Ha de ser entre 0 i 10. Torna-la a escriure: 8
+Nota 4: 6
+Mitjana: 6.5</pre></div>
+  <div class="com-funciona"><span class="cf-label">Com funciona</span><p><strong>1.</strong> El programa demana 4 notes. Si l'usuari n'escriu una de fora de rang (el 12), el <code>while</code> la torna a demanar: això és un error <strong>de l'usuari</strong> i el controlem amb codi normal.</p><p><strong>2.</strong> Amb les notes 7, 5, 8 i 6, la suma és 26 i la mitjana 26 / 4 = 6.5.</p><p><strong>3.</strong> Com que totes les notes són entre 0 i 10, la mitjana també ho ha de ser. L'<code>assert</code> ho comprova: la condició és certa, no passa res i el programa continua.</p></div>
 </div>
-  <p class="text">Ara imagina que ens equivoquem i escrivim <code>suma += nota * 10;</code>. La mitjana passa a valer 65.0, que és impossible per a una nota. L'asserció ho detecta:</p>
+  <p class="text">Ara imagina que ens equivoquem i escrivim <code>suma += nota * 10;</code>. L'usuari escriu notes correctes (7, 5, 8 i 6), però la mitjana passa a valer 65.0, que és impossible. L'error és <strong>nostre</strong>, del programador, i l'asserció el detecta:</p>
 <div class="console"><div class="console-header">🖥️ Sortida amb l'error</div><pre>Exception in thread &quot;main&quot; java.lang.AssertionError: Mitjana fora de rang: 65.0
-	at daw.aea1_a3.AssercioMitjana.main(AssercioMitjana.java:17)</pre></div>
+	at daw.aea1_a3.AssercioMitjana.main(AssercioMitjana.java:28)</pre></div>
   <p class="text">Sense l'asserció, el programa hauria mostrat <code>Mitjana: 65.0</code> i potser no ens n'hauríem adonat.</p>
 <div class="box box-errors"><span class="box-label">⚠️ Important: cal activar-les amb -ea</span>Java <strong>ignora</strong> les assercions si no les actives. A NetBeans:<ol style="margin:.4rem 0 0 1.2rem"><li>Clic dret al projecte → <em>Properties</em>.</li><li>Categoria <em>Run</em> → camp <em>VM Options</em>.</li><li>Escriu <code>-ea</code> (<em>enable assertions</em>) i prem <em>OK</em>.</li></ol></div>
 <div class="table-wrap">
@@ -280,7 +296,7 @@
     </tbody>
   </table>
 </div>
-<div class="box box-costum"><span class="box-label">🚫 No ho facis</span>No facis servir <code>assert</code> per comprovar dades que escriu l'usuari: si algú executa el programa sense <code>-ea</code>, la comprovació desapareix. Per a l'usuari, fes servir <code>if</code> o <code>try-catch</code>.</div>
+<div class="box box-costum"><span class="box-label">🚫 No ho facis</span>No facis servir <code>assert</code> per comprovar dades que escriu l'usuari: si algú executa el programa sense <code>-ea</code>, la comprovació desapareix. Per a l'usuari, fes servir <code>if</code>, un bucle com el <code>while</code> de l'exemple o <code>try-catch</code>.</div>
 <details class="mes"><summary>Per saber-ne més: precondicions i postcondicions</summary><div class="mes-body">
 <p>Les assercions se solen posar en dos llocs:</p>
 <p><strong>Precondició</strong>: <em>abans</em> d'un càlcul, comprova que les dades són bones. Per exemple, abans de dividir: <code>assert quantitat &gt; 0 : "No hi ha notes";</code></p>
