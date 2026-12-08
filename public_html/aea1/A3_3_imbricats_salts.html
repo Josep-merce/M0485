@@ -84,6 +84,8 @@
     .exemple-header span:not(.badge) { font-size:.85rem; font-weight:600; color:var(--text-soft); }
     .com-funciona { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:.9rem 1.15rem; font-size:.88rem; box-shadow:var(--shadow); }
     .com-funciona p + p { margin-top:.5rem; }
+    .com-funciona ul { padding-left:1.2rem; margin:.4rem 0 .5rem; }
+    .com-funciona li + li { margin-top:.2rem; }
     .cf-label, .box-label { display:block; font-family:var(--mono); font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; margin-bottom:.35rem; }
     .cf-label { color:var(--hero-line); }
     /* Caixes */
@@ -410,7 +412,7 @@ Seients lliures: 16</pre></div><div class="ex-grid"><div class="solucio-wrap">
   <div class="com-funciona"><span class="cf-label">Com funciona</span><p>És el mateix bucle, però amb <code>continue</code>. Quan <code>i</code> val 5, se salta la resta d'aquella volta (el 5 no s'escriu) i el bucle <strong>continua</strong> amb el 6, el 7… fins al 10.</p></div>
 </div>
 <div class="box box-costum"><span class="box-label">🔎 La diferència en una frase</span><code>break</code> <strong>acaba</strong> el bucle; <code>continue</code> només <strong>salta una volta</strong>.</div>
-<div class="box box-errors"><span class="box-label">⚠️ Fes-ne un ús moderat</span>Un bucle amb molts <code>break</code> i <code>continue</code> és difícil de seguir. Sovint una bona condició al <code>while</code> (com la variable <code>trobat</code> de l'A3.2) o un <code>if … else</code> són més clars. Consulta amb el teu professorat quina opció es demana a les proves.</div>
+<div class="box box-errors"><span class="box-label">⚠️ Fes-ne un ús moderat</span>Un bucle amb molts <code>break</code> i <code>continue</code> és difícil de seguir. Sovint una bona condició al <code>while</code> (com la variable <code>trobat</code> de l'A3.2) o un <code>if … else</code> són més clars.</div>
 </section>
 <section class="section">
   <div class="sec-head"><span class="sec-num">3</span><div><h2 class="sec-title">Generació de valors aleatoris</h2><p class="sec-sub">Math.random() i la classe Random</p></div></div>
@@ -429,7 +431,11 @@ Seients lliures: 16</pre></div><div class="ex-grid"><div class="solucio-wrap">
   <div class="code-block"><span class="kw">import</span> java.util.<span class="cls">Random</span>;
 <span class="kw">public</span> <span class="kw">class</span> <span class="cls">TirarDaus</span> {
     <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
-        <span class="cmt">// Math.random(): [0.0, 1.0) × 6 → (int) → 0..5 → +1 → 1..6</span>
+        <span class="cmt">// Enter aleatori de l'1 al 6 (com tirar un dau):</span>
+        <span class="cmt">//   Math.random()  → decimal entre 0.0 (inclòs) i 1.0 (exclòs)</span>
+        <span class="cmt">//   * 6            → decimal entre 0.0 i 5.999...</span>
+        <span class="cmt">//   (int) (...)    → treu els decimals: enter entre 0 i 5</span>
+        <span class="cmt">//   + 1            → enter entre 1 i 6</span>
         <span class="kw">int</span> dau = (<span class="kw">int</span>) (<span class="cls">Math</span>.<span class="fn">random</span>() * <span class="num">6</span>) + <span class="num">1</span>;
         <span class="cls">System</span>.out.<span class="fn">println</span>(<span class="str">"Amb Math.random(): "</span> + dau);
 
@@ -449,7 +455,7 @@ Seients lliures: 16</pre></div><div class="ex-grid"><div class="solucio-wrap">
 Amb Random, fins a treure un 6: 3 3 5 4 6 
 Ha calgut 5 tirada/es.</pre></div>
   <p class="nota-sortida">Els valors canvien a cada execució.</p>
-  <div class="com-funciona"><span class="cf-label">Com funciona</span><p>La primera tirada es fa amb <code>Math.random()</code>, que dona un <code>double</code> entre 0.0 i 1.0 (sense arribar-hi). Multiplicat per 6 queda entre 0.0 i 6.0; el <code>(int)</code> treu els decimals (0..5) i el <code>+ 1</code> el porta a l'interval 1..6.</p><p>Després fem servir la classe <code>Random</code>: es crea l'objecte <strong>una sola vegada</strong>, abans del bucle, i <code>nextInt(6) + 1</code> dona directament un enter de l'1 al 6. El <code>do-while</code> va tirant el dau i comptant les tirades fins que surt un 6; és un <code>do-while</code> perquè com a mínim cal tirar una vegada.</p><p>Com que els valors són aleatoris, cada execució dona una sortida diferent: de vegades el 6 surt a la primera i de vegades calen moltes tirades.</p></div>
+  <div class="com-funciona"><span class="cf-label">Com funciona</span><p>La primera tirada es fa amb <code>Math.random()</code>. La línia <code>(int) (Math.random() * 6) + 1</code> genera un enter de l'1 al 6 (com tirar un dau) i el desa a <code>dau</code>. Pas a pas:</p><ul><li><code>Math.random()</code> retorna un decimal entre <code>0.0</code> (inclòs) i <code>1.0</code> (exclòs).</li><li><code>* 6</code> amplia el rang: un decimal entre <code>0.0</code> i <code>5.999...</code></li><li><code>(int) (...)</code> treu els decimals i deixa un enter entre <code>0</code> i <code>5</code>.</li><li><code>+ 1</code> desplaça l'interval perquè vagi de <code>1</code> a <code>6</code> en lloc de <code>0</code> a <code>5</code>.</li></ul><p>Després fem servir la classe <code>Random</code>: es crea l'objecte <strong>una sola vegada</strong>, abans del bucle, i <code>nextInt(6) + 1</code> dona directament un enter de l'1 al 6. El <code>do-while</code> va tirant el dau i comptant les tirades fins que surt un 6; és un <code>do-while</code> perquè com a mínim cal tirar una vegada.</p><p>Com que els valors són aleatoris, cada execució dona una sortida diferent: de vegades el 6 surt a la primera i de vegades calen moltes tirades.</p></div>
 </div>
 <div class="exercici-card practica" id="ex2">
   <div class="exercici-header"><span class="exercici-num">✍️ Ara tu · Exercici 2</span><span class="exercici-title">A la recerca de dobles</span><span class="badge badge-mitja" style="margin-left:auto">Mitjà</span></div>
