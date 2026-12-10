@@ -424,7 +424,7 @@ Mitjana: 6.75</pre></div>
   <table>
     <thead><tr><th>Tipus</th><th>Com s'escriu</th><th>Per a què</th></tr></thead>
     <tbody>
-      <tr><td>Javadoc</td><td><code>/** ... */</code> just abans de la classe</td><td>Explicar <strong>què fa</strong> el programa, qui l'ha fet i la versió (<code>@author</code>, <code>@version</code>)</td></tr>
+      <tr><td>Javadoc</td><td><code>/** ... */</code> just abans de la classe o del mètode</td><td>Explicar <strong>què fa</strong> el programa, qui l'ha fet i la versió. Amb aquests comentaris es genera una <strong>pàgina web</strong> de documentació.</td></tr>
       <tr><td>Comentari de línia</td><td><code>// ...</code></td><td>Explicar <strong>per què</strong> fem una cosa concreta</td></tr>
     </tbody>
   </table>
@@ -436,16 +436,40 @@ Mitjana: 6.75</pre></div>
 senar += <span class="num">2</span>;       <span class="cmt">// ✅ saltem els parells: 1, 3, 5, 7...</span></div>
   <div class="com-funciona"><span class="cf-label">La regla</span><p>Un bon comentari <strong>no repeteix</strong> el que diu el codi: explica <strong>per què</strong> l'hem escrit així.</p></div>
 </div>
+<h3 class="sub-title">Com s'escriu un comentari Javadoc</h3>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Element</th><th>Exemple</th><th>Per a què</th></tr></thead>
+    <tbody>
+      <tr><td>Obertura</td><td><code>/**</code> (dos asteriscos!)</td><td>Si en poses només un (<code>/*</code>), Javadoc l'ignora</td></tr>
+      <tr><td>Primera frase</td><td><code>Mostra la taula de multiplicar...</code></td><td>Resum curt que surt a la llista de classes i mètodes</td></tr>
+      <tr><td>Text descriptiu</td><td>La resta del paràgraf</td><td>Explicació més llarga</td></tr>
+      <tr><td><code>@author</code></td><td><code>@author Anna Puig</code></td><td>Qui l'ha fet</td></tr>
+      <tr><td><code>@version</code></td><td><code>@version 1.0</code></td><td>Versió del programa</td></tr>
+      <tr><td><code>@param</code></td><td><code>@param args no s'utilitzen</code></td><td>Explica un paràmetre d'un mètode</td></tr>
+      <tr><td>Tancament</td><td><code>*/</code></td><td>Just abans de <code>public class</code> o del mètode</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="box box-errors"><span class="box-label">⚠️ Compte</span>El comentari Javadoc ha d'anar <strong>just abans</strong> del que documenta, sense cap línia de codi pel mig.</div>
 <div class="exemple">
   <div class="exemple-header"><span>Un programa curt ben documentat</span></div>
   <div class="code-block"><span class="cmt">/**</span>
 <span class="cmt"> * Mostra la taula de multiplicar d'un número, de l'1 al 10.</span>
+<span class="cmt"> * &lt;p&gt;</span>
+<span class="cmt"> * El número està fixat dins del programa. Per canviar-lo,</span>
+<span class="cmt"> * cal modificar la variable {@code numero}.</span>
 <span class="cmt"> *</span>
 <span class="cmt"> * @author Departament d'Informàtica</span>
 <span class="cmt"> * @version 1.0</span>
 <span class="cmt"> */</span>
 <span class="kw">public</span> <span class="kw">class</span> <span class="cls">TaulaMultiplicar</span> {
 
+    <span class="cmt">/**</span>
+<span class="cmt">     * Punt d'entrada del programa.</span>
+<span class="cmt">     *</span>
+<span class="cmt">     * @param args no s'utilitzen</span>
+<span class="cmt">     */</span>
     <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="cls">String</span>[] args) {
 
         <span class="kw">int</span> numero = <span class="num">7</span>;
@@ -463,6 +487,40 @@ senar += <span class="num">2</span>;       <span class="cmt">// ✅ saltem els p
 ...
 7 x 10 = 70</pre></div>
 </div>
+<h3 class="sub-title">Crear els comentaris a NetBeans</h3>
+<p style="margin:.6rem 0"><strong>Opció A: a mà, amb ajuda de l'editor.</strong> Escriu <code>/**</code> a sobre de la classe o del mètode i prem <kbd>Enter</kbd>. NetBeans et crea l'esquelet amb els <code>@param</code> ja posats. Només cal omplir el text.</p>
+<p style="margin:.6rem 0"><strong>Opció B: automàtica, amb <em>Tools → Analyze Javadoc</em>.</strong></p>
+<div class="flux"><div class="flux-pas"><strong>1 · Selecciona</strong>El fitxer o el projecte a <em>Projects</em></div><span class="flux-fl">→</span><div class="flux-pas"><strong>2 · Analitza</strong><em>Tools → Analyze Javadoc</em></div><span class="flux-fl">→</span><div class="flux-pas"><strong>3 · Revisa</strong>Finestra <em>Analyzer</em></div><span class="flux-fl">→</span><div class="flux-pas"><strong>4 · Arregla</strong>Marca'ls i prem <em>Fix Selected</em></div></div>
+<p style="margin:.6rem 0">La finestra <em>Analyzer</em> mostra les classes i els mètodes que <strong>no tenen Javadoc</strong> o que el tenen incomplet (per exemple, falta un <code>@param</code>). En prémer <em>Fix Selected</em>, NetBeans hi afegeix els comentaris <code>/** ... */</code> amb totes les etiquetes necessàries.</p>
+<div class="box box-errors"><span class="box-label">⚠️ Compte</span>L'opció automàtica només crea <strong>l'esquelet</strong>. Les descripcions les has d'escriure tu, perquè NetBeans no sap què fa el teu programa.</div>
+<h3 class="sub-title">Generar la documentació</h3>
+<p>Clic dret sobre el projecte → <em>Generate Javadoc</em>. S'obre el navegador amb la documentació.</p>
+<div class="box box-costum"><span class="box-label">💡 Truc</span>Si no et surten l'autor i la versió, fes clic dret sobre el projecte → <em>Properties</em> → <em>Build</em> → <em>Documenting</em> i marca <strong>@author</strong> i <strong>@version</strong>.</div>
+<h3 class="sub-title">Què es veu per pantalla</h3>
+<div class="console"><div class="console-header">🌐 Al navegador</div><pre>Class TaulaMultiplicar
+java.lang.Object
+   └─ TaulaMultiplicar
+──────────────────────────────────────────────────────
+public class TaulaMultiplicar
+
+Mostra la taula de multiplicar d'un número, de l'1 al 10.
+El número està fixat dins del programa. Per canviar-lo,
+cal modificar la variable numero.
+
+Version:  1.0
+Author:   Departament d'Informàtica
+──────────────────────────────────────────────────────
+Method Summary
+static void   main(String[] args)
+              Punt d'entrada del programa.
+──────────────────────────────────────────────────────
+Method Details
+main
+public static void main(String[] args)
+   Punt d'entrada del programa.
+   Parameters:
+      args - no s'utilitzen</pre></div>
+<p><strong>A l'editor de NetBeans:</strong> si passes el ratolí per sobre del nom de la classe o del mètode (o prems <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>Espai</kbd>), surt la mateixa informació en una finestreta.</p>
 <details class="mes"><summary>Per saber-ne més: un exemple més llarg (temps de pas d'una marató)</summary><div class="mes-body">
 <p>Aquest programa ajunta les tres idees: Javadoc, comentaris que expliquen el perquè i una asserció de postcondició.</p>
 <div class="code-block"><span class="cmt">/**</span>
@@ -517,7 +575,8 @@ Meta (42,195 km): 3:30:58</pre></div></div></details>
 <li><strong>Asserció</strong>: <code>assert condició : "missatge";</code> avisa d'errors del programador. Cal activar-la amb <code>-ea</code>.</li>
 <li><strong>Taula de traça</strong>: una columna per variable i una fila per volta.</li>
 <li><strong>Depurador</strong>: breakpoint + <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>F5</kbd> + finestra <em>Variables</em>.</li>
-<li><strong>Comentaris</strong>: Javadoc a la classe i <code>//</code> per explicar el perquè.</li>
+<li><strong>Comentaris</strong>: Javadoc (<code>/** ... */</code>) a la classe i als mètodes, i <code>//</code> per explicar el perquè.</li>
+<li><strong>Javadoc a NetBeans</strong>: <code>/**</code> + <kbd>Enter</kbd> o <em>Tools → Analyze Javadoc → Fix Selected</em> per crear-los, i <em>Generate Javadoc</em> per obtenir la pàgina web.</li>
 </ul></div>
 </section>
 <section class="section" id="exercicis">
