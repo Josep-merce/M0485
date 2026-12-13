@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exemples de proves — AEA1 · M0485</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --hero-bg:   #1a1114;
+      --hero-line: #c0392b;
+      --accent:    #e74c3c;
+      --accent-bg: #fdecea;
+      --green:     #16a34a;
+      --green-bg:  #dcfce7;
+      --green-txt: #15803d;
+      --text:      #1a1a1a;
+      --text-soft: #666;
+      --text-hero: #f0ece8;
+      --text-hero-sub: #a89f9a;
+      --border:    #e8e8e8;
+      --bg:        #ffffff;
+      --radius:    14px;
+      --shadow:    0 1px 4px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.06);
+      --shadow-h:  0 4px 8px rgba(0,0,0,.08), 0 8px 28px rgba(0,0,0,.10);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; min-height:100vh; display:flex; flex-direction:column; }
+
+    /* Hero */
+    .hero { background:var(--hero-bg); padding:3.5rem 3rem 3rem; border-bottom:3px solid var(--hero-line); }
+    .hero-eyebrow { font-size:.72rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--text-hero-sub); margin-bottom:1rem; }
+    .hero h1 { font-family:'Playfair Display',Georgia,serif; font-size:clamp(2rem,4.5vw,3rem); font-weight:700; color:var(--text-hero); line-height:1.15; margin-bottom:1rem; }
+    .hero p { color:var(--text-hero-sub); font-size:1rem; max-width:560px; line-height:1.65; }
+
+    /* Breadcrumb */
+    .breadcrumb { background:#fafafa; border-bottom:1px solid var(--border); padding:.65rem 2rem; font-size:.82rem; color:var(--text-soft); }
+    .breadcrumb a { color:var(--accent); text-decoration:none; font-weight:500; }
+    .breadcrumb a:hover { text-decoration:underline; }
+    .breadcrumb span { margin:0 .4rem; color:#ccc; }
+
+    /* Main */
+    main { flex:1; max-width:1000px; width:100%; margin:0 auto; padding:3.5rem 2rem; }
+    .prova { margin-bottom:3rem; }
+    .section-intro { margin-bottom:1.5rem; }
+    .section-intro h2 { font-family:'Playfair Display',Georgia,serif; font-size:1.6rem; font-weight:700; color:var(--text); margin-bottom:.4rem; }
+    .section-intro p  { font-size:.92rem; color:var(--text-soft); max-width:680px; }
+
+    /* Parella de targetes: enunciat | solució */
+    .pair { display:grid; grid-template-columns:1fr 1fr; gap:1.1rem; }
+    .card { position:relative; background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:1.4rem 1.4rem 1.1rem; display:flex; flex-direction:column; gap:.4rem; text-decoration:none; color:inherit; box-shadow:var(--shadow); transition:box-shadow .18s,transform .18s; overflow:hidden; }
+    .card:hover { box-shadow:var(--shadow-h); transform:translateY(-3px); }
+    .card:focus-visible { outline:3px solid #3b82f6; outline-offset:2px; }
+    .card-badge { display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; background:var(--accent-bg); color:var(--accent); border-radius:8px; font-size:1.05rem; margin-bottom:.3rem; }
+    .card-title { font-size:1rem; font-weight:700; color:var(--text); line-height:1.3; }
+    .card-desc  { font-size:.84rem; color:var(--text-soft); line-height:1.55; flex:1; }
+    .card-footer { display:flex; align-items:center; justify-content:space-between; margin-top:.6rem; padding-top:.6rem; border-top:1px solid var(--border); }
+    .card-criteri { font-size:.74rem; color:var(--text-soft); }
+    .card-link { font-size:.84rem; font-weight:600; color:var(--accent); }
+
+    /* Targeta de solució: franja verda a dalt */
+    .card.solucio { border-color:#bbf7d0; }
+    .card.solucio::before { content:""; position:absolute; top:0; left:0; right:0; height:8px; background:var(--green); }
+    .card.solucio .card-badge { background:var(--green-bg); color:var(--green-txt); }
+    .card.solucio .card-link { color:var(--green-txt); }
+
+    /* Footer */
+    footer { background:var(--hero-bg); color:var(--text-hero-sub); text-align:center; padding:1.4rem; font-size:.82rem; }
+
+    @media(max-width:640px){ .hero{padding:2.5rem 1.5rem 2rem;} main{padding:2rem 1rem;} .breadcrumb{padding:.65rem 1rem;} .pair{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="hero-eyebrow">Cicle DAW · Desenvolupament d'Aplicacions Web</p>
+  <h1>Exemples de proves</h1>
+  <p>Proves de l'AEA1 amb el seu enunciat i la solució. Intenta fer la prova abans de mirar la solució.</p>
+</header>
+
+<nav class="breadcrumb" aria-label="Ruta de navegació">
+  <a href="../index.html">M0485 Programació</a>
+  <span>›</span>
+  <a href="../aea1.html">AEA1 — Programació estructurada</a>
+  <span>›</span>
+  Exemples de proves
+</nav>
+
+<main>
+
+  <section class="prova">
+    <div class="section-intro">
+      <h2>Prova AEA1 · Curs 2026/2027</h2>
+      <p>RA1 i RA3, programació estructurada en Java. 20 punts: el sensor de temperatura del CPD (10) i cinc exercicis curts (10).</p>
+    </div>
+
+    <div class="pair">
+      <a class="card" href="docs/Prova_AEA1_M0485_26_27_Enunciat.pdf" target="_blank" rel="noopener">
+        <span class="card-badge">📄</span>
+        <span class="card-title">Enunciat</span>
+        <span class="card-desc">Sensor de temperatura del CPD, temps de descàrrega, qualificació, triangle de números, depuració de la suma de xifres i assercions al factorial.</span>
+        <div class="card-footer">
+          <span class="card-criteri">PDF · 6 pàgines</span>
+          <span class="card-link">Obrir PDF →</span>
+        </div>
+      </a>
+
+      <a class="card solucio" href="docs/Prova_AEA1_M0485_26_27_Solucionari.pdf" target="_blank" rel="noopener">
+        <span class="card-badge">✅</span>
+        <span class="card-title">Solució</span>
+        <span class="card-desc">Codi resolt de cada exercici, taula de traça, respostes esperades i criteris de correcció amb la puntuació de cada apartat.</span>
+        <div class="card-footer">
+          <span class="card-criteri">PDF · 13 pàgines</span>
+          <span class="card-link">Obrir PDF →</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Institut La Mercè · Formació Professional &nbsp;·&nbsp; Cicle DAW · Mòdul M0485 Programació
+</footer>
+
+</body>
+</html>
