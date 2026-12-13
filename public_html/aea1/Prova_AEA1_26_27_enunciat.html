@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prova AEA1 enunciat · M0485</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --hero-bg:   #1a1114;
+      --hero-line: #c0392b;
+      --accent:    #e74c3c;
+      --accent-bg: #fdecea;
+      --text:      #1a1a1a;
+      --text-soft: #666;
+      --text-hero: #f0ece8;
+      --text-hero-sub: #a89f9a;
+      --border:    #e8e8e8;
+      --bg:        #ffffff;
+      --surface:   #fafafa;
+      --radius:    14px;
+      --shadow:    0 1px 4px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.06);
+      /* Pissarra (solució) */
+      --board:       #1f3a2c;
+      --board-2:     #24432f;
+      --board-edge:  #8b5a2b;
+      --chalk:       #eef2ea;
+      --chalk-soft:  #b9c8b6;
+      --chalk-yellow:#f5e27a;
+      --chalk-pink:  #f4a7b9;
+      --chalk-blue:  #a8d8f0;
+      --stamp:       #d62828;
+      /* Terminal */
+      --term-bg:   #16181d;
+      --term-text: #d7dae0;
+      --term-in:   #7ee787;
+      --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; min-height:100vh; display:flex; flex-direction:column; }
+
+    /* Hero */
+    .hero { background:var(--hero-bg); padding:3.5rem 3rem 3rem; border-bottom:3px solid var(--hero-line); }
+    .hero-eyebrow { font-size:.72rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--text-hero-sub); margin-bottom:1rem; }
+    .hero h1 { font-family:'Playfair Display',Georgia,serif; font-size:clamp(2rem,4.5vw,3rem); font-weight:700; color:var(--text-hero); line-height:1.15; margin-bottom:1rem; }
+    .hero p { color:var(--text-hero-sub); font-size:1rem; max-width:620px; line-height:1.65; }
+
+    /* Breadcrumb */
+    .breadcrumb { background:#fafafa; border-bottom:1px solid var(--border); padding:.65rem 2rem; font-size:.82rem; color:var(--text-soft); }
+    .breadcrumb a { color:var(--accent); text-decoration:none; font-weight:500; }
+    .breadcrumb a:hover { text-decoration:underline; }
+    .breadcrumb span { margin:0 .4rem; color:#ccc; }
+
+    main { flex:1; max-width:1000px; width:100%; margin:0 auto; padding:3rem 2rem; }
+
+    /* Info de la prova */
+    .info { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; margin-bottom:1.5rem; }
+    .info-box { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1rem 1.2rem; font-size:.88rem; }
+    .info-box strong { display:block; font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-bottom:.25rem; }
+    .regles { background:var(--accent-bg); border-left:4px solid var(--accent); border-radius:0 var(--radius) var(--radius) 0; padding:1rem 1.2rem; font-size:.9rem; margin-bottom:1.5rem; }
+    .regles code { font-family:var(--mono); font-size:.85em; background:#fff; padding:.05rem .35rem; border-radius:4px; }
+
+    /* Barra d'eines */
+    .toolbar { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin-bottom:2rem; }
+    .btn { display:inline-flex; align-items:center; gap:.45rem; font:inherit; font-size:.85rem; font-weight:600; padding:.55rem 1rem; border-radius:10px; border:1px solid var(--border); background:#fff; color:var(--text); cursor:pointer; text-decoration:none; transition:transform .15s, box-shadow .15s; }
+    .btn:hover { transform:translateY(-1px); box-shadow:var(--shadow); }
+    .btn:focus-visible { outline:3px solid #3b82f6; outline-offset:2px; }
+    .btn.board { background:var(--board); color:var(--chalk); border-color:var(--board); }
+    .toolbar .sep { flex:1; }
+
+    /* Índex */
+    .index { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:2.5rem; }
+    .index a { font-size:.8rem; font-weight:600; text-decoration:none; color:var(--accent); background:var(--accent-bg); padding:.3rem .7rem; border-radius:999px; }
+    .index a:hover { background:#fbd5d0; }
+
+    h2.part { font-family:'Playfair Display',Georgia,serif; font-size:1.6rem; margin:2.5rem 0 .4rem; }
+    p.part-desc { color:var(--text-soft); font-size:.92rem; margin-bottom:1.2rem; }
+
+    /* Targeta d'exercici (enunciat) */
+    .ex { border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); margin-bottom:2rem; overflow:hidden; background:#fff; scroll-margin-top:1rem; }
+    .ex-head { display:flex; align-items:center; gap:.9rem; padding:1.1rem 1.4rem; border-bottom:1px solid var(--border); background:linear-gradient(90deg,#fff 0%,#fff7f6 100%); }
+    .ex-badge { flex:none; display:inline-flex; align-items:center; justify-content:center; min-width:44px; height:40px; padding:0 .5rem; background:var(--accent-bg); color:var(--accent); border-radius:9px; font-size:.82rem; font-weight:700; }
+    .ex-title { font-size:1.08rem; font-weight:700; line-height:1.3; }
+    .ex-class { font-size:.8rem; color:var(--text-soft); }
+    .ex-class code { font-family:var(--mono); color:var(--text); }
+    .ex-pts { margin-left:auto; flex:none; font-size:.75rem; font-weight:700; color:#fff; background:var(--accent); padding:.25rem .65rem; border-radius:999px; }
+    .ex-body { padding:1.2rem 1.4rem 1.4rem; font-size:.92rem; }
+    .ex-body p { margin-bottom:.7rem; }
+    .ex-body .context { font-style:italic; color:#444; }
+    .ex-body ol, .ex-body ul { padding-left:1.3rem; margin-bottom:.8rem; }
+    .ex-body li { margin-bottom:.35rem; }
+    .ex-body li ul { margin-top:.25rem; margin-bottom:.2rem; }
+    .ex-body code { font-family:var(--mono); font-size:.84em; background:#f3f3f3; padding:.05rem .3rem; border-radius:4px; }
+    h3.sub { font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; color:var(--text-soft); margin:1.1rem 0 .5rem; }
+
+    pre.code { font-family:var(--mono); font-size:.8rem; line-height:1.55; background:#f6f6f6; border:1px solid var(--border); border-radius:10px; padding:1rem 1.1rem; overflow-x:auto; margin-bottom:1rem; }
+    pre.code .c { color:#6a737d; font-style:italic; }
+    pre.code .s { color:#0a7d33; }
+    pre.code .k { color:#b3261e; font-weight:600; }
+    pre.code .n { color:#1d4ed8; }
+
+    /* Exemples d'execució (terminal) */
+    .runs { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:.8rem; margin-bottom:.5rem; }
+    .run { background:var(--term-bg); border-radius:10px; overflow:hidden; }
+    .run-head { display:flex; align-items:center; gap:.35rem; padding:.45rem .75rem; background:#23262d; font-size:.72rem; color:#9aa1ad; font-weight:600; }
+    .run-head i { width:9px; height:9px; border-radius:50%; background:#ff5f57; display:inline-block; }
+    .run-head i:nth-child(2){ background:#febc2e; } .run-head i:nth-child(3){ background:#28c840; margin-right:.4rem; }
+    .run pre { font-family:var(--mono); font-size:.75rem; line-height:1.5; color:var(--term-text); padding:.7rem .85rem .85rem; white-space:pre-wrap; word-break:break-word; }
+    .run pre b { color:var(--term-in); font-weight:600; }
+    .run pre em { color:#ff8b7b; font-style:normal; }
+
+    /* Botó destapar */
+    .reveal-wrap { padding:0 1.4rem 1.4rem; }
+    .btn-reveal { display:inline-flex; align-items:center; gap:.5rem; font:inherit; font-size:.88rem; font-weight:600; color:var(--chalk); background:var(--board); border:2px dashed var(--chalk-soft); padding:.65rem 1.2rem; border-radius:10px; cursor:pointer; transition:transform .15s, background .15s; }
+    .btn-reveal:hover { background:var(--board-2); transform:translateY(-1px); }
+    .btn-reveal:focus-visible { outline:3px solid #3b82f6; outline-offset:2px; }
+    .btn-reveal .lock { font-size:1rem; }
+
+    /* Solució: pissarra */
+    .board { display:none; position:relative; margin-top:1rem; border:10px solid var(--board-edge); border-radius:12px;
+      background:
+        radial-gradient(ellipse at 20% 10%, rgba(255,255,255,.06), transparent 50%),
+        radial-gradient(ellipse at 80% 90%, rgba(255,255,255,.04), transparent 55%),
+        var(--board);
+      color:var(--chalk); box-shadow:inset 0 0 40px rgba(0,0,0,.35), 0 6px 18px rgba(0,0,0,.18); padding:1.4rem 1.4rem 1.2rem; overflow:hidden; }
+    .board.open { display:block; animation:boardIn .35s ease-out; }
+    .board::after { content:""; position:absolute; left:0; right:0; bottom:0; height:8px; background:linear-gradient(#6d4520,#5a3818); opacity:.9; }
+    @keyframes boardIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:none; } }
+    .board-title { font-family:'Permanent Marker',cursive; font-size:1.25rem; color:var(--chalk-yellow); letter-spacing:.03em; margin-bottom:.8rem; }
+    .board p, .board li { font-size:.88rem; color:var(--chalk); }
+    .board p { margin-bottom:.7rem; }
+    .board strong { color:var(--chalk-yellow); }
+    .board code { font-family:var(--mono); font-size:.84em; background:rgba(255,255,255,.08); padding:.05rem .3rem; border-radius:4px; color:var(--chalk); }
+
+    .board pre.code { background:rgba(0,0,0,.22); border:1px dashed rgba(238,242,234,.25); color:var(--chalk); }
+    .board pre.code .c { color:var(--chalk-yellow); font-style:normal; }
+    .board pre.code .s { color:var(--chalk-pink); }
+    .board pre.code .k { color:var(--chalk-blue); font-weight:600; }
+    .board pre.code .n { color:#ffd6a5; }
+    .board pre.code .fix { background:rgba(214,40,40,.28); outline:1px solid rgba(255,140,140,.5); border-radius:3px; }
+
+    /* Segell CORREGIT */
+    .stamp { position:absolute; top:1rem; right:1.2rem; z-index:2; font-family:'Permanent Marker',cursive; font-size:1.25rem; color:var(--stamp); border:4px double var(--stamp); border-radius:8px; padding:.15rem .7rem; transform:rotate(-12deg); background:rgba(255,255,255,.88); letter-spacing:.06em; pointer-events:none; opacity:0;
+      -webkit-mask-image: radial-gradient(circle at 30% 40%, #000 60%, rgba(0,0,0,.75) 100%); mask-image: radial-gradient(circle at 30% 40%, #000 60%, rgba(0,0,0,.75) 100%); }
+    .board.open .stamp { animation:stamp .45s cubic-bezier(.2,1.6,.4,1) .2s forwards; }
+    @keyframes stamp { 0% { opacity:0; transform:rotate(-12deg) scale(2.6); } 70% { opacity:1; transform:rotate(-12deg) scale(.92); } 100% { opacity:.92; transform:rotate(-12deg) scale(1); } }
+
+    /* Graella de puntuació */
+    .score { margin:1rem 0 .6rem; border-top:2px dashed rgba(238,242,234,.3); padding-top:.9rem; }
+    .score h4 { font-family:'Permanent Marker',cursive; font-weight:400; font-size:1rem; color:var(--chalk-yellow); margin-bottom:.6rem; }
+    .score-row { display:grid; grid-template-columns:minmax(110px,170px) 1fr 44px; gap:.3rem .8rem; align-items:center; padding:.45rem 0; border-bottom:1px dotted rgba(238,242,234,.18); }
+    .score-row:last-child { border-bottom:none; }
+    .score-name { font-size:.84rem; font-weight:600; }
+    .score-bar { height:10px; border-radius:6px; background:rgba(255,255,255,.1); overflow:hidden; }
+    .score-bar span { display:block; height:100%; width:0; border-radius:6px; background:repeating-linear-gradient(45deg,var(--chalk) 0 6px,#d9e2d5 6px 12px); transition:width .8s ease-out .35s; }
+    .score-pts { font-family:var(--mono); font-size:.82rem; color:var(--chalk-yellow); text-align:right; }
+    .score-what { grid-column:1 / -1; font-size:.78rem; color:var(--chalk-soft); line-height:1.5; }
+    .score-what code { font-size:.95em; }
+
+    /* Notes del professor */
+    .note { background:rgba(245,226,122,.12); border-left:3px solid var(--chalk-yellow); padding:.65rem .9rem; border-radius:0 8px 8px 0; margin:.8rem 0; font-size:.86rem; }
+    .note.warn { background:rgba(244,167,185,.12); border-left-color:var(--chalk-pink); }
+
+    /* Taula de traça */
+    .trace { width:100%; border-collapse:collapse; font-family:var(--mono); font-size:.8rem; margin:.4rem 0 .9rem; }
+    .ex-body .trace th, .ex-body .trace td { border:1px solid var(--border); padding:.35rem .6rem; text-align:center; }
+    .board .trace th, .board .trace td { border:1px solid rgba(238,242,234,.3); padding:.35rem .6rem; text-align:center; }
+    .board .trace th { color:var(--chalk-yellow); font-family:'Inter',sans-serif; font-weight:600; }
+
+    /* Apunts */
+    .apunts { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1rem; }
+    .apunts h4 { font-size:.8rem; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); margin-bottom:.4rem; }
+    .apunts pre.code { margin-bottom:0; font-size:.76rem; }
+
+    footer { background:var(--hero-bg); color:var(--text-hero-sub); text-align:center; padding:1.4rem; font-size:.82rem; }
+
+    @media (max-width:640px){
+      .hero{padding:2.5rem 1.5rem 2rem;} main{padding:2rem 1rem;} .breadcrumb{padding:.65rem 1rem;}
+      .ex-head{flex-wrap:wrap;} .ex-pts{margin-left:0;} .ex-body,.reveal-wrap{padding-left:1rem;padding-right:1rem;}
+      .board{padding:1.1rem 1rem; border-width:7px;} .stamp{font-size:1rem; top:.6rem; right:.6rem;}
+      .score-row{grid-template-columns:1fr 44px;} .score-bar{grid-column:1 / -1; grid-row:2;}
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html{scroll-behavior:auto;} .board.open, .board.open .stamp { animation:none; opacity:1; } .board.open .stamp{opacity:.92;} .score-bar span{transition:none;}
+    }
+    @media print {
+      .toolbar, .btn-reveal, .index { display:none !important; }
+      .board { display:block !important; }
+      .board .stamp { opacity:.92; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="hero-eyebrow">Cicle DAW · M0485 Programació · Curs 2026/2027</p>
+  <h1>Prova AEA1 · Enunciat</h1>
+  <p>RA1 i RA3, programació estructurada en Java. Prova d'exemple del curs 2026/2027: fes-la com si fos l'examen i després comprova-la amb la solució.</p>
+</header>
+
+<nav class="breadcrumb" aria-label="Ruta de navegació">
+  <a href="../index.html">M0485 Programació</a>
+  <span>›</span>
+  <a href="../aea1.html">AEA1 — Programació estructurada</a>
+  <span>›</span>
+  Exemple de prova
+</nav>
+
+<main>
+
+  <div class="info">
+    <div class="info-box"><strong>Puntuació</strong>20 punts: Exercici 1 (10) + Exercici 2, 5 apartats (10)</div>
+    <div class="info-box"><strong>Bones pràctiques</strong>1 punt per exercici: claredat, noms, constants, comentaris i sintaxi</div>
+    <div class="info-box"><strong>Lliurament</strong>Projecte Maven <code style="font-family:var(--mono);font-size:.85em">Nom_Cognom_AEA1</code>, una classe per exercici, en <code style="font-family:var(--mono);font-size:.85em">.zip</code> al Moodle</div>
+  </div>
+
+  <div class="regles">
+    ⚠️ <strong>No es poden fer servir</strong> <code>break</code> <strong>ni</strong> <code>continue</code>.
+  </div>
+
+  <div class="toolbar">
+    <span class="sep"></span>
+    <a class="btn board" href="Prova_AEA1_26_27_solucio.html">✅ Veure la solució</a>
+    <a class="btn" href="docs/Prova_AEA1_M0485_26_27_Enunciat.pdf" target="_blank" rel="noopener">📄 Enunciat (PDF)</a>
+  </div>
+
+  <nav class="index" aria-label="Exercicis">
+    <a href="#ex1">Ex. 1 · Sensor CPD</a>
+    <a href="#ex21">2.1 · Temps de descàrrega</a>
+    <a href="#ex22">2.2 · Qualificació</a>
+    <a href="#ex23">2.3 · Triangle</a>
+    <a href="#ex24">2.4 · Suma de xifres</a>
+    <a href="#ex25">2.5 · Assercions</a>
+    <a href="#apunts">Apunts Java</a>
+  </nav>
+
+  <!-- ============================ EXERCICI 1 ============================ -->
+  <h2 class="part">Exercici 1</h2>
+
+  <article class="ex" id="ex1">
+    <header class="ex-head">
+      <span class="ex-badge">Ex.1</span>
+      <div>
+        <div class="ex-title">Sensor de temperatura del CPD</div>
+        <div class="ex-class">Classe a lliurar: <code>SensorCPD.java</code></div>
+      </div>
+      <span class="ex-pts">10 punts</span>
+    </header>
+    <div class="ex-body">
+      <p class="context"><strong>Context:</strong> El CPD de l'institut té un sensor de temperatura que dona lectures en graus enters. Un tècnic les copia a mà al programa i de vegades s'equivoca. El programa ha d'analitzar les lectures i descartar les que no són correctes. El sensor només pot mesurar entre <strong>−10 i 60 °C</strong>, i una lectura es considera <strong>crítica</strong> si és de <strong>35 °C o més</strong>.</p>
+
+      <h3 class="sub">Funcionalitats a implementar</h3>
+      <ol>
+        <li><strong>Lectura amb sentinella (1,5 punts):</strong>
+          <ul><li>Demanar lectures fins que l'usuari escrigui <code>fi</code> (en majúscules o minúscules). No se sap per endavant quantes lectures hi haurà.</li></ul></li>
+        <li><strong>Control d'errors (2 punts):</strong>
+          <ul>
+            <li>Si el text no és un número enter, mostrar un missatge d'error. La lectura no compta.</li>
+            <li>Si el número és fora del rang del sensor, cal llançar una <code>IllegalArgumentException</code> amb <code>throw</code> i capturar-la. Tampoc compta.</li>
+            <li>Les lectures errònies s'han de <strong>comptar</strong> a part.</li>
+          </ul></li>
+        <li><strong>Mitjana (1,5 punts):</strong>
+          <ul>
+            <li>Mostrar quantes lectures vàlides i quantes descartades hi ha hagut.</li>
+            <li>Calcular la <strong>mitjana</strong> de les lectures vàlides sense perdre els decimals i mostrar-la amb un decimal. Si no hi ha cap lectura vàlida, indicar-ho amb un missatge.</li>
+            <li>Afegir una <strong>asserció</strong> que comprovi que la mitjana és dins del rang del sensor.</li>
+          </ul></li>
+        <li><strong>Temperatura màxima (2 punts):</strong>
+          <ul><li>Trobar la temperatura més alta i mostrar en quina lectura vàlida s'ha produït.</li></ul></li>
+        <li><strong>Cerca de la primera lectura crítica (2 punts):</strong>
+          <ul><li>Mostrar el número de la <strong>primera</strong> lectura crítica, o indicar que no n'hi ha cap. Cal fer servir una variable <code>boolean</code>.</li></ul></li>
+        <li><strong>Bones pràctiques (1 punt):</strong> noms de variables significatius, constants (cap número “màgic” dins del codi), comentaris a cada bloc, Javadoc de la classe i sintaxi correcta.</li>
+      </ol>
+
+      <h3 class="sub">Exemples d'execució</h3>
+      <div class="runs">
+        <div class="run"><div class="run-head"><i></i><i></i><i></i>Execució 1</div>
+<pre>Lectura 1 (fi per acabar):
+<b>&gt; 22</b>
+Lectura 2 (fi per acabar):
+<b>&gt; 24</b>
+Lectura 3 (fi per acabar):
+<b>&gt; trenta</b>
+<em>Error: 'trenta' no és un nombre enter.</em>
+Lectura 3 (fi per acabar):
+<b>&gt; 29</b>
+Lectura 4 (fi per acabar):
+<b>&gt; 75</b>
+<em>Error: Lectura fora del rang del sensor (-10 a 60).</em>
+Lectura 4 (fi per acabar):
+<b>&gt; 36</b>
+Lectura 5 (fi per acabar):
+<b>&gt; 18</b>
+Lectura 6 (fi per acabar):
+<b>&gt; 38</b>
+Lectura 7 (fi per acabar):
+<b>&gt; fi</b>
+-----------------------------------
+Lectures vàlides: 6
+Lectures descartades: 2
+Mitjana: 27.8 °C
+Màxima: 38 °C (lectura 6)
+ALERTA: primera lectura crítica a la lectura 4</pre></div>
+        <div class="run"><div class="run-head"><i></i><i></i><i></i>Execució 2 (cap lectura crítica)</div>
+<pre>Lectura 1 (fi per acabar):
+<b>&gt; 20</b>
+Lectura 2 (fi per acabar):
+<b>&gt; 31</b>
+Lectura 3 (fi per acabar):
+<b>&gt; 26</b>
+Lectura 4 (fi per acabar):
+<b>&gt; fi</b>
+-----------------------------------
+Lectures vàlides: 3
+Lectures descartades: 0
+Mitjana: 25.7 °C
+Màxima: 31 °C (lectura 2)
+Cap lectura crítica.</pre></div>
+        <div class="run"><div class="run-head"><i></i><i></i><i></i>Execució 3 (cap lectura vàlida)</div>
+<pre>Lectura 1 (fi per acabar):
+<b>&gt; hola</b>
+<em>Error: 'hola' no és un nombre enter.</em>
+Lectura 1 (fi per acabar):
+<b>&gt; -15</b>
+<em>Error: Lectura fora del rang del sensor (-10 a 60).</em>
+Lectura 1 (fi per acabar):
+<b>&gt; FI</b>
+-----------------------------------
+Lectures vàlides: 0
+Lectures descartades: 2
+No hi ha lectures vàlides per analitzar.</pre></div>
+      </div>
+    </div>
+
+  </article>
+
+  <!-- ============================ EXERCICI 2 ============================ -->
+  <h2 class="part">Exercici 2: exercicis curts</h2>
+  <p class="part-desc">Cada apartat val <strong>2 punts</strong>, dels quals 0,2 són de bones pràctiques (1 punt en total). Cada apartat es lliura en una classe diferent dins del mateix projecte.</p>
+
+  <!-- 2.1 -->
+  <article class="ex" id="ex21">
+    <header class="ex-head">
+      <span class="ex-badge">2.1</span>
+      <div>
+        <div class="ex-title">Temps de descàrrega</div>
+        <div class="ex-class">Classe a lliurar: <code>TempsDescarrega.java</code></div>
+      </div>
+      <span class="ex-pts">2 punts</span>
+    </header>
+    <div class="ex-body">
+      <p class="context"><strong>Context:</strong> Vols saber quant trigarà a baixar-se una imatge ISO. Les mides dels fitxers es donen en megabytes (MB) i la velocitat de la connexió, en megabits per segon (Mbps). Recorda que <strong>1 byte = 8 bits</strong>.</p>
+      <ul>
+        <li>Llegir la mida del fitxer (MB) i la velocitat (Mbps), totes dues com a nombres enters.</li>
+        <li>Mostrar el <strong>temps exacte</strong> en segons, amb decimals. Compte amb la divisió entera.</li>
+        <li>Mostrar el <strong>temps aproximat</strong> en hores, minuts i segons fent servir només operacions entre enters (<code>/</code> i <code>%</code>).</li>
+        <li>Fer servir constants per als valors fixos (8, 60, 3600).</li>
+      </ul>
+      <div class="runs">
+        <div class="run"><div class="run-head"><i></i><i></i><i></i>Execució 1</div>
+<pre>Mida del fitxer (MB):
+<b>&gt; 5000</b>
+Velocitat de la connexió (Mbps):
+<b>&gt; 6</b>
+Temps exacte: 6666.666666666667 s
+Temps aproximat: 1 h 51 min 6 s</pre></div>
+        <div class="run"><div class="run-head"><i></i><i></i><i></i>Execució 2</div>
+<pre>Mida del fitxer (MB):
+<b>&gt; 4500</b>
+Velocitat de la connexió (Mbps):
+<b>&gt; 100</b>
+Temps exacte: 360.0 s
+Temps aproximat: 0 h 6 min 0 s</pre></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 2.2 -->
+  <article class="ex" id="ex22">
+    <header class="ex-head">
+      <span class="ex-badge">2.2</span>
+      <div>
+        <div class="ex-title">Qualificació</div>
+        <div class="ex-class">Classe a lliurar: <code>Qualificacio.java</code></div>
+      </div>
+      <span class="ex-pts">2 punts</span>
+    </header>
+    <div class="ex-body">
+      <ul>
+        <li>Llegir una nota amb decimals. Si no és entre 0 i 10, mostrar un missatge d'error i no fer res més. <strong>Atenció:</strong> si llegeixes amb <code>nextDouble()</code>, en un ordinador configurat en català o castellà cal escriure la nota amb coma (<code>6,8</code>).</li>
+        <li>Convertir la nota a enter amb un <strong>casting</strong> i triar la qualificació amb un <code>switch</code>: 0–4 <strong>Insuficient</strong>, 5 <strong>Suficient</strong>, 6 <strong>Bé</strong>, 7–8 <strong>Notable</strong>, 9–10 <strong>Excel·lent</strong>.</li>
+        <li>Mostrar entre parèntesis si està <strong>Aprovat</strong> o <strong>Suspès</strong> fent servir l'<strong>operador ternari</strong> (s'aprova amb un 5 o més).</li>
+      </ul>
+      <div class="runs">
+        <div class="run"><div class="run-head"><i></i><i></i><i></i>Execució 1</div>
+<pre>Introdueix la nota (0 a 10):
+<b>&gt; 6.8</b>
+Qualificació: Bé (Aprovat)</pre></div>
+        <div class="run"><div class="run-head"><i></i><i></i><i></i>Execució 2</div>
+<pre>Introdueix la nota (0 a 10):
+<b>&gt; 4.9</b>
+Qualificació: Insuficient (Suspès)</pre></div>
+        <div class="run"><div class="run-head"><i></i><i></i><i></i>Execució 3</div>
+<pre>Introdueix la nota (0 a 10):
+<b>&gt; 11</b>
+<em>Error: la nota ha d'estar entre 0 i 10.</em></pre></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 2.3 -->
+  <article class="ex" id="ex23">
+    <header class="ex-head">
+      <span class="ex-badge">2.3</span>
+      <div>
+        <div class="ex-title">Triangle de números</div>
+        <div class="ex-class">Classe a lliurar: <code>Triangle.java</code></div>
+      </div>
+      <span class="ex-pts">2 punts</span>
+    </header>
+    <div class="ex-body">
+      <ul>
+        <li>Demanar l'altura del triangle i <strong>tornar-la a demanar</strong> fins que sigui un valor entre 1 i 9.</li>
+        <li>Dibuixar el triangle amb <strong>dos bucles imbricats</strong>: la fila <em>n</em> mostra els números de l'1 fins a <em>n</em>, separats per un espai.</li>
+      </ul>
+      <div class="runs">
+        <div class="run"><div class="run-head"><i></i><i></i><i></i>Execució 1</div>
+<pre>Altura del triangle (1 a 9):
+<b>&gt; 12</b>
+Altura del triangle (1 a 9):
+<b>&gt; 0</b>
+Altura del triangle (1 a 9):
+<b>&gt; 4</b>
+1
+1 2
+1 2 3
+1 2 3 4</pre></div>
+        <div class="run"><div class="run-head"><i></i><i></i><i></i>Execució 2</div>
+<pre>Altura del triangle (1 a 9):
+<b>&gt; 3</b>
+1
+1 2
+1 2 3</pre></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 2.4 -->
+  <article class="ex" id="ex24">
+    <header class="ex-head">
+      <span class="ex-badge">2.4</span>
+      <div>
+        <div class="ex-title">Depuració: suma de xifres</div>
+        <div class="ex-class">Classe a lliurar: <code>SumaXifres.java</code> (el codi és al Moodle)</div>
+      </div>
+      <span class="ex-pts">2 punts</span>
+    </header>
+    <div class="ex-body">
+      <p>Aquest programa hauria de mostrar quantes xifres té un enter positiu i quant sumen. Amb l'entrada <strong>4072</strong> hauria de donar 4 xifres i suma 13, però no ho fa:</p>
+<pre class="code java">import java.util.Scanner;
+
+public class SumaXifres {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Introdueix un enter positiu: ");
+        int n = sc.nextInt();
+        int suma = 0;
+        int xifres = 0;
+        while (n &gt; 9) {
+            suma = n % 10;
+            n = n / 10;
+            xifres++;
+        }
+        System.out.println("Nombre de xifres: " + xifres);
+        System.out.println("Suma de les xifres: " + suma);
+        sc.close();
+    }
+}</pre>
+      <ul>
+        <li><strong>(1 punt)</strong> Fes la <strong>taula de traça</strong> del programa original amb l'entrada 4072 (columnes n a l'inici, <code>suma</code>, n al final i <code>xifres</code>) i escriu què mostra per pantalla. Posa-la com a comentari al final de la classe. Pots fer servir el depurador de NetBeans.</li>
+        <li><strong>(1 punt)</strong> Troba els <strong>dos errors</strong> i corregeix-los. Afegeix un comentari <code>//</code> a cada línia corregida explicant per què era incorrecta.</li>
+      </ul>
+      <div class="runs">
+        <div class="run"><div class="run-head"><i></i><i></i><i></i>Execució 1 (programa corregit)</div>
+<pre>Introdueix un enter positiu:
+<b>&gt; 4072</b>
+Nombre de xifres: 4
+Suma de les xifres: 13</pre></div>
+        <div class="run"><div class="run-head"><i></i><i></i><i></i>Execució 2 (programa corregit)</div>
+<pre>Introdueix un enter positiu:
+<b>&gt; 9</b>
+Nombre de xifres: 1
+Suma de les xifres: 9</pre></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 2.5 -->
+  <article class="ex" id="ex25">
+    <header class="ex-head">
+      <span class="ex-badge">2.5</span>
+      <div>
+        <div class="ex-title">Assercions i documentació</div>
+        <div class="ex-class">Classe a lliurar: <code>Factorial.java</code> (el codi és al Moodle)</div>
+      </div>
+      <span class="ex-pts">2 punts</span>
+    </header>
+    <div class="ex-body">
+      <p>Aquest programa calcula el factorial d'un enter. Funciona, però no està documentat ni protegit contra errors de desenvolupament:</p>
+<pre class="code java">import java.util.Scanner;
+
+public class Factorial {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Introdueix un enter (0 a 20): ");
+        int n = sc.nextInt();
+        long factorial = 1;
+        for (int i = 2; i &lt;= n; i++) {
+            factorial *= i;
+        }
+        System.out.println(n + "! = " + factorial);
+        sc.close();
+    }
+}</pre>
+      <ul>
+        <li><strong>(0,6 punts)</strong> Afegeix el <strong>Javadoc</strong> de la classe (<code>@author</code> i <code>@version</code>), comentaris que expliquin el <em>perquè</em> del codi i una constant <code>N_MAX = 20</code>.</li>
+        <li><strong>(0,8 punts)</strong> Afegeix una <strong>asserció de precondició</strong>, que comprovi que <code>n</code> és entre 0 i <code>N_MAX</code>, i una <strong>de postcondició</strong>, que comprovi que el factorial és com a mínim 1. Cada una ha de tenir un missatge.</li>
+        <li><strong>(0,6 punts)</strong> Activa les assercions (<code>-ea</code>) i executa el programa amb <strong>−3</strong>. Respon en un comentari al final de la classe: què mostra el programa <strong>sense</strong> <code>-ea</code> i què mostra <strong>amb</strong> <code>-ea</code>? Per què les dades de l'usuari no s'han de validar amb <code>assert</code>?</li>
+      </ul>
+      <div class="runs">
+        <div class="run"><div class="run-head"><i></i><i></i><i></i>Execució 1</div>
+<pre>Introdueix un enter (0 a 20):
+<b>&gt; 5</b>
+5! = 120</pre></div>
+        <div class="run"><div class="run-head"><i></i><i></i><i></i>Execució 2</div>
+<pre>Introdueix un enter (0 a 20):
+<b>&gt; 0</b>
+0! = 1</pre></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ============================ APUNTS ============================ -->
+  <h2 class="part" id="apunts">Apunts Java</h2>
+  <p class="part-desc">Full de referència que acompanya la prova.</p>
+  <div class="apunts">
+    <div>
+      <h4>Estructura i entrada</h4>
+<pre class="code java">import java.util.Scanner;
+/** Descripció.
+ * @author Nom
+ * @version 1.0 */
+public class Exemple {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int n = sc.nextInt();
+    double x = sc.nextDouble(); // 6,8
+    String text = sc.nextLine();
+    int m = Integer.parseInt(text);
+    double y = Double.parseDouble(text);
+    final int MAXIM = 100;
+    sc.close();
+  }
+}</pre>
+    </div>
+    <div>
+      <h4>Tipus, conversions i textos</h4>
+<pre class="code java">int, double, boolean, char, String
+double m = (double) suma / n;
+int e = (int) 6.8;      // 6
+Math.round(x * 100) / 100.0
+Integer.MIN_VALUE
+text.equals("DAW")
+text.equalsIgnoreCase("si")</pre>
+      <h4 style="margin-top:1rem">Condicionals</h4>
+<pre class="code java">if (nota &gt;= 5) { ... }
+else if (nota &gt;= 4) { ... }
+else { ... }
+String r = (nota &gt;= 5) ? "Sí" : "No";
+switch (opcio) {
+  case 1, 2 -&gt; x = "A";
+  case 3 -&gt; x = "B";
+  default -&gt; x = "?";
+}</pre>
+    </div>
+    <div>
+      <h4>Bucles</h4>
+<pre class="code java">while (x != 0 &amp;&amp; x &lt; 100) {
+  ...
+}
+do {
+  ...
+} while (x &lt;= 0);
+for (int i = 1; i &lt;= 10; i++) {
+  ...
+}</pre>
+      <h4 style="margin-top:1rem">Excepcions</h4>
+<pre class="code java">try {
+  int n = Integer.parseInt(text);
+  if (n &lt; 0) {
+    throw new IllegalArgumentException(
+        "Negatiu");
+  }
+} catch (NumberFormatException e) {
+  System.out.println("No és un número");
+} catch (IllegalArgumentException e) {
+  System.out.println(e.getMessage());
+}</pre>
+      <h4 style="margin-top:1rem">Assercions</h4>
+<pre class="code java">assert n &gt; 0 : "missatge";
+// s'activen amb -ea a VM Options</pre>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Institut La Mercè · Formació Professional &nbsp;·&nbsp; Cicle DAW · Mòdul M0485 Programació
+</footer>
+
+<script>
+  // Ressaltat senzill de sintaxi Java (comentaris, textos, paraules clau, números).
+  // Les línies marcades amb @@...@@ són les corregides i es ressalten en vermell.
+  (function () {
+    const KW = 'package|import|public|class|static|void|final|int|long|double|boolean|char|new|if|else|while|do|for|switch|case|default|try|catch|throw|return|assert|true|false|String';
+    const re = new RegExp('(\\/\\*[\\s\\S]*?\\*\\/|\\/\\/[^\\n]*|"(?:\\\\.|[^"\\\\])*"|\\b(?:' + KW + ')\\b|\\b\\d+(?:\\.\\d+)?\\b)', 'g');
+    const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const hl = src => src.replace(re, m => '\u0000' + m + '\u0001').split(/(\u0000[\s\S]*?\u0001)/).map(part => {
+      if (part.charCodeAt(0) !== 0) return esc(part);
+      const t = part.slice(1, -1);
+      const cls = t.startsWith('//') || t.startsWith('/*') ? 'c' : t.startsWith('"') ? 's' : /^\d/.test(t) ? 'n' : 'k';
+      return '<span class="' + cls + '">' + esc(t) + '</span>';
+    }).join('');
+    document.querySelectorAll('pre.code.java').forEach(pre => {
+      const lines = pre.textContent.split('\n').map(line => {
+        const m = line.match(/^@@(.*)@@$/);
+        if (m) {
+          const ind = m[1].match(/^\s*/)[0];
+          return '        ' + ind + '<span class="fix">' + hl(m[1].slice(ind.length)) + '</span>';
+        }
+        return hl(line);
+      });
+      pre.innerHTML = lines.join('\n');
+    });
+  })();
+
+</script>
+
+</body>
+</html>
