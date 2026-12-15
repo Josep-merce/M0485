@@ -67,6 +67,10 @@
     .card.solucio .card-badge { background:var(--green-bg); color:var(--green-txt); }
     .card.solucio .card-link { color:var(--green-txt); }
 
+    /* Targeta desactivada: no clicable, en gris */
+    .card.disabled { cursor:not-allowed; opacity:.55; filter:grayscale(1); box-shadow:none; }
+    .card.disabled:hover { box-shadow:none; transform:none; }
+
     /* Footer */
     footer { background:var(--hero-bg); color:var(--text-hero-sub); text-align:center; padding:1.4rem; font-size:.82rem; }
 
@@ -108,15 +112,15 @@
         </div>
       </a>
 
-      <a class="card solucio" href="docs/Prova_AEA1_M0485_26_27_Solucionari.pdf" target="_blank" rel="noopener">
+      <div class="card solucio disabled" aria-disabled="true" title="La solució encara no està disponible">
         <span class="card-badge">✅</span>
         <span class="card-title">Solució</span>
         <span class="card-desc">Codi resolt de cada exercici, taula de traça, respostes esperades i criteris de correcció amb la puntuació de cada apartat.</span>
         <div class="card-footer">
           <span class="card-criteri">PDF · 13 pàgines</span>
-          <span class="card-link">Obrir PDF →</span>
+          <span class="card-link">No disponible</span>
         </div>
-      </a>
+      </div>
     </div>
   </section>
 
